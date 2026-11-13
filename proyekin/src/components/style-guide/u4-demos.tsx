@@ -25,6 +25,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { MOCK_PROJECTS, MOCK_TASKS } from "@/data/mock";
 import { DEMO_REFERENCE_DATE } from "@/lib/demo-date";
 import { TASK_STATUS_LABELS } from "@/lib/labels";
+import { formatProjectLabel } from "@/lib/project-relations";
 import { TYPOGRAPHY } from "@/lib/tokens";
 import type { TaskStatus } from "@/types";
 
@@ -374,7 +375,7 @@ export function MobilePatternsDemo() {
                 href="#pola-mobile"
                 projectLabel={(() => {
                   const project = MOCK_PROJECTS.find((p) => p.id === task.projectId);
-                  return project ? `${project.code} · ${project.name}` : undefined;
+                  return project ? formatProjectLabel(project) : undefined;
                 })()}
                 assigneeName={task.assigneeName}
               />

@@ -554,12 +554,28 @@ for (const s of SWEEPS) {
   try {
     const mutated = MOCK_ORIGINAL.replace(HEAD, (h) => `${h}  { id: "${GUEST.id}", name: "${GUEST.name}", email: "${GUEST.email}", role: "${GUEST.role}" },\n`).replace(/assigneeName: "[^"]*"/g, `assigneeName: "${LEGACY}"`);
     writeFileSync(MOCK_FILE, mutated);
-    // Halaman Tugas lama (U2) masih menampilkan Task.assigneeName: bukti bahwa mock yang diubah sudah termuat.
+    // Bukti mock yang diubah sudah termuat: akun Guest uji muncul di daftar akun demo /masuk (pola check:u4-access).
+    // Sebelum U4-8 sinyalnya teks Task.assigneeName di halaman Tugas lama; U4-8 kini mengambil nama dari relasi User, sehingga
+    // sinyal lama tidak lagi muncul. Asersi di bawah tidak berubah.
     await waitFor(async () => {
-      await navigate("/tugas");
-      return evaluate(`document.body.textContent.includes(${q(LEGACY)})`);
+      await navigate("/masuk");
+      return evaluate(`document.body.textContent.includes(${q(GUEST.email)})`);
     }, 120000, "mock termutasi termuat");
     await setViewport({ width: 1280, height: 900 });
+    // U4-8: daftar /tugas juga mengambil nama dari relasi User, bukan Task.assigneeName.
+    await setSession("u-001");
+    await navigate("/tugas");
+    await waitFor(() => evaluate(`!!document.querySelector('[data-slot="task-list"][data-state="ready"]')?.checkVisibility()`), 20000, "daftar tugas").catch(() => null);
+    // Konfirmasi POSITIF bahwa mutasi Task.assigneeName ikut termuat (store dev = seed termutasi), sehingga asersi
+    // "bukan salinan legacy" tidak lolos secara kosong. Hook uji development U4-7 dipasang oleh halaman yang memakai store.
+    const legacyLoaded = await waitFor(
+      () => evaluate(`(() => { const s = window.__PROYEKIN_TEST__?.snapshot?.(); return !!s && s.tasks.length > 0 && s.tasks.every((t) => !t.assigneeId || t.assigneeName === ${q(LEGACY)}); })()`),
+      30000,
+      "salinan legacy di store",
+    ).then(() => true).catch(() => false);
+    rec("mock termutasi: Task.assigneeName di store berisi salinan legacy (mutasi benar-benar termuat)", legacyLoaded);
+    const tugasText = await mainText();
+    rec("budi: daftar /tugas (U4-8) memakai nama dari relasi User, bukan salinan legacy", !tugasText.includes(LEGACY) && tugasText.includes("Dewi Lestari"), `legacy muncul: ${tugasText.includes(LEGACY)}`);
 
     for (const [key, userId, id] of [["budi", "u-001", "p-001"], ["ahmad", "u-003", "p-001"], ["dewi", "u-004", "p-001"]]) {
       await openDetail(userId, id);

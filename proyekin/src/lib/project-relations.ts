@@ -39,6 +39,9 @@ export function getProjectTeam(project: Project, data: ProjectRelationData): Tea
 export const getUserName = (users: readonly User[], userId: string | undefined): string | undefined =>
   userId ? users.find((u) => u.id === userId)?.name : undefined;
 
+/** "PRJ-001 · Renovasi Gedung Kantor Batam": label proyek untuk daftar tugas, kartu, dan pilihan filter (U4-8). */
+export const formatProjectLabel = (project: Pick<Project, "code" | "name">): string => `${project.code} · ${project.name}`;
+
 /** "15 Jan 2026 – 30 Jun 2026"; hanya satu ujung bila lainnya tidak valid; "—" bila keduanya tidak valid. */
 export function formatProjectPeriod(project: Pick<Project, "startDate" | "endDate">): string {
   const start = formatDemoDate(project.startDate);

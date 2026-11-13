@@ -60,8 +60,10 @@ import {
   PROJECT_STATUS_TONES,
   TASK_PRIORITY_LABELS,
   TASK_PRIORITY_TONES,
+  TASK_PROGRESS_DEMO_LABEL,
   TASK_STATUS_LABELS,
   TASK_STATUS_TONES,
+  TASK_UNASSIGNED,
 } from "@/lib/labels";
 import { formatProjectPeriod, getUserName } from "@/lib/project-relations";
 import { useMockStore } from "@/lib/use-mock-store";
@@ -69,8 +71,6 @@ import type { Project, Task, User } from "@/types";
 
 const BACK_LINK =
   "inline-flex min-h-11 w-fit items-center gap-1.5 rounded-sm text-sm font-medium text-brand-text underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
-
-const UNASSIGNED = "Belum ditugaskan";
 
 function LoadingDetail() {
   return (
@@ -178,7 +178,7 @@ function TasksPanel({ tasks, users, ownOnly }: { tasks: readonly Task[]; users: 
         <>
           <RecordCardList label="Daftar tugas proyek" data-slot="project-task-cards">
             {tasks.map((task) => (
-              <TaskCard key={task.id} task={task} assigneeName={getUserName(users, task.assigneeId) ?? UNASSIGNED} />
+              <TaskCard key={task.id} task={task} assigneeName={getUserName(users, task.assigneeId) ?? TASK_UNASSIGNED} />
             ))}
           </RecordCardList>
           <div data-slot="project-task-table" className="hidden lg:block">
@@ -199,7 +199,7 @@ function TasksPanel({ tasks, users, ownOnly }: { tasks: readonly Task[]; users: 
                   <TableRow key={task.id} data-slot="project-task-row" data-task-id={task.id}>
                     <TableCell className="whitespace-nowrap font-medium text-foreground">{task.code}</TableCell>
                     <TableCell className="min-w-40">{task.title}</TableCell>
-                    <TableCell className="whitespace-nowrap">{getUserName(users, task.assigneeId) ?? UNASSIGNED}</TableCell>
+                    <TableCell className="whitespace-nowrap">{getUserName(users, task.assigneeId) ?? TASK_UNASSIGNED}</TableCell>
                     <TableCell>
                       <Badge variant={TASK_PRIORITY_TONES[task.priority]}>{TASK_PRIORITY_LABELS[task.priority]}</Badge>
                     </TableCell>
@@ -215,7 +215,13 @@ function TasksPanel({ tasks, users, ownOnly }: { tasks: readonly Task[]; users: 
                       </div>
                     </TableCell>
                     <TableCell>
-                      <ProgressBar value={task.progress} label={`Progres ${task.code}`} />
+                      {/* Label "(data demo)" di bawah bar: sel tabel sempit, sehingga bar dan persen tidak terjepit atau menimpa label. */}
+                      <div data-slot="task-progress" className="flex min-w-32 flex-col gap-0.5">
+                        <ProgressBar value={task.progress} label={`Progres ${task.code} ${TASK_PROGRESS_DEMO_LABEL}`} />{" "}
+                        <span aria-hidden="true" className="text-xs text-muted-foreground">
+                          {TASK_PROGRESS_DEMO_LABEL}
+                        </span>
+                      </div>
                     </TableCell>
                   </TableRow>
                 ))}

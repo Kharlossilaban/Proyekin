@@ -1,0 +1,114 @@
+FAIL: A modul lib/task-list.ts tersedia Cannot find module 'C:\proyekin_project\proyekin\src\lib\task-list.ts' imported from C:\proyekin_project\proyekin\scripts\check-u4-tasks.mjs
+FAIL: A sumber: tugas/page.tsx tidak membaca MOCK_TASKS/MOCK_PROJECTS langsung 
+FAIL: A sumber: task-list.tsx ada dan tidak membaca seed langsung 
+FAIL: A sumber: task-list.tsx tidak memakai fungsi mutasi store (daftar hanya baca) 
+FAIL: A sumber: task-list.tsx dan lib/task-list.ts tidak memuat label status/tenggat sendiri (satu sumber labels.ts) 
+FAIL: A sumber: lingkup dari getVisibleTasks + getVisibleProjects di lib/task-list.ts 
+FAIL: A sumber: teks 'Belum ditugaskan' tidak lagi didefinisikan lokal di project-detail.tsx 
+FAIL: B HTML /tugas tanpa judul tugas (data dirender setelah sesi diketahui) Pembongkaran dinding partisi lantai 1 | Pengecekan sistem kelistrikan lama | Pembersihan material sisa pembongkaran | Pembuatan pondasi footplate | Pemesanan baja WF untuk struktur | Pemasangan keramik lobby
+FAIL: B HTML /tugas memuat teks memuat 'Memuat daftar tugas' 
+FAIL: B budi 1280: deskripsi lingkup null
+ok:   B budi 1280: tabel terlihat, kartu tersembunyi [true,false]
+FAIL: B budi 1280: baris ["t-002","t-003","t-005","t-006","t-004","t-001"] (urutan presentasi) []
+FAIL: B budi 1280: opsi filter proyek hanya dalam lingkup (5 proyek + Semua) []
+FAIL: B budi 1280: catatan data demo + acuan tanggal tampil 
+FAIL: B budi 1280: jumlah 'Menampilkan 6 dari 6 tugas.' null
+FAIL: B budi 1280: kolom tabel persis Kode, Judul, Proyek, Penanggung jawab, Status, Prioritas, Tenggat (tanpa Progres) ["Kode","Judul","Penanggung Jawab","Prioritas","Status","Progres"]
+FAIL: B budi 1280: tabel bernama 'Tabel tugas' tanpa gulir horizontal {"label":"Daftar tugas","headers":["Kode","Judul","Penanggung Jawab","Prioritas","Status","Progres"],"scroll":false}
+ok:   overflow halaman: budi /tugas 1280 1280 <= 1280
+ok:   axe 0 pelanggaran: budi /tugas 1280 
+FAIL: B siti 1280: deskripsi lingkup null
+ok:   B siti 1280: tabel terlihat, kartu tersembunyi [true,false]
+FAIL: B siti 1280: baris ["t-002","t-003","t-005","t-006","t-004","t-001"] (urutan presentasi) []
+FAIL: B siti 1280: opsi filter proyek hanya dalam lingkup (2 proyek + Semua) []
+FAIL: B siti 1280: catatan data demo + acuan tanggal tampil 
+FAIL: B siti 1280: jumlah 'Menampilkan 6 dari 6 tugas.' null
+FAIL: B siti 1280: kolom tabel persis Kode, Judul, Proyek, Penanggung jawab, Status, Prioritas, Tenggat (tanpa Progres) ["Kode","Judul","Penanggung Jawab","Prioritas","Status","Progres"]
+FAIL: B siti 1280: tabel bernama 'Tabel tugas' tanpa gulir horizontal {"label":"Daftar tugas","headers":["Kode","Judul","Penanggung Jawab","Prioritas","Status","Progres"],"scroll":false}
+ok:   overflow halaman: siti /tugas 1280 1280 <= 1280
+ok:   axe 0 pelanggaran: siti /tugas 1280 
+FAIL: B dewi 1280: deskripsi lingkup null
+ok:   B dewi 1280: tabel terlihat, kartu tersembunyi [true,false]
+FAIL: B dewi 1280: baris ["t-002","t-006"] (urutan presentasi) []
+FAIL: B dewi 1280: opsi filter proyek hanya dalam lingkup (1 proyek + Semua) []
+FAIL: B dewi 1280: catatan data demo + acuan tanggal tampil 
+FAIL: B dewi 1280: jumlah 'Menampilkan 2 dari 2 tugas.' null
+FAIL: B dewi 1280: kolom tabel persis Kode, Judul, Proyek, Penanggung jawab, Status, Prioritas, Tenggat (tanpa Progres) ["Kode","Judul","Penanggung Jawab","Prioritas","Status","Progres"]
+FAIL: B dewi 1280: tabel bernama 'Tabel tugas' tanpa gulir horizontal {"label":"Daftar tugas","headers":["Kode","Judul","Penanggung Jawab","Prioritas","Status","Progres"],"scroll":false}
+ok:   overflow halaman: dewi /tugas 1280 1280 <= 1280
+ok:   axe 0 pelanggaran: dewi /tugas 1280 
+FAIL: B rina 1280: deskripsi lingkup null
+FAIL: B rina 1280: tabel terlihat, kartu tersembunyi [true,false]
+ok:   B rina 1280: baris [] (urutan presentasi) []
+FAIL: B rina 1280: opsi filter proyek hanya dalam lingkup (0 proyek + Semua) []
+FAIL: B rina 1280: catatan data demo + acuan tanggal tampil 
+FAIL: B rina 1280: state kosong lingkup dengan penjelasan null
+ok:   overflow halaman: rina /tugas 1280 1280 <= 1280
+ok:   axe 0 pelanggaran: rina /tugas 1280 
+FAIL: B budi: baris t-002 lengkap (kode, judul, proyek, penanggung jawab dari User, status, prioritas, tenggat Terlambat) 
+FAIL: B budi: baris t-001 Selesai tanpa lencana terlambat 
+FAIL: B budi: tiap judul (6 baris) bertaut ke /tugas/[id] []
+FAIL: B budi: tepat 2 lencana 'Terlambat' 
+FAIL: B filter proyek p-001 → URL ?proyek=p-001 dan 4 baris ["",[]]
+FAIL: B jumlah diperbarui 'Menampilkan 4 dari 6 tugas.' (role=status) null
+FAIL: B filter proyek + status → URL ?proyek=p-001&status=TODO dan 2 baris ["",[]]
+FAIL: B muat ulang URL yang sama: filter dan hasil dipertahankan (dapat dibagikan) [{"proyek":null,"status":null,"tenggat":null},[]]
+FAIL: B tombol 'Atur ulang filter' tampil saat filter aktif, tinggi >= 44px null
+FAIL: B reset: URL /tugas tanpa query, semua filter 'Semua', 6 baris ["",{"proyek":null,"status":null,"tenggat":null},[]]
+ok:   B reset: tombol reset tidak tampil tanpa filter aktif 
+FAIL: B filter tanpa hasil: state 'filter kosong' + aksi atur ulang null
+ok:   axe 0 pelanggaran: budi filter kosong 1280 
+FAIL: B URL langsung ?tenggat=OVERDUE: 2 baris terlambat, pilihan tenggat 'OVERDUE' [[],{"proyek":null,"status":null,"tenggat":null}]
+FAIL: B ?status tidak dikenal diabaikan: 6 baris, pilihan status 'Semua' [[],{"proyek":null,"status":null,"tenggat":null}]
+FAIL: B klik judul membuka /tugas/t-005 (navigasi klien) 
+FAIL: B kembali dari detail: URL ?proyek=p-002 dan filter tetap ["?status=bogus",{"proyek":null,"status":null,"tenggat":null},[]]
+FAIL: B keyboard: select proyek dapat difokus dan penanda fokus berbeda dari keadaan tanpa fokus {"idle":null,"focused":null}
+FAIL: B keyboard: Tab berikutnya ke select status 
+FAIL: B filter berlabel Proyek, Status, Tenggat [null,null,null]
+FAIL: B dewi ?proyek=p-002: 'Proyek tidak ditemukan dalam lingkup Anda.' tanpa daftar null
+ok:   B dewi ?proyek=p-002: nama/kode proyek di luar lingkup tidak pernah terlihat null
+FAIL: B dewi ?proyek=p-002: opsi proyek hanya 'Semua proyek' + PRJ-001 []
+FAIL: B dewi ?proyek=p-999: 'Proyek tidak ditemukan dalam lingkup Anda.' tanpa daftar null
+ok:   B dewi ?proyek=p-999: nama/kode proyek di luar lingkup tidak pernah terlihat null
+FAIL: B dewi ?proyek=p-999: opsi proyek hanya 'Semua proyek' + PRJ-001 []
+FAIL: B pesan untuk proyek di luar lingkup dan proyek tidak ada identik [null,null]
+ok:   axe 0 pelanggaran: dewi tidak ditemukan 1280 
+FAIL: B siti ?proyek=p-003 (bukan proyeknya): tidak ditemukan null
+ok:   B hook uji development tersedia 
+FAIL: B tugas runtime (21 Mar 2026) muncul di posisi ke-3, setelah 2 tugas terlambat []
+FAIL: B tugas runtime: lencana 'Jatuh tempo hari ini' dan 'Belum ditugaskan' []
+FAIL: B jumlah diperbarui tanpa muat ulang 'Menampilkan 7 dari 7 tugas.' null
+ok:   B ahmad 375: kartu terlihat, tabel tersembunyi 
+FAIL: B ahmad 375: kartu ["t-002","t-003","t-005","t-006","t-004","t-001"] (urutan presentasi) ["t-001","t-002","t-003","t-004","t-005","t-006"]
+FAIL: B ahmad 375: satu kolom (lebar dan x sama, di dalam viewport) []
+FAIL: B ahmad 375: tiap kartu satu tautan ke /tugas/[id] (seluruh kartu area sentuh >= 44px), tanpa aksi hover-only []
+FAIL: B ahmad 375: kartu memuat proyek, penanggung jawab, status, dan progres berlabel '(data demo)' []
+FAIL: B ahmad 375: filter native ditumpuk (x sama, y naik), tinggi >= 44px, font >= 16px []
+ok:   overflow halaman: ahmad /tugas 375 375 <= 375
+ok:   axe 0 pelanggaran: ahmad /tugas 375 
+ok:   B dewi 375: kartu terlihat, tabel tersembunyi 
+FAIL: B dewi 375: kartu ["t-002","t-006"] (urutan presentasi) ["t-001","t-002","t-003","t-004","t-005","t-006"]
+FAIL: B dewi 375: satu kolom (lebar dan x sama, di dalam viewport) []
+FAIL: B dewi 375: tiap kartu satu tautan ke /tugas/[id] (seluruh kartu area sentuh >= 44px), tanpa aksi hover-only []
+FAIL: B dewi 375: kartu memuat proyek, penanggung jawab, status, dan progres berlabel '(data demo)' []
+FAIL: B dewi 375: filter native ditumpuk (x sama, y naik), tinggi >= 44px, font >= 16px []
+ok:   overflow halaman: dewi /tugas 375 375 <= 375
+ok:   axe 0 pelanggaran: dewi /tugas 375 
+FAIL: B dewi 375: ketuk kartu membuka /tugas/t-006 tanpa muat ulang dokumen 
+FAIL: B rina 375: state kosong lingkup, tanpa kartu null
+ok:   overflow halaman: rina /tugas 375 375 <= 375
+ok:   axe 0 pelanggaran: rina /tugas 375 
+FAIL: B siti 768: kartu (bukan tabel), urutan presentasi ["t-001","t-002","t-003","t-004","t-005","t-006"]
+ok:   B siti 768: dua kolom kartu [16,392]
+ok:   overflow halaman: siti /tugas 768 768 <= 768
+ok:   axe 0 pelanggaran: siti /tugas 768 
+FAIL: B detail proyek 1280: tiap sel progres tabel tugas berlabel '(data demo)' ["100%","60%","0%","0%"]
+FAIL: B detail proyek 1280: nama progressbar menyebut data demo untuk pembaca layar ["Progres TSK-001","Progres TSK-002","Progres TSK-003","Progres TSK-006"]
+ok:   axe 0 pelanggaran: budi detail proyek tab tugas 1280 
+FAIL: B detail proyek 375: TaskCard berlabel '(data demo)' pada progres [false,false,false,false]
+ok:   overflow halaman: budi detail proyek tab tugas 375 375 <= 375
+ok:   axe 0 pelanggaran: budi detail proyek tab tugas 375 
+FAIL: B style guide: semua contoh TaskCard berlabel '(data demo)' [false,false,false]
+
+79 masalah dari 111 pemeriksaan.
+EXIT=1

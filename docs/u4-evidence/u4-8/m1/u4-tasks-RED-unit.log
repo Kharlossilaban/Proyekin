@@ -1,0 +1,10 @@
+FAIL: A modul lib/task-list.ts tersedia Cannot find module 'C:\proyekin_project\proyekin\src\lib\task-list.ts' imported from C:\proyekin_project\proyekin\scripts\check-u4-tasks.mjs
+FAIL: A sumber: tugas/page.tsx tidak membaca MOCK_TASKS/MOCK_PROJECTS langsung 
+FAIL: A sumber: task-list.tsx ada dan tidak membaca seed langsung 
+FAIL: A sumber: task-list.tsx tidak memakai fungsi mutasi store (daftar hanya baca) 
+FAIL: A sumber: task-list.tsx dan lib/task-list.ts tidak memuat label status/tenggat sendiri (satu sumber labels.ts) 
+FAIL: A sumber: lingkup dari getVisibleTasks + getVisibleProjects di lib/task-list.ts 
+FAIL: A sumber: teks 'Belum ditugaskan' tidak lagi didefinisikan lokal di project-detail.tsx 
+
+7 masalah dari 7 pemeriksaan.
+EXIT=1

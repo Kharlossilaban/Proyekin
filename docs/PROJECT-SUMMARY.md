@@ -125,7 +125,8 @@ Rencana final U4 (U4-0 sampai U4-12, fail-closed, prinsip platform) disetujui pe
 | U4-6 (buat, ubah, hapus proyek) | **PASS WITH NOTES** (verifikasi final 2026-11-06; `docs/u4-evidence/U4-6-PROJECT-CRUD.md`) |
 | U4-7 (kelola anggota proyek, Admin penanggung jawab) | **PASS WITH NOTES** (verifikasi final M7 2026-11-13; `docs/u4-evidence/U4-7-PROJECT-MEMBERS.md`) |
 | Dashboard Access Correction | **PASS WITH NOTES** (2026-11-13; `docs/u4-evidence/DASHBOARD-ACCESS-CORRECTION.md`): Dashboard hanya menurunkan data dari proyek dalam lingkup pengguna aktif (Admin hanya proyek principal-nya; Rina tanpa penugasan tidak melihat data; Anggota Tim = orang unik termasuk Admin principal); mock, bukan otorisasi |
-| U4-8, U4-9, U4-10, U4-11, U4-12 | **NOT STARTED** (tidak ada commit, evidence, atau skrip uji; `/tugas/[id]` masih placeholder; `/dashboard`, `/tugas`, `/anggota` masih tampilan lama tanpa fitur U4) |
+| U4-8 (daftar tugas `/tugas`) | **PASS WITH NOTES** (2026-11-13; `docs/u4-evidence/U4-8-TASK-LIST.md`): lingkup per role dari getVisibleTasks, filter Proyek/Status/Tenggat di URL, urutan tenggat, progres "(data demo)"; mock, bukan otorisasi |
+| U4-9, U4-10, U4-11, U4-12 | **NOT STARTED** (tidak ada commit, evidence, atau skrip uji; `/tugas/[id]` masih placeholder; `/dashboard`, `/tugas`, `/anggota` masih tampilan lama tanpa fitur U4) |
 | U5 (Laporan Harian, Dokumen) | **PLANNING ONLY**: draf `docs/U5-PLAN.md` berstatus **DRAFT / NOT APPROVED FOR IMPLEMENTATION**; tidak ada kode U5 |
 
 Commit `709487b`, `e5b197e`, `88b0bb7`, `951b9d7` adalah perbaikan responsif/aksesibilitas pada halaman placeholder dan **bukan** kemajuan U4-5 s.d. U4-12 (tidak mengubah data, `access.ts`, guard, atau business logic).

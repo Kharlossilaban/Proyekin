@@ -1,0 +1,1270 @@
+{
+  "checks": [
+    {
+      "name": "A Owner: 6 tugas terurut terlambat → mendatang → selesai",
+      "ok": true,
+      "detail": "diharapkan [\"t-002\",\"t-003\",\"t-005\",\"t-006\",\"t-004\",\"t-001\"], hasil [\"t-002\",\"t-003\",\"t-005\",\"t-006\",\"t-004\",\"t-001\"]"
+    },
+    {
+      "name": "A Siti (Admin principal p-001, p-002): 6 tugas",
+      "ok": true,
+      "detail": "diharapkan [\"t-002\",\"t-003\",\"t-005\",\"t-006\",\"t-004\",\"t-001\"], hasil [\"t-002\",\"t-003\",\"t-005\",\"t-006\",\"t-004\",\"t-001\"]"
+    },
+    {
+      "name": "A Ahmad (Mandor p-001, p-002): 6 tugas (G5)",
+      "ok": true,
+      "detail": "diharapkan [\"t-002\",\"t-003\",\"t-005\",\"t-006\",\"t-004\",\"t-001\"], hasil [\"t-002\",\"t-003\",\"t-005\",\"t-006\",\"t-004\",\"t-001\"]"
+    },
+    {
+      "name": "A Eko (Mandor p-001, p-002): 6 tugas",
+      "ok": true,
+      "detail": "diharapkan [\"t-002\",\"t-003\",\"t-005\",\"t-006\",\"t-004\",\"t-001\"], hasil [\"t-002\",\"t-003\",\"t-005\",\"t-006\",\"t-004\",\"t-001\"]"
+    },
+    {
+      "name": "A Dewi (Anggota Tim): hanya tugas miliknya t-002, t-006 (J5)",
+      "ok": true,
+      "detail": "diharapkan [\"t-002\",\"t-006\"], hasil [\"t-002\",\"t-006\"]"
+    },
+    {
+      "name": "A Rina (Admin Kantor tanpa proyek): 0 tugas",
+      "ok": true,
+      "detail": "diharapkan [], hasil []"
+    },
+    {
+      "name": "A tanpa pengguna: 0 tugas",
+      "ok": true,
+      "detail": "diharapkan [], hasil []"
+    },
+    {
+      "name": "A Guest: 0 tugas",
+      "ok": true,
+      "detail": "diharapkan [], hasil []"
+    },
+    {
+      "name": "A jumlah lingkup sama dengan getVisibleTasks per persona",
+      "ok": true,
+      "detail": "diharapkan [6,6,6,2,6,0], hasil [6,6,6,2,6,0]"
+    },
+    {
+      "name": "A seed tetap 2 tugas terlambat dalam lingkup Owner (t-002, t-003)",
+      "ok": true,
+      "detail": "diharapkan [\"t-002\",\"t-003\"], hasil [\"t-002\",\"t-003\"]"
+    },
+    {
+      "name": "A opsi proyek Owner: 5 proyek",
+      "ok": true,
+      "detail": "diharapkan [\"p-001\",\"p-002\",\"p-003\",\"p-004\",\"p-005\"], hasil [\"p-001\",\"p-002\",\"p-003\",\"p-004\",\"p-005\"]"
+    },
+    {
+      "name": "A opsi proyek Siti: p-001, p-002",
+      "ok": true,
+      "detail": "diharapkan [\"p-001\",\"p-002\"], hasil [\"p-001\",\"p-002\"]"
+    },
+    {
+      "name": "A opsi proyek Ahmad: p-001, p-002",
+      "ok": true,
+      "detail": "diharapkan [\"p-001\",\"p-002\"], hasil [\"p-001\",\"p-002\"]"
+    },
+    {
+      "name": "A opsi proyek Dewi: hanya p-001",
+      "ok": true,
+      "detail": "diharapkan [\"p-001\"], hasil [\"p-001\"]"
+    },
+    {
+      "name": "A opsi proyek Rina: kosong",
+      "ok": true,
+      "detail": "diharapkan [], hasil []"
+    },
+    {
+      "name": "A Owner ?proyek=p-001",
+      "ok": true,
+      "detail": "diharapkan [\"t-002\",\"t-003\",\"t-006\",\"t-001\"], hasil [\"t-002\",\"t-003\",\"t-006\",\"t-001\"]"
+    },
+    {
+      "name": "A Owner ?proyek=p-002",
+      "ok": true,
+      "detail": "diharapkan [\"t-005\",\"t-004\"], hasil [\"t-005\",\"t-004\"]"
+    },
+    {
+      "name": "A Owner ?status=TODO",
+      "ok": true,
+      "detail": "diharapkan [\"t-003\",\"t-005\",\"t-006\"], hasil [\"t-003\",\"t-005\",\"t-006\"]"
+    },
+    {
+      "name": "A Owner ?status=IN_PROGRESS",
+      "ok": true,
+      "detail": "diharapkan [\"t-002\",\"t-004\"], hasil [\"t-002\",\"t-004\"]"
+    },
+    {
+      "name": "A Owner ?status=DONE",
+      "ok": true,
+      "detail": "diharapkan [\"t-001\"], hasil [\"t-001\"]"
+    },
+    {
+      "name": "A Owner ?tenggat=OVERDUE",
+      "ok": true,
+      "detail": "diharapkan [\"t-002\",\"t-003\"], hasil [\"t-002\",\"t-003\"]"
+    },
+    {
+      "name": "A Owner ?tenggat=UPCOMING (tanggal naik)",
+      "ok": true,
+      "detail": "diharapkan [\"t-005\",\"t-006\",\"t-004\"], hasil [\"t-005\",\"t-006\",\"t-004\"]"
+    },
+    {
+      "name": "A Owner ?tenggat=DUE_TODAY (seed: tidak ada)",
+      "ok": true,
+      "detail": "diharapkan [], hasil []"
+    },
+    {
+      "name": "A Owner ?tenggat=NONE (seed: tidak ada)",
+      "ok": true,
+      "detail": "diharapkan [], hasil []"
+    },
+    {
+      "name": "A Owner ?proyek=p-001&status=TODO",
+      "ok": true,
+      "detail": "diharapkan [\"t-003\",\"t-006\"], hasil [\"t-003\",\"t-006\"]"
+    },
+    {
+      "name": "A Owner ?proyek=p-002&tenggat=OVERDUE: kosong karena filter, BUKAN tidak ditemukan",
+      "ok": true,
+      "detail": "diharapkan [[],false,true], hasil [[],false,true]"
+    },
+    {
+      "name": "A Owner ?proyek=p-003 (proyek dalam lingkup tanpa tugas): kosong, bukan tidak ditemukan",
+      "ok": true,
+      "detail": "diharapkan [[],false], hasil [[],false]"
+    },
+    {
+      "name": "A Dewi ?proyek=p-001&status=TODO",
+      "ok": true,
+      "detail": "diharapkan [\"t-006\"], hasil [\"t-006\"]"
+    },
+    {
+      "name": "A Dewi ?proyek=p-002: tidak ditemukan, 0 tugas",
+      "ok": true,
+      "detail": "diharapkan [true,[]], hasil [true,[]]"
+    },
+    {
+      "name": "A Dewi ?proyek=p-999: tidak ditemukan, 0 tugas",
+      "ok": true,
+      "detail": "diharapkan [true,[]], hasil [true,[]]"
+    },
+    {
+      "name": "A Siti ?proyek=p-003: tidak ditemukan, 0 tugas",
+      "ok": true,
+      "detail": "diharapkan [true,[]], hasil [true,[]]"
+    },
+    {
+      "name": "A Rina ?proyek=p-001: tidak ditemukan, 0 tugas",
+      "ok": true,
+      "detail": "diharapkan [true,[]], hasil [true,[]]"
+    },
+    {
+      "name": "A Ahmad ?proyek=p-004: tidak ditemukan, 0 tugas",
+      "ok": true,
+      "detail": "diharapkan [true,[]], hasil [true,[]]"
+    },
+    {
+      "name": "A proyek di luar lingkup dan proyek tidak ada menghasilkan keadaan identik (tidak mengungkap keberadaan)",
+      "ok": true,
+      "detail": "diharapkan {\"filters\":null,\"projects\":[{\"id\":\"p-001\",\"code\":\"PRJ-001\",\"name\":\"Renovasi Gedung Kantor Batam\",\"description\":\"Renovasi total gedung kantor lantai 1-3 termasuk perbaikan sistem kelistrikan, plumbing, dan finishing fasad.\",\"status\":\"ON_PROGRESS\",\"startDate\":\"2026-01-15\",\"endDate\":\"2026-06-30\",\"progress\":45,\"client\":\"PT. Properti Nusantara\",\"location\":\"Balai Kota Batam, Kepulauan Riau\",\"managerId\":\"u-002\",\"adminId\":\"u-002\"}],\"scopeTotal\":2,\"tasks\":[],\"projectNotFound\":true,\"hasActiveFilters\":true}, hasil {\"filters\":null,\"projects\":[{\"id\":\"p-001\",\"code\":\"PRJ-001\",\"name\":\"Renovasi Gedung Kantor Batam\",\"description\":\"Renovasi total gedung kantor lantai 1-3 termasuk perbaikan sistem kelistrikan, plumbing, dan finishing fasad.\",\"status\":\"ON_PROGRESS\",\"startDate\":\"2026-01-15\",\"endDate\":\"2026-06-30\",\"progress\":45,\"client\":\"PT. Properti Nusantara\",\"location\":\"Balai Kota Batam, Kepulauan Riau\",\"managerId\":\"u-002\",\"adminId\":\"u-002\"}],\"scopeTotal\":2,\"tasks\":[],\"projectNotFound\":true,\"hasActiveFilters\":true}"
+    },
+    {
+      "name": "A Dewi ?status=IN_PROGRESS tetap hanya tugas miliknya",
+      "ok": true,
+      "detail": "diharapkan [\"t-002\"], hasil [\"t-002\"]"
+    },
+    {
+      "name": "A ?status=xyz diabaikan (sama dengan tanpa filter)",
+      "ok": true,
+      "detail": "diharapkan [\"t-002\",\"t-003\",\"t-005\",\"t-006\",\"t-004\",\"t-001\"], hasil [\"t-002\",\"t-003\",\"t-005\",\"t-006\",\"t-004\",\"t-001\"]"
+    },
+    {
+      "name": "A ?tenggat=DONE diabaikan (Selesai adalah status, bukan opsi tenggat)",
+      "ok": true,
+      "detail": "diharapkan [\"t-002\",\"t-003\",\"t-005\",\"t-006\",\"t-004\",\"t-001\"], hasil [\"t-002\",\"t-003\",\"t-005\",\"t-006\",\"t-004\",\"t-001\"]"
+    },
+    {
+      "name": "A ?proyek= kosong diabaikan",
+      "ok": true,
+      "detail": "diharapkan [[\"t-002\",\"t-003\",\"t-005\",\"t-006\",\"t-004\",\"t-001\"],false], hasil [[\"t-002\",\"t-003\",\"t-005\",\"t-006\",\"t-004\",\"t-001\"],false]"
+    },
+    {
+      "name": "A parse: nilai valid",
+      "ok": true,
+      "detail": "diharapkan {\"projectId\":\"p-001\",\"status\":\"DONE\",\"deadline\":\"OVERDUE\"}, hasil {\"projectId\":\"p-001\",\"status\":\"DONE\",\"deadline\":\"OVERDUE\"}"
+    },
+    {
+      "name": "A query: dibangun dengan nama parameter proyek/status/tenggat",
+      "ok": true,
+      "detail": "diharapkan \"?proyek=p-001&status=TODO\", hasil \"?proyek=p-001&status=TODO\""
+    },
+    {
+      "name": "A query: tanpa filter = string kosong",
+      "ok": true,
+      "detail": "diharapkan \"\", hasil \"\""
+    },
+    {
+      "name": "A opsi status dan tenggat (urutan)",
+      "ok": true,
+      "detail": "diharapkan [[\"TODO\",\"IN_PROGRESS\",\"DONE\"],[\"OVERDUE\",\"DUE_TODAY\",\"UPCOMING\",\"NONE\"]], hasil [[\"TODO\",\"IN_PROGRESS\",\"DONE\"],[\"OVERDUE\",\"DUE_TODAY\",\"UPCOMING\",\"NONE\"]]"
+    },
+    {
+      "name": "A runtime Owner: hari ini setelah terlambat, tanpa tenggat sebelum selesai",
+      "ok": true,
+      "detail": "diharapkan [\"t-002\",\"t-003\",\"t-007\",\"t-005\",\"t-006\",\"t-004\",\"t-008\",\"t-001\"], hasil [\"t-002\",\"t-003\",\"t-007\",\"t-005\",\"t-006\",\"t-004\",\"t-008\",\"t-001\"]"
+    },
+    {
+      "name": "A runtime Siti: tugas p-003 (tanpa Admin principal) tidak terlihat",
+      "ok": true,
+      "detail": "diharapkan [\"t-002\",\"t-003\",\"t-005\",\"t-006\",\"t-004\",\"t-008\",\"t-001\"], hasil [\"t-002\",\"t-003\",\"t-005\",\"t-006\",\"t-004\",\"t-008\",\"t-001\"]"
+    },
+    {
+      "name": "A runtime Dewi: tugas tanpa tenggat miliknya terlihat",
+      "ok": true,
+      "detail": "diharapkan [\"t-002\",\"t-006\",\"t-008\"], hasil [\"t-002\",\"t-006\",\"t-008\"]"
+    },
+    {
+      "name": "A runtime Owner ?tenggat=DUE_TODAY",
+      "ok": true,
+      "detail": "diharapkan [\"t-007\"], hasil [\"t-007\"]"
+    },
+    {
+      "name": "A runtime Owner ?tenggat=NONE",
+      "ok": true,
+      "detail": "diharapkan [\"t-008\"], hasil [\"t-008\"]"
+    },
+    {
+      "name": "A urutan tidak mengubah data: status/progres tugas sama",
+      "ok": true,
+      "detail": "diharapkan [[\"t-001\",\"DONE\",100],[\"t-002\",\"IN_PROGRESS\",60],[\"t-003\",\"TODO\",0],[\"t-004\",\"IN_PROGRESS\",35],[\"t-005\",\"TODO\",0],[\"t-006\",\"TODO\",0],[\"t-007\",\"TODO\",0],[\"t-008\",\"TODO\",0]], hasil [[\"t-001\",\"DONE\",100],[\"t-002\",\"IN_PROGRESS\",60],[\"t-003\",\"TODO\",0],[\"t-004\",\"IN_PROGRESS\",35],[\"t-005\",\"TODO\",0],[\"t-006\",\"TODO\",0],[\"t-007\",\"TODO\",0],[\"t-008\",\"TODO\",0]]"
+    },
+    {
+      "name": "A sanitasi: proyek di luar lingkup dibuang, status dipertahankan",
+      "ok": true,
+      "detail": "diharapkan {\"projectId\":null,\"status\":\"IN_PROGRESS\",\"deadline\":null}, hasil {\"projectId\":null,\"status\":\"IN_PROGRESS\",\"deadline\":null}"
+    },
+    {
+      "name": "A sanitasi: proyek tidak ada dibuang",
+      "ok": true,
+      "detail": "diharapkan {\"projectId\":null,\"status\":null,\"deadline\":\"OVERDUE\"}, hasil {\"projectId\":null,\"status\":null,\"deadline\":\"OVERDUE\"}"
+    },
+    {
+      "name": "A sanitasi: proyek dalam lingkup dipertahankan",
+      "ok": true,
+      "detail": "diharapkan {\"projectId\":\"p-001\",\"status\":null,\"deadline\":null}, hasil {\"projectId\":\"p-001\",\"status\":null,\"deadline\":null}"
+    },
+    {
+      "name": "A Selesai + Tenggat dikenali (tidak pernah cocok) dan memang kosong",
+      "ok": true,
+      "detail": "diharapkan [true,false,[]], hasil [true,false,[]]"
+    },
+    {
+      "name": "A fungsi daftar murni: data masukan tidak berubah",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A sumber: tugas/page.tsx tidak membaca MOCK_TASKS/MOCK_PROJECTS langsung",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A sumber: task-list.tsx ada dan tidak membaca seed langsung",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A sumber: task-list.tsx tidak memakai fungsi mutasi store (daftar hanya baca)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A sumber: task-list.tsx dan lib/task-list.ts tidak memuat label status/tenggat sendiri (satu sumber labels.ts)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A sumber: lingkup dari getVisibleTasks + getVisibleProjects di lib/task-list.ts",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A sumber: teks 'Belum ditugaskan' tidak lagi didefinisikan lokal di project-detail.tsx",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B HTML /tugas tanpa judul tugas (data dirender setelah sesi diketahui)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B HTML /tugas memuat teks memuat 'Memuat daftar tugas'",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi 1280: deskripsi lingkup",
+      "ok": true,
+      "detail": "\"6 tugas dalam lingkup akses Anda.\""
+    },
+    {
+      "name": "B budi 1280: tabel terlihat, kartu tersembunyi",
+      "ok": true,
+      "detail": "[true,false]"
+    },
+    {
+      "name": "B budi 1280: baris [\"t-002\",\"t-003\",\"t-005\",\"t-006\",\"t-004\",\"t-001\"] (urutan presentasi)",
+      "ok": true,
+      "detail": "[\"t-002\",\"t-003\",\"t-005\",\"t-006\",\"t-004\",\"t-001\"]"
+    },
+    {
+      "name": "B budi 1280: opsi filter proyek hanya dalam lingkup (5 proyek + Semua)",
+      "ok": true,
+      "detail": "[\"Semua proyek\",\"PRJ-001 · Renovasi Gedung Kantor Batam\",\"PRJ-002 · Pembangunan Gudang Logistik Tanjung Pinang\",\"PRJ-003 · Pengerjaan Jalan Akses Pelabuhan\",\"PRJ-004 · Pembangunan Pos Keamanan Batang Tembesi\",\"PRJ-005 · Perbaikan Jembatan Kayu Angkut\"]"
+    },
+    {
+      "name": "B budi 1280: catatan data demo + acuan tanggal tampil",
+      "ok": true,
+      "detail": "Data demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server. Status tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini."
+    },
+    {
+      "name": "B budi 1280: jumlah 'Menampilkan 6 dari 6 tugas.'",
+      "ok": true,
+      "detail": "\"Menampilkan 6 dari 6 tugas.\""
+    },
+    {
+      "name": "B budi 1280: kolom tabel persis Kode, Judul, Proyek, Penanggung Jawab, Status, Prioritas, Tenggat (tanpa Progres)",
+      "ok": true,
+      "detail": "[\"Kode\",\"Judul\",\"Proyek\",\"Penanggung Jawab\",\"Status\",\"Prioritas\",\"Tenggat\"]"
+    },
+    {
+      "name": "B budi 1280: tabel bernama 'Tabel tugas' tanpa gulir horizontal",
+      "ok": true,
+      "detail": "{\"label\":\"Tabel tugas\",\"headers\":[\"Kode\",\"Judul\",\"Proyek\",\"Penanggung Jawab\",\"Status\",\"Prioritas\",\"Tenggat\"],\"scroll\":false}"
+    },
+    {
+      "name": "overflow halaman: budi /tugas 1280",
+      "ok": true,
+      "detail": "1280 <= 1280"
+    },
+    {
+      "name": "axe 0 pelanggaran: budi /tugas 1280",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B siti 1280: deskripsi lingkup",
+      "ok": true,
+      "detail": "\"6 tugas dalam lingkup akses Anda.\""
+    },
+    {
+      "name": "B siti 1280: tabel terlihat, kartu tersembunyi",
+      "ok": true,
+      "detail": "[true,false]"
+    },
+    {
+      "name": "B siti 1280: baris [\"t-002\",\"t-003\",\"t-005\",\"t-006\",\"t-004\",\"t-001\"] (urutan presentasi)",
+      "ok": true,
+      "detail": "[\"t-002\",\"t-003\",\"t-005\",\"t-006\",\"t-004\",\"t-001\"]"
+    },
+    {
+      "name": "B siti 1280: opsi filter proyek hanya dalam lingkup (2 proyek + Semua)",
+      "ok": true,
+      "detail": "[\"Semua proyek\",\"PRJ-001 · Renovasi Gedung Kantor Batam\",\"PRJ-002 · Pembangunan Gudang Logistik Tanjung Pinang\"]"
+    },
+    {
+      "name": "B siti 1280: catatan data demo + acuan tanggal tampil",
+      "ok": true,
+      "detail": "Data demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server. Status tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini."
+    },
+    {
+      "name": "B siti 1280: jumlah 'Menampilkan 6 dari 6 tugas.'",
+      "ok": true,
+      "detail": "\"Menampilkan 6 dari 6 tugas.\""
+    },
+    {
+      "name": "B siti 1280: kolom tabel persis Kode, Judul, Proyek, Penanggung Jawab, Status, Prioritas, Tenggat (tanpa Progres)",
+      "ok": true,
+      "detail": "[\"Kode\",\"Judul\",\"Proyek\",\"Penanggung Jawab\",\"Status\",\"Prioritas\",\"Tenggat\"]"
+    },
+    {
+      "name": "B siti 1280: tabel bernama 'Tabel tugas' tanpa gulir horizontal",
+      "ok": true,
+      "detail": "{\"label\":\"Tabel tugas\",\"headers\":[\"Kode\",\"Judul\",\"Proyek\",\"Penanggung Jawab\",\"Status\",\"Prioritas\",\"Tenggat\"],\"scroll\":false}"
+    },
+    {
+      "name": "overflow halaman: siti /tugas 1280",
+      "ok": true,
+      "detail": "1280 <= 1280"
+    },
+    {
+      "name": "axe 0 pelanggaran: siti /tugas 1280",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B dewi 1280: deskripsi lingkup",
+      "ok": true,
+      "detail": "\"2 tugas yang ditugaskan kepada Anda.\""
+    },
+    {
+      "name": "B dewi 1280: tabel terlihat, kartu tersembunyi",
+      "ok": true,
+      "detail": "[true,false]"
+    },
+    {
+      "name": "B dewi 1280: baris [\"t-002\",\"t-006\"] (urutan presentasi)",
+      "ok": true,
+      "detail": "[\"t-002\",\"t-006\"]"
+    },
+    {
+      "name": "B dewi 1280: opsi filter proyek hanya dalam lingkup (1 proyek + Semua)",
+      "ok": true,
+      "detail": "[\"Semua proyek\",\"PRJ-001 · Renovasi Gedung Kantor Batam\"]"
+    },
+    {
+      "name": "B dewi 1280: catatan data demo + acuan tanggal tampil",
+      "ok": true,
+      "detail": "Data demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server. Status tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini."
+    },
+    {
+      "name": "B dewi 1280: jumlah 'Menampilkan 2 dari 2 tugas.'",
+      "ok": true,
+      "detail": "\"Menampilkan 2 dari 2 tugas.\""
+    },
+    {
+      "name": "B dewi 1280: kolom tabel persis Kode, Judul, Proyek, Penanggung Jawab, Status, Prioritas, Tenggat (tanpa Progres)",
+      "ok": true,
+      "detail": "[\"Kode\",\"Judul\",\"Proyek\",\"Penanggung Jawab\",\"Status\",\"Prioritas\",\"Tenggat\"]"
+    },
+    {
+      "name": "B dewi 1280: tabel bernama 'Tabel tugas' tanpa gulir horizontal",
+      "ok": true,
+      "detail": "{\"label\":\"Tabel tugas\",\"headers\":[\"Kode\",\"Judul\",\"Proyek\",\"Penanggung Jawab\",\"Status\",\"Prioritas\",\"Tenggat\"],\"scroll\":false}"
+    },
+    {
+      "name": "overflow halaman: dewi /tugas 1280",
+      "ok": true,
+      "detail": "1280 <= 1280"
+    },
+    {
+      "name": "axe 0 pelanggaran: dewi /tugas 1280",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B rina 1280: deskripsi lingkup",
+      "ok": true,
+      "detail": "\"0 tugas dalam lingkup akses Anda.\""
+    },
+    {
+      "name": "B rina 1280: tabel terlihat, kartu tersembunyi",
+      "ok": true,
+      "detail": "[false,false]"
+    },
+    {
+      "name": "B rina 1280: baris [] (urutan presentasi)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "B rina 1280: opsi filter proyek hanya dalam lingkup (0 proyek + Semua)",
+      "ok": true,
+      "detail": "[\"Semua proyek\"]"
+    },
+    {
+      "name": "B rina 1280: catatan data demo + acuan tanggal tampil",
+      "ok": true,
+      "detail": "Data demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server. Status tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini."
+    },
+    {
+      "name": "B rina 1280: state kosong lingkup dengan penjelasan",
+      "ok": true,
+      "detail": "\"Belum ada tugas dalam lingkup Anda Tugas muncul di sini setelah dibuat di proyek yang Anda tangani atau ikuti.\""
+    },
+    {
+      "name": "overflow halaman: rina /tugas 1280",
+      "ok": true,
+      "detail": "1280 <= 1280"
+    },
+    {
+      "name": "axe 0 pelanggaran: rina /tugas 1280",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi: baris t-002 lengkap (kode, judul, proyek, penanggung jawab dari User, status, prioritas, tenggat Terlambat)",
+      "ok": true,
+      "detail": "[\"TSK-002\",\"Pengecekan sistem kelistrikan lama\",\"PRJ-001 Renovasi Gedung Kantor Batam\",\"Dewi Lestari\",\"Dalam Progres\",\"Tinggi\",\"28 Feb 2026 Terlambat\"]"
+    },
+    {
+      "name": "B budi: baris t-001 Selesai tanpa lencana terlambat",
+      "ok": true,
+      "detail": "[\"TSK-001\",\"Pembongkaran dinding partisi lantai 1\",\"PRJ-001 Renovasi Gedung Kantor Batam\",\"Ahmad Rizal\",\"Selesai\",\"Tinggi\",\"15 Feb 2026\"]"
+    },
+    {
+      "name": "B budi: tiap judul (6 baris) bertaut ke /tugas/[id]",
+      "ok": true,
+      "detail": "[\"/tugas/t-002\",\"/tugas/t-003\",\"/tugas/t-005\",\"/tugas/t-006\",\"/tugas/t-004\",\"/tugas/t-001\"]"
+    },
+    {
+      "name": "B budi: tepat 2 lencana 'Terlambat'",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B filter proyek p-001 → URL ?proyek=p-001 dan 4 baris",
+      "ok": true,
+      "detail": "[\"?proyek=p-001\",[\"t-002\",\"t-003\",\"t-006\",\"t-001\"]]"
+    },
+    {
+      "name": "B jumlah diperbarui 'Menampilkan 4 dari 6 tugas.' (role=status)",
+      "ok": true,
+      "detail": "\"Menampilkan 4 dari 6 tugas.\""
+    },
+    {
+      "name": "B filter proyek + status → URL ?proyek=p-001&status=TODO dan 2 baris",
+      "ok": true,
+      "detail": "[\"?proyek=p-001&status=TODO\",[\"t-003\",\"t-006\"]]"
+    },
+    {
+      "name": "B muat ulang URL yang sama: filter dan hasil dipertahankan (dapat dibagikan)",
+      "ok": true,
+      "detail": "[{\"proyek\":\"p-001\",\"status\":\"TODO\",\"tenggat\":\"\"},[\"t-003\",\"t-006\"]]"
+    },
+    {
+      "name": "B tombol 'Atur ulang filter' tampil saat filter aktif, tinggi >= 44px",
+      "ok": true,
+      "detail": "{\"h\":44,\"text\":\"Atur ulang filter\"}"
+    },
+    {
+      "name": "B reset: URL /tugas tanpa query, semua filter 'Semua', 6 baris",
+      "ok": true,
+      "detail": "[\"\",{\"proyek\":\"\",\"status\":\"\",\"tenggat\":\"\"},[\"t-002\",\"t-003\",\"t-005\",\"t-006\",\"t-004\",\"t-001\"]]"
+    },
+    {
+      "name": "B reset: tombol reset tidak tampil tanpa filter aktif",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B filter tanpa hasil: state 'filter kosong' + aksi atur ulang",
+      "ok": true,
+      "detail": "\"Tidak ada tugas yang cocok dengan filter Ubah pilihan filter atau atur ulang untuk melihat semua tugas dalam lingkup Anda. Atur ulang filter\""
+    },
+    {
+      "name": "axe 0 pelanggaran: budi filter kosong 1280",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B Selesai + Tenggat: filter kosong menjelaskan bahwa tugas Selesai tidak punya status tenggat",
+      "ok": true,
+      "detail": "\"Tidak ada tugas yang cocok dengan filter Tugas Selesai tidak memiliki status tenggat. Kosongkan pilihan Tenggat untuk melihat tugas yang sudah selesai. Atur ulang filter\""
+    },
+    {
+      "name": "B URL langsung ?tenggat=OVERDUE: 2 baris terlambat, pilihan tenggat 'OVERDUE'",
+      "ok": true,
+      "detail": "[[\"t-002\",\"t-003\"],{\"proyek\":\"\",\"status\":\"\",\"tenggat\":\"OVERDUE\"}]"
+    },
+    {
+      "name": "B ?status tidak dikenal diabaikan: 6 baris, pilihan status 'Semua'",
+      "ok": true,
+      "detail": "[[\"t-002\",\"t-003\",\"t-005\",\"t-006\",\"t-004\",\"t-001\"],{\"proyek\":\"\",\"status\":\"\",\"tenggat\":\"\"}]"
+    },
+    {
+      "name": "B klik judul membuka /tugas/t-005 (navigasi klien)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B kembali dari detail: URL ?proyek=p-002 dan filter tetap",
+      "ok": true,
+      "detail": "[\"?proyek=p-002\",{\"proyek\":\"p-002\",\"status\":\"\",\"tenggat\":\"\"},[\"t-005\",\"t-004\"]]"
+    },
+    {
+      "name": "B keyboard: select proyek dapat difokus dan penanda fokus berbeda dari keadaan tanpa fokus",
+      "ok": true,
+      "detail": "{\"idle\":{\"outline\":\"none 3px\",\"shadow\":\"none\",\"border\":\"rgb(128, 134, 140)\"},\"focused\":{\"outline\":\"solid 2px\",\"shadow\":\"none\",\"border\":\"rgb(128, 134, 140)\"}}"
+    },
+    {
+      "name": "B keyboard: Tab berikutnya ke select status",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B keyboard: ArrowDown pada Status memfilter (URL ?proyek=p-002&status=TODO, 1 baris) dan fokus tetap di select Status",
+      "ok": true,
+      "detail": "[\"?proyek=p-002&status=TODO\",[\"t-005\"],\"filter-status\"]"
+    },
+    {
+      "name": "B filter berlabel Proyek, Status, Tenggat",
+      "ok": true,
+      "detail": "[\"Proyek\",\"Status\",\"Tenggat\"]"
+    },
+    {
+      "name": "B dewi ?proyek=p-002: 'Proyek tidak ditemukan dalam lingkup Anda.' tanpa daftar",
+      "ok": true,
+      "detail": "\"Proyek tidak ditemukan dalam lingkup Anda. Periksa tautan yang Anda buka, atau atur ulang filter untuk melihat semua tugas Anda. Atur ulang filter\""
+    },
+    {
+      "name": "B dewi ?proyek=p-002: nama/kode proyek di luar lingkup tidak pernah terlihat",
+      "ok": true,
+      "detail": "null"
+    },
+    {
+      "name": "B dewi ?proyek=p-002: opsi proyek hanya 'Semua proyek' + PRJ-001",
+      "ok": true,
+      "detail": "[\"Semua proyek\",\"PRJ-001 · Renovasi Gedung Kantor Batam\"]"
+    },
+    {
+      "name": "B dewi ?proyek=p-999: 'Proyek tidak ditemukan dalam lingkup Anda.' tanpa daftar",
+      "ok": true,
+      "detail": "\"Proyek tidak ditemukan dalam lingkup Anda. Periksa tautan yang Anda buka, atau atur ulang filter untuk melihat semua tugas Anda. Atur ulang filter\""
+    },
+    {
+      "name": "B dewi ?proyek=p-999: nama/kode proyek di luar lingkup tidak pernah terlihat",
+      "ok": true,
+      "detail": "null"
+    },
+    {
+      "name": "B dewi ?proyek=p-999: opsi proyek hanya 'Semua proyek' + PRJ-001",
+      "ok": true,
+      "detail": "[\"Semua proyek\",\"PRJ-001 · Renovasi Gedung Kantor Batam\"]"
+    },
+    {
+      "name": "B pesan untuk proyek di luar lingkup dan proyek tidak ada identik",
+      "ok": true,
+      "detail": "[\"Proyek tidak ditemukan dalam lingkup Anda. Periksa tautan yang Anda buka, atau atur ulang filter untuk melihat semua tugas Anda. Atur ulang filter\",\"Proyek tidak ditemukan dalam lingkup Anda. Periksa tautan yang Anda buka, atau atur ulang filter untuk melihat semua tugas Anda. Atur ulang filter\"]"
+    },
+    {
+      "name": "B state 'tidak ditemukan' masih tampil saat axe/tangkapan",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "axe 0 pelanggaran: dewi tidak ditemukan 1280",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B kontrol positif: pengamat kebocoran mendeteksi kode proyek yang memang tampil",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B siti ?proyek=p-003 (bukan proyeknya): tidak ditemukan",
+      "ok": true,
+      "detail": "\"Proyek tidak ditemukan dalam lingkup Anda. Periksa tautan yang Anda buka, atau atur ulang filter untuk melihat semua tugas Anda. Atur ulang filter\""
+    },
+    {
+      "name": "B siti: ubah Status dari keadaan tidak ditemukan → ?status=IN_PROGRESS tanpa proyek, daftar tampil",
+      "ok": true,
+      "detail": "[\"?status=IN_PROGRESS\",\"list\",[\"t-002\",\"t-004\"]]"
+    },
+    {
+      "name": "B hook uji development tersedia",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B tugas runtime (21 Mar 2026) muncul di posisi ke-3, setelah 2 tugas terlambat",
+      "ok": true,
+      "detail": "[\"t-002\",\"t-003\",\"t-007\",\"t-005\",\"t-006\",\"t-004\",\"t-001\"]"
+    },
+    {
+      "name": "B tugas runtime: lencana 'Jatuh tempo hari ini' dan 'Belum ditugaskan'",
+      "ok": true,
+      "detail": "[\"TSK-007\",\"Survei titik akses\",\"PRJ-003 Pengerjaan Jalan Akses Pelabuhan\",\"Belum ditugaskan\",\"Belum Dimulai\",\"Sedang\",\"21 Mar 2026 Jatuh tempo hari ini\"]"
+    },
+    {
+      "name": "B jumlah diperbarui tanpa muat ulang 'Menampilkan 7 dari 7 tugas.'",
+      "ok": true,
+      "detail": "\"Menampilkan 7 dari 7 tugas.\""
+    },
+    {
+      "name": "B tabel 1280 tetap tanpa gulir horizontal dengan lencana terpanjang 'Jatuh tempo hari ini'",
+      "ok": true,
+      "detail": "{\"scroll\":974,\"client\":974}"
+    },
+    {
+      "name": "overflow halaman: budi /tugas runtime 1280",
+      "ok": true,
+      "detail": "1280 <= 1280"
+    },
+    {
+      "name": "B ahmad 375: kartu terlihat, tabel tersembunyi",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B ahmad 375: kartu [\"t-002\",\"t-003\",\"t-005\",\"t-006\",\"t-004\",\"t-001\"] (urutan presentasi)",
+      "ok": true,
+      "detail": "[\"t-002\",\"t-003\",\"t-005\",\"t-006\",\"t-004\",\"t-001\"]"
+    },
+    {
+      "name": "B ahmad 375: satu kolom (lebar dan x sama, di dalam viewport)",
+      "ok": true,
+      "detail": "[\"16/343\",\"16/343\",\"16/343\",\"16/343\",\"16/343\",\"16/343\"]"
+    },
+    {
+      "name": "B ahmad 375: tiap kartu satu tautan ke /tugas/[id] (seluruh kartu area sentuh >= 44px), tanpa aksi hover-only",
+      "ok": true,
+      "detail": "[[1,\"/tugas/t-002\",226],[1,\"/tugas/t-003\",250],[1,\"/tugas/t-005\",246],[1,\"/tugas/t-006\",226],[1,\"/tugas/t-004\",246],[1,\"/tugas/t-001\",196]]"
+    },
+    {
+      "name": "B ahmad 375: kartu memuat proyek, penanggung jawab, status, dan progres berlabel '(data demo)'",
+      "ok": true,
+      "detail": "[\"TSK-002 Pengecekan sistem kelistrikan lama PRJ-001 · Renovasi Gedung Kantor Batam Dalam Progres Prioritas Tinggi Terlambat · 28 Feb 2026 60% (data demo) Penangg\",\"TSK-003 Pembersihan material sisa pembongkaran PRJ-001 · Renovasi Gedung Kantor Batam Belum Dimulai Prioritas Sedang Terlambat · 5 Mar 2026 0% (data demo) Penan\",\"TSK-005 Pemesanan baja WF untuk struktur PRJ-002 · Pembangunan Gudang Logistik Tanjung Pinang Belum Dimulai Prioritas Tinggi Mendatang · 25 Mar 2026 0% (data de\",\"TSK-006 Pemasangan keramik lobby PRJ-001 · Renovasi Gedung Kantor Batam Belum Dimulai Prioritas Sedang Mendatang · 1 Apr 2026 0% (data demo) Penanggung jawab: D\",\"TSK-004 Pembuatan pondasi footplate PRJ-002 · Pembangunan Gudang Logistik Tanjung Pinang Dalam Progres Prioritas Tinggi Mendatang · 10 Apr 2026 35% (data demo) \",\"TSK-001 Pembongkaran dinding partisi lantai 1 PRJ-001 · Renovasi Gedung Kantor Batam Selesai Prioritas Tinggi 100% (data demo) Penanggung jawab: Ahmad Rizal\"]"
+    },
+    {
+      "name": "B ahmad 375: filter native ditumpuk (x sama, y naik), tinggi >= 44px, font >= 16px",
+      "ok": true,
+      "detail": "[{\"x\":16,\"y\":388,\"w\":343,\"h\":44,\"right\":359,\"font\":16},{\"x\":16,\"y\":470,\"w\":343,\"h\":44,\"right\":359,\"font\":16},{\"x\":16,\"y\":552,\"w\":343,\"h\":44,\"right\":359,\"font\":16}]"
+    },
+    {
+      "name": "B ahmad 375: progres kartu tidak terjepit (bar >= 48px) dan persen tidak menimpa '(data demo)'",
+      "ok": true,
+      "detail": "[{\"bar\":188,\"spans\":2,\"overlap\":false},{\"bar\":188,\"spans\":2,\"overlap\":false},{\"bar\":188,\"spans\":2,\"overlap\":false},{\"bar\":188,\"spans\":2,\"overlap\":false},{\"bar\":188,\"spans\":2,\"overlap\":false},{\"bar\":188,\"spans\":2,\"overlap\":false}]"
+    },
+    {
+      "name": "overflow halaman: ahmad /tugas 375",
+      "ok": true,
+      "detail": "375 <= 375"
+    },
+    {
+      "name": "axe 0 pelanggaran: ahmad /tugas 375",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B dewi 375: kartu terlihat, tabel tersembunyi",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B dewi 375: kartu [\"t-002\",\"t-006\"] (urutan presentasi)",
+      "ok": true,
+      "detail": "[\"t-002\",\"t-006\"]"
+    },
+    {
+      "name": "B dewi 375: satu kolom (lebar dan x sama, di dalam viewport)",
+      "ok": true,
+      "detail": "[\"16/343\",\"16/343\"]"
+    },
+    {
+      "name": "B dewi 375: tiap kartu satu tautan ke /tugas/[id] (seluruh kartu area sentuh >= 44px), tanpa aksi hover-only",
+      "ok": true,
+      "detail": "[[1,\"/tugas/t-002\",226],[1,\"/tugas/t-006\",226]]"
+    },
+    {
+      "name": "B dewi 375: kartu memuat proyek, penanggung jawab, status, dan progres berlabel '(data demo)'",
+      "ok": true,
+      "detail": "[\"TSK-002 Pengecekan sistem kelistrikan lama PRJ-001 · Renovasi Gedung Kantor Batam Dalam Progres Prioritas Tinggi Terlambat · 28 Feb 2026 60% (data demo) Penangg\",\"TSK-006 Pemasangan keramik lobby PRJ-001 · Renovasi Gedung Kantor Batam Belum Dimulai Prioritas Sedang Mendatang · 1 Apr 2026 0% (data demo) Penanggung jawab: D\"]"
+    },
+    {
+      "name": "B dewi 375: filter native ditumpuk (x sama, y naik), tinggi >= 44px, font >= 16px",
+      "ok": true,
+      "detail": "[{\"x\":16,\"y\":388,\"w\":343,\"h\":44,\"right\":359,\"font\":16},{\"x\":16,\"y\":470,\"w\":343,\"h\":44,\"right\":359,\"font\":16},{\"x\":16,\"y\":552,\"w\":343,\"h\":44,\"right\":359,\"font\":16}]"
+    },
+    {
+      "name": "B dewi 375: progres kartu tidak terjepit (bar >= 48px) dan persen tidak menimpa '(data demo)'",
+      "ok": true,
+      "detail": "[{\"bar\":188,\"spans\":2,\"overlap\":false},{\"bar\":188,\"spans\":2,\"overlap\":false}]"
+    },
+    {
+      "name": "overflow halaman: dewi /tugas 375",
+      "ok": true,
+      "detail": "375 <= 375"
+    },
+    {
+      "name": "axe 0 pelanggaran: dewi /tugas 375",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B dewi 375: ketuk kartu membuka /tugas/t-006 tanpa muat ulang dokumen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B rina 375: state kosong lingkup, tanpa kartu",
+      "ok": true,
+      "detail": "\"Belum ada tugas dalam lingkup Anda Tugas muncul di sini setelah dibuat di proyek yang Anda tangani atau ikuti.\""
+    },
+    {
+      "name": "overflow halaman: rina /tugas 375",
+      "ok": true,
+      "detail": "375 <= 375"
+    },
+    {
+      "name": "axe 0 pelanggaran: rina /tugas 375",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B siti 768: kartu (bukan tabel), urutan presentasi",
+      "ok": true,
+      "detail": "[\"t-002\",\"t-003\",\"t-005\",\"t-006\",\"t-004\",\"t-001\"]"
+    },
+    {
+      "name": "B siti 768: dua kolom kartu",
+      "ok": true,
+      "detail": "[16,392]"
+    },
+    {
+      "name": "overflow halaman: siti /tugas 768",
+      "ok": true,
+      "detail": "768 <= 768"
+    },
+    {
+      "name": "axe 0 pelanggaran: siti /tugas 768",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B detail proyek 1280: tiap sel progres tabel tugas berlabel '(data demo)'",
+      "ok": true,
+      "detail": "[\"100% (data demo)\",\"60% (data demo)\",\"0% (data demo)\",\"0% (data demo)\"]"
+    },
+    {
+      "name": "B detail proyek 1280: nama progressbar menyebut data demo untuk pembaca layar",
+      "ok": true,
+      "detail": "[\"Progres TSK-001 (data demo)\",\"Progres TSK-002 (data demo)\",\"Progres TSK-003 (data demo)\",\"Progres TSK-006 (data demo)\"]"
+    },
+    {
+      "name": "B detail proyek 1280: bar progres >= 48px dan persen tidak menimpa '(data demo)'",
+      "ok": true,
+      "detail": "[{\"bar\":80,\"spans\":2,\"overlap\":false},{\"bar\":80,\"spans\":2,\"overlap\":false},{\"bar\":80,\"spans\":2,\"overlap\":false},{\"bar\":80,\"spans\":2,\"overlap\":false}]"
+    },
+    {
+      "name": "axe 0 pelanggaran: budi detail proyek tab tugas 1280",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B detail proyek 375: TaskCard berlabel '(data demo)' pada progres",
+      "ok": true,
+      "detail": "[true,true,true,true]"
+    },
+    {
+      "name": "overflow halaman: budi detail proyek tab tugas 375",
+      "ok": true,
+      "detail": "375 <= 375"
+    },
+    {
+      "name": "axe 0 pelanggaran: budi detail proyek tab tugas 375",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B style guide: semua contoh TaskCard berlabel '(data demo)'",
+      "ok": true,
+      "detail": "[true,true,true]"
+    }
+  ],
+  "measurements": {
+    "budi 1280": {
+      "description": "6 tugas dalam lingkup akses Anda.",
+      "count": "Menampilkan 6 dari 6 tugas.",
+      "state": "list",
+      "stateText": null,
+      "rows": [
+        "t-002",
+        "t-003",
+        "t-005",
+        "t-006",
+        "t-004",
+        "t-001"
+      ],
+      "cards": [],
+      "tableVisible": true,
+      "cardsVisible": false,
+      "filters": {
+        "proyek": "",
+        "status": "",
+        "tenggat": ""
+      },
+      "projectOptions": [
+        "Semua proyek",
+        "PRJ-001 · Renovasi Gedung Kantor Batam",
+        "PRJ-002 · Pembangunan Gudang Logistik Tanjung Pinang",
+        "PRJ-003 · Pengerjaan Jalan Akses Pelabuhan",
+        "PRJ-004 · Pembangunan Pos Keamanan Batang Tembesi",
+        "PRJ-005 · Perbaikan Jembatan Kayu Angkut"
+      ],
+      "search": "",
+      "path": "/tugas"
+    },
+    "axe budi /tugas 1280": [],
+    "siti 1280": {
+      "description": "6 tugas dalam lingkup akses Anda.",
+      "count": "Menampilkan 6 dari 6 tugas.",
+      "state": "list",
+      "stateText": null,
+      "rows": [
+        "t-002",
+        "t-003",
+        "t-005",
+        "t-006",
+        "t-004",
+        "t-001"
+      ],
+      "cards": [],
+      "tableVisible": true,
+      "cardsVisible": false,
+      "filters": {
+        "proyek": "",
+        "status": "",
+        "tenggat": ""
+      },
+      "projectOptions": [
+        "Semua proyek",
+        "PRJ-001 · Renovasi Gedung Kantor Batam",
+        "PRJ-002 · Pembangunan Gudang Logistik Tanjung Pinang"
+      ],
+      "search": "",
+      "path": "/tugas"
+    },
+    "axe siti /tugas 1280": [],
+    "dewi 1280": {
+      "description": "2 tugas yang ditugaskan kepada Anda.",
+      "count": "Menampilkan 2 dari 2 tugas.",
+      "state": "list",
+      "stateText": null,
+      "rows": [
+        "t-002",
+        "t-006"
+      ],
+      "cards": [],
+      "tableVisible": true,
+      "cardsVisible": false,
+      "filters": {
+        "proyek": "",
+        "status": "",
+        "tenggat": ""
+      },
+      "projectOptions": [
+        "Semua proyek",
+        "PRJ-001 · Renovasi Gedung Kantor Batam"
+      ],
+      "search": "",
+      "path": "/tugas"
+    },
+    "axe dewi /tugas 1280": [],
+    "rina 1280": {
+      "description": "0 tugas dalam lingkup akses Anda.",
+      "count": null,
+      "state": "task-empty",
+      "stateText": "Belum ada tugas dalam lingkup Anda Tugas muncul di sini setelah dibuat di proyek yang Anda tangani atau ikuti.",
+      "rows": [],
+      "cards": [],
+      "tableVisible": false,
+      "cardsVisible": false,
+      "filters": {
+        "proyek": "",
+        "status": "",
+        "tenggat": ""
+      },
+      "projectOptions": [
+        "Semua proyek"
+      ],
+      "search": "",
+      "path": "/tugas"
+    },
+    "axe rina /tugas 1280": [],
+    "budi baris": [
+      {
+        "id": "t-002",
+        "cells": [
+          "TSK-002",
+          "Pengecekan sistem kelistrikan lama",
+          "PRJ-001 Renovasi Gedung Kantor Batam",
+          "Dewi Lestari",
+          "Dalam Progres",
+          "Tinggi",
+          "28 Feb 2026 Terlambat"
+        ],
+        "href": "/tugas/t-002"
+      },
+      {
+        "id": "t-003",
+        "cells": [
+          "TSK-003",
+          "Pembersihan material sisa pembongkaran",
+          "PRJ-001 Renovasi Gedung Kantor Batam",
+          "Eko Prasetyo",
+          "Belum Dimulai",
+          "Sedang",
+          "5 Mar 2026 Terlambat"
+        ],
+        "href": "/tugas/t-003"
+      },
+      {
+        "id": "t-005",
+        "cells": [
+          "TSK-005",
+          "Pemesanan baja WF untuk struktur",
+          "PRJ-002 Pembangunan Gudang Logistik Tanjung Pinang",
+          "Eko Prasetyo",
+          "Belum Dimulai",
+          "Tinggi",
+          "25 Mar 2026 Mendatang"
+        ],
+        "href": "/tugas/t-005"
+      },
+      {
+        "id": "t-006",
+        "cells": [
+          "TSK-006",
+          "Pemasangan keramik lobby",
+          "PRJ-001 Renovasi Gedung Kantor Batam",
+          "Dewi Lestari",
+          "Belum Dimulai",
+          "Sedang",
+          "1 Apr 2026 Mendatang"
+        ],
+        "href": "/tugas/t-006"
+      },
+      {
+        "id": "t-004",
+        "cells": [
+          "TSK-004",
+          "Pembuatan pondasi footplate",
+          "PRJ-002 Pembangunan Gudang Logistik Tanjung Pinang",
+          "Ahmad Rizal",
+          "Dalam Progres",
+          "Tinggi",
+          "10 Apr 2026 Mendatang"
+        ],
+        "href": "/tugas/t-004"
+      },
+      {
+        "id": "t-001",
+        "cells": [
+          "TSK-001",
+          "Pembongkaran dinding partisi lantai 1",
+          "PRJ-001 Renovasi Gedung Kantor Batam",
+          "Ahmad Rizal",
+          "Selesai",
+          "Tinggi",
+          "15 Feb 2026"
+        ],
+        "href": "/tugas/t-001"
+      }
+    ],
+    "axe budi filter kosong 1280": [],
+    "axe dewi tidak ditemukan 1280": [],
+    "ahmad 375": {
+      "description": "6 tugas dalam lingkup akses Anda.",
+      "count": "Menampilkan 6 dari 6 tugas.",
+      "state": "list",
+      "stateText": null,
+      "rows": [],
+      "cards": [
+        "t-002",
+        "t-003",
+        "t-005",
+        "t-006",
+        "t-004",
+        "t-001"
+      ],
+      "tableVisible": false,
+      "cardsVisible": true,
+      "filters": {
+        "proyek": "",
+        "status": "",
+        "tenggat": ""
+      },
+      "projectOptions": [
+        "Semua proyek",
+        "PRJ-001 · Renovasi Gedung Kantor Batam",
+        "PRJ-002 · Pembangunan Gudang Logistik Tanjung Pinang"
+      ],
+      "search": "",
+      "path": "/tugas"
+    },
+    "ahmad 375 geometri": {
+      "cards": [
+        {
+          "x": 16,
+          "y": 684,
+          "w": 343,
+          "h": 226,
+          "right": 359,
+          "links": 1,
+          "href": "/tugas/t-002",
+          "hoverOnly": 0,
+          "text": "TSK-002 Pengecekan sistem kelistrikan lama PRJ-001 · Renovasi Gedung Kantor Batam Dalam Progres Prioritas Tinggi Terlambat · 28 Feb 2026 60% (data demo) Penanggung jawab: Dewi Lestari"
+        },
+        {
+          "x": 16,
+          "y": 926,
+          "w": 343,
+          "h": 250,
+          "right": 359,
+          "links": 1,
+          "href": "/tugas/t-003",
+          "hoverOnly": 0,
+          "text": "TSK-003 Pembersihan material sisa pembongkaran PRJ-001 · Renovasi Gedung Kantor Batam Belum Dimulai Prioritas Sedang Terlambat · 5 Mar 2026 0% (data demo) Penanggung jawab: Eko Prasetyo"
+        },
+        {
+          "x": 16,
+          "y": 1192,
+          "w": 343,
+          "h": 246,
+          "right": 359,
+          "links": 1,
+          "href": "/tugas/t-005",
+          "hoverOnly": 0,
+          "text": "TSK-005 Pemesanan baja WF untuk struktur PRJ-002 · Pembangunan Gudang Logistik Tanjung Pinang Belum Dimulai Prioritas Tinggi Mendatang · 25 Mar 2026 0% (data demo) Penanggung jawab: Eko Prasetyo"
+        },
+        {
+          "x": 16,
+          "y": 1454,
+          "w": 343,
+          "h": 226,
+          "right": 359,
+          "links": 1,
+          "href": "/tugas/t-006",
+          "hoverOnly": 0,
+          "text": "TSK-006 Pemasangan keramik lobby PRJ-001 · Renovasi Gedung Kantor Batam Belum Dimulai Prioritas Sedang Mendatang · 1 Apr 2026 0% (data demo) Penanggung jawab: Dewi Lestari"
+        },
+        {
+          "x": 16,
+          "y": 1696,
+          "w": 343,
+          "h": 246,
+          "right": 359,
+          "links": 1,
+          "href": "/tugas/t-004",
+          "hoverOnly": 0,
+          "text": "TSK-004 Pembuatan pondasi footplate PRJ-002 · Pembangunan Gudang Logistik Tanjung Pinang Dalam Progres Prioritas Tinggi Mendatang · 10 Apr 2026 35% (data demo) Penanggung jawab: Ahmad Rizal"
+        },
+        {
+          "x": 16,
+          "y": 1958,
+          "w": 343,
+          "h": 196,
+          "right": 359,
+          "links": 1,
+          "href": "/tugas/t-001",
+          "hoverOnly": 0,
+          "text": "TSK-001 Pembongkaran dinding partisi lantai 1 PRJ-001 · Renovasi Gedung Kantor Batam Selesai Prioritas Tinggi 100% (data demo) Penanggung jawab: Ahmad Rizal"
+        }
+      ],
+      "sel": [
+        {
+          "x": 16,
+          "y": 388,
+          "w": 343,
+          "h": 44,
+          "right": 359,
+          "font": 16
+        },
+        {
+          "x": 16,
+          "y": 470,
+          "w": 343,
+          "h": 44,
+          "right": 359,
+          "font": 16
+        },
+        {
+          "x": 16,
+          "y": 552,
+          "w": 343,
+          "h": 44,
+          "right": 359,
+          "font": 16
+        }
+      ]
+    },
+    "axe ahmad /tugas 375": [],
+    "dewi 375": {
+      "description": "2 tugas yang ditugaskan kepada Anda.",
+      "count": "Menampilkan 2 dari 2 tugas.",
+      "state": "list",
+      "stateText": null,
+      "rows": [],
+      "cards": [
+        "t-002",
+        "t-006"
+      ],
+      "tableVisible": false,
+      "cardsVisible": true,
+      "filters": {
+        "proyek": "",
+        "status": "",
+        "tenggat": ""
+      },
+      "projectOptions": [
+        "Semua proyek",
+        "PRJ-001 · Renovasi Gedung Kantor Batam"
+      ],
+      "search": "",
+      "path": "/tugas"
+    },
+    "dewi 375 geometri": {
+      "cards": [
+        {
+          "x": 16,
+          "y": 684,
+          "w": 343,
+          "h": 226,
+          "right": 359,
+          "links": 1,
+          "href": "/tugas/t-002",
+          "hoverOnly": 0,
+          "text": "TSK-002 Pengecekan sistem kelistrikan lama PRJ-001 · Renovasi Gedung Kantor Batam Dalam Progres Prioritas Tinggi Terlambat · 28 Feb 2026 60% (data demo) Penanggung jawab: Dewi Lestari"
+        },
+        {
+          "x": 16,
+          "y": 926,
+          "w": 343,
+          "h": 226,
+          "right": 359,
+          "links": 1,
+          "href": "/tugas/t-006",
+          "hoverOnly": 0,
+          "text": "TSK-006 Pemasangan keramik lobby PRJ-001 · Renovasi Gedung Kantor Batam Belum Dimulai Prioritas Sedang Mendatang · 1 Apr 2026 0% (data demo) Penanggung jawab: Dewi Lestari"
+        }
+      ],
+      "sel": [
+        {
+          "x": 16,
+          "y": 388,
+          "w": 343,
+          "h": 44,
+          "right": 359,
+          "font": 16
+        },
+        {
+          "x": 16,
+          "y": 470,
+          "w": 343,
+          "h": 44,
+          "right": 359,
+          "font": 16
+        },
+        {
+          "x": 16,
+          "y": 552,
+          "w": 343,
+          "h": 44,
+          "right": 359,
+          "font": 16
+        }
+      ]
+    },
+    "axe dewi /tugas 375": [],
+    "axe rina /tugas 375": [],
+    "axe siti /tugas 768": [],
+    "axe budi detail proyek tab tugas 1280": [],
+    "axe budi detail proyek tab tugas 375": []
+  },
+  "failures": []
+}

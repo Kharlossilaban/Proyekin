@@ -5,7 +5,13 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { DeadlineBadge } from "@/components/ui/deadline-badge";
 import { ProgressBar } from "@/components/ui/progress-bar";
-import { TASK_PRIORITY_LABELS, TASK_PRIORITY_TONES, TASK_STATUS_LABELS, TASK_STATUS_TONES } from "@/lib/labels";
+import {
+  TASK_PRIORITY_LABELS,
+  TASK_PRIORITY_TONES,
+  TASK_PROGRESS_DEMO_LABEL,
+  TASK_STATUS_LABELS,
+  TASK_STATUS_TONES,
+} from "@/lib/labels";
 import { cn } from "@/lib/utils";
 import type { Task } from "@/types";
 
@@ -24,6 +30,7 @@ type TaskCardProps = {
 
 /**
  * Kartu tugas satu kolom untuk mobile (Mandor/Anggota Tim). Presentasi saja: tidak ada aksi ubah/hapus/penugasan.
+ * Progres hanya ditampilkan dan selalu diberi penanda "(data demo)" (keputusan Owner); nama progressbar juga menyebutnya.
  * Status memakai label + titik (tidak hanya warna); tenggat memakai `DeadlineBadge` (acuan demo, bukan hari ini).
  */
 function TaskCard({ task, projectLabel, assigneeName, href, titleAs: Title = "h3", className }: TaskCardProps) {
@@ -59,7 +66,12 @@ function TaskCard({ task, projectLabel, assigneeName, href, titleAs: Title = "h3
         <DeadlineBadge task={task} showDate />
       </div>
 
-      <ProgressBar value={task.progress} label={`Progres ${task.code}`} />
+      <div data-slot="task-progress" className="flex items-center gap-2">
+        <ProgressBar value={task.progress} label={`Progres ${task.code} ${TASK_PROGRESS_DEMO_LABEL}`} className="min-w-0 flex-1" />{" "}
+        <span aria-hidden="true" className="shrink-0 text-xs text-muted-foreground">
+          {TASK_PROGRESS_DEMO_LABEL}
+        </span>
+      </div>
 
       {assigneeName ? <p className="text-sm text-graphite">Penanggung jawab: {assigneeName}</p> : null}
     </Card>

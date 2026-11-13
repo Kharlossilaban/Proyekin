@@ -272,3 +272,47 @@ export function getDashboardEmptyText(scope: DashboardScope): { title: string; d
         description: "Proyek dan ringkasannya muncul di sini setelah Owner menetapkan Anda sebagai Admin penanggung jawab sebuah proyek.",
       };
 }
+
+// ---------- U4-8: daftar tugas /tugas ----------
+// Copy disusun dengan design:ux-copy. Label status/prioritas/tenggat tetap dari peta di atas (satu sumber).
+
+/** Tugas tanpa penanggung jawab (dipakai daftar tugas dan detail proyek). */
+export const TASK_UNASSIGNED = "Belum ditugaskan";
+
+/** Penanda di samping progres tugas: nilai progres adalah data demo, bukan kondisi lapangan (keputusan Owner). */
+export const TASK_PROGRESS_DEMO_LABEL = "(data demo)";
+
+export const TASK_LIST_TEXT = {
+  loading: "Memuat daftar tugas",
+  sectionTitle: "Daftar tugas",
+  listLabel: "Daftar tugas",
+  tableLabel: "Tabel tugas",
+  filtersLabel: "Filter tugas",
+  filterProject: "Proyek",
+  filterStatus: "Status",
+  filterDeadline: "Tenggat",
+  allProjects: "Semua proyek",
+  allStatuses: "Semua status",
+  allDeadlines: "Semua tenggat",
+  reset: "Atur ulang filter",
+  /** Sama untuk proyek yang tidak ada maupun di luar lingkup (tidak mengungkap keberadaan proyek). */
+  notFoundTitle: "Proyek tidak ditemukan dalam lingkup Anda.",
+  notFoundDescription: "Periksa tautan yang Anda buka, atau atur ulang filter untuk melihat semua tugas Anda.",
+  filterEmptyTitle: "Tidak ada tugas yang cocok dengan filter",
+  filterEmptyDescription: "Ubah pilihan filter atau atur ulang untuk melihat semua tugas dalam lingkup Anda.",
+  /** Status Selesai + filter Tenggat tidak pernah cocok: tugas Selesai tidak punya status tenggat. */
+  filterEmptyDoneDeadline: "Tugas Selesai tidak memiliki status tenggat. Kosongkan pilihan Tenggat untuk melihat tugas yang sudah selesai.",
+} as const;
+
+/** Deskripsi halaman. `ownOnly` dari `seesOnlyOwnTasks` (access.ts): Anggota Tim hanya melihat tugas miliknya. */
+export const getTaskListDescription = (total: number, ownOnly: boolean): string =>
+  ownOnly ? `${total} tugas yang ditugaskan kepada Anda.` : `${total} tugas dalam lingkup akses Anda.`;
+
+/** Jumlah hasil (diumumkan lewat role="status" saat filter berubah). */
+export const getTaskListCountText = (shown: number, total: number): string => `Menampilkan ${shown} dari ${total} tugas.`;
+
+/** State kosong lingkup (belum ada tugas sama sekali untuk pengguna ini). */
+export const getTaskListEmptyText = (ownOnly: boolean): { title: string; description: string } =>
+  ownOnly
+    ? { title: "Belum ada tugas untuk Anda", description: "Tugas muncul di sini setelah ditugaskan kepada Anda." }
+    : { title: "Belum ada tugas dalam lingkup Anda", description: "Tugas muncul di sini setelah dibuat di proyek yang Anda tangani atau ikuti." };
