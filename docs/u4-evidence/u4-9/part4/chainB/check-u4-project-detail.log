@@ -1,0 +1,19 @@
+
+> proyekin@0.1.0 check:u4-project-detail
+> node scripts/check-u4-project-detail.mjs ../docs/u4-evidence/u4-9/part4/chainB/u4-project-detail
+
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+[TypeError: fetch failed] {
+  [cause]: Error: read ECONNRESET
+      at TCP.onStreamRead (node:internal/stream_base_commons:216:20) {
+    errno: -4077,
+    code: 'ECONNRESET',
+    syscall: 'read'
+  }
+}
+
+Node.js v24.18.0
+EXIT=1

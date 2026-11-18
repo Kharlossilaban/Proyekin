@@ -1,0 +1,11 @@
+check:u4-project-detail => ok=643 FAIL=1 EXIT=1
+check:browser => ok=0 FAIL=0 EXIT=0
+check:u4-components => ok=41 FAIL=1 EXIT=1
+check:u4-projects => ok=261 FAIL=0 EXIT=0
+check:u4-project-crud => ok=129 FAIL=0 EXIT=0
+check:u4-project-members => ok=14 FAIL=0 EXIT=1
+check:dashboard-access => ok=95 FAIL=0 EXIT=0
+check:responsive-lists => ok=471 FAIL=2 EXIT=1
+check:login-touch => ok=47 FAIL=1 EXIT=1
+check:u4-tasks => ok=173 FAIL=0 EXIT=0
+DONE

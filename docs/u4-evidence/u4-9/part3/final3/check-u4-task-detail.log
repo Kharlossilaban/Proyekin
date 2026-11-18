@@ -1,0 +1,50 @@
+
+> proyekin@0.1.0 check:u4-task-detail
+> node scripts/check-u4-task-detail.mjs ../docs/u4-evidence/u4-9/part3/final3/task-detail
+
+ok:   A Owner melihat semua 6 tugas diharapkan ["t-001","t-002","t-003","t-004","t-005","t-006"], hasil ["t-001","t-002","t-003","t-004","t-005","t-006"]
+ok:   A Siti (Admin principal p-001, p-002) melihat semua 6 tugas diharapkan ["t-001","t-002","t-003","t-004","t-005","t-006"], hasil ["t-001","t-002","t-003","t-004","t-005","t-006"]
+ok:   A Rina (Admin Kantor tanpa proyek) tidak melihat tugas apa pun diharapkan [], hasil []
+ok:   A Ahmad (Mandor p-001, p-002) melihat semua 6 tugas proyek anggotanya (G5) diharapkan ["t-001","t-002","t-003","t-004","t-005","t-006"], hasil ["t-001","t-002","t-003","t-004","t-005","t-006"]
+ok:   A Eko (Mandor p-001, p-002) melihat semua 6 tugas diharapkan ["t-001","t-002","t-003","t-004","t-005","t-006"], hasil ["t-001","t-002","t-003","t-004","t-005","t-006"]
+ok:   A Dewi (Anggota Tim) hanya tugas miliknya t-002 dan t-006 (J5) diharapkan ["t-002","t-006"], hasil ["t-002","t-006"]
+ok:   A Guest tidak melihat tugas apa pun diharapkan [], hasil []
+ok:   A tanpa aktor (null/undefined) tidak melihat tugas apa pun diharapkan [[],[]], hasil [[],[]]
+ok:   A getVisibleTasks sejalan dengan canViewTask untuk semua persona diharapkan [["t-001","t-002","t-003","t-004","t-005","t-006"],["t-001","t-002","t-003","t-004","t-005","t-006"],[],["t-001","t-002","t-003","t-004","t-005","t-006"],["t-001","t-002","t-003","t-004","t-005","t-006"],["t-002","t-006"]], hasil [["t-001","t-002","t-003","t-004","t-005","t-006"],["t-001","t-002","t-003","t-004","t-005","t-006"],[],["t-001","t-002","t-003","t-004","t-005","t-006"],["t-001","t-002","t-003","t-004","t-005","t-006"],["t-002","t-006"]]
+ok:   A bagian Tugas: Guest ditolak, empat role lain boleh diharapkan [true,true,true,true,false], hasil [true,true,true,true,false]
+ok:   A runtime: Owner melihat tugas proyek tanpa Admin (t-007) dan Arsip (t-008) diharapkan ["t-007","t-008"], hasil ["t-007","t-008"]
+ok:   A runtime: Siti TIDAK melihat t-007 (p-003 tanpa Admin principal) maupun t-008 (p-005 bukan proyeknya) diharapkan [], hasil []
+ok:   A runtime: Ahmad (anggota p-005) melihat t-008, tidak melihat t-007 (bukan anggota p-003) diharapkan ["t-008"], hasil ["t-008"]
+ok:   A runtime: Dewi (anggota p-005) melihat t-008 miliknya, bukan t-009 milik Ahmad di p-001 diharapkan ["t-008"], hasil ["t-008"]
+ok:   A proyek Arsip (p-005) hanya baca: tidak ada izin ubah/status/tugas ulang/tambah untuk siapa pun (detail tetap dapat dibuka) 
+ok:   A tugas dengan proyek yang tidak ada: tidak terlihat oleh siapa pun (termasuk Owner) 
+ok:   A tidak ada hapus tugas untuk role mana pun (J6) diharapkan false, hasil false
+ok:   A label progres menyebut '(data demo)' diharapkan "Progres (data demo)", hasil "Progres (data demo)"
+ok:   A label field detail tugas (kode tugas hanya di header, tanpa label field Kode) diharapkan ["Status","Prioritas","Proyek","Penanggung jawab","Tanggal mulai","Tenggat","Deskripsi"], hasil ["Status","Prioritas","Proyek","Penanggung jawab","Tanggal mulai","Tenggat","Deskripsi"]
+ok:   A label penanda proyek Arsip diharapkan "Hanya baca", hasil "Hanya baca"
+ok:   A label: tidak ada label field 'Kode' yang tersisa di TASK_DETAIL_TEXT 
+ok:   A sumber: task-detail.tsx ada dan memakai getVisibleTasks + canViewTask + canAccessSection (access.ts) 
+ok:   A sumber: task-detail.tsx tidak membaca seed langsung (@/data/mock) 
+ok:   A sumber: task-detail.tsx tidak memuat kontrol atau mutasi sendiri (mutasi status hanya di TaskStatusField; tanpa onChange/onSubmit/form) 
+ok:   A sumber: progres tidak dihitung dari status (tanpa status → progres di komponen) 
+ok:   A sumber: label dari labels.ts (tanpa peta status/prioritas/tenggat lokal, tanpa teks 'Belum Dimulai'/'Terlambat' literal) 
+ok:   A sumber: tanpa warna mentah (hex/palet default) di task-detail.tsx 
+ok:   A sumber: tanpa role/persona/teks di luar scope ('Tukang', 'Project Manager') di detail tugas dan label barunya 
+ok:   A sumber: tanpa salinan literal role di task-detail.tsx (aturan hanya di access.ts) 
+ok:   A sumber: page.tsx tetap generateStaticParams dari seed (pola U4-0) dan tidak membaca seed untuk isi 
+ok:   A sumber: not-found tugas memakai teks netral dari labels.ts (tanpa kode atau ID tugas) 
+ok:   A model Task/seed, access.ts, dan use-mock-store.ts tidak diubah (diff terhadap HEAD kosong) exit 0
+ok:   A tidak ada route baru di src/app (tanpa route debug publik) 
+ok:   B HTML /tugas/t-001 memuat judul seed dan data-detail=found (prerender seed; disembunyikan guard sampai sesi diketahui) 
+file:///C:/proyekin_project/proyekin/scripts/lib/cdp.mjs:33
+  throw new Error(`Timeout: ${label}`);
+        ^
+
+Error: Timeout: muat /tugas/t-002
+    at waitFor (file:///C:/proyekin_project/proyekin/scripts/lib/cdp.mjs:33:9)
+    at async navigate (file:///C:/proyekin_project/proyekin/scripts/check-u4-task-detail.mjs:191:3)
+    at async open (file:///C:/proyekin_project/proyekin/scripts/check-u4-task-detail.mjs:213:3)
+    at async file:///C:/proyekin_project/proyekin/scripts/check-u4-task-detail.mjs:362:47
+
+Node.js v24.18.0
+EXIT=1

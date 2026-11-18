@@ -1,0 +1,15 @@
+
+> proyekin@0.1.0 lint
+> eslint
+
+
+C:\proyekin_project\proyekin\scripts\check-u4-task-status.mjs
+   64:18  warning  'status' is defined but never used         @typescript-eslint/no-unused-vars
+  419:7   warning  'SITI' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\proyekin_project\proyekin\src\data\mock.ts
+  1:81  warning  'Role' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 3 problems (0 errors, 3 warnings)
+
+EXIT=0

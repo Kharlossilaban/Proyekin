@@ -1,0 +1,20 @@
+SSR 404 body (tanpa script): <body><div hidden=""><!--$--><!--/$--></div><template data-next-error-message="NEXT_HTTP_ERROR_FALLBACK;404" data-next-error-digest="NEXT_HTTP_ERROR_FALLBACK;404" data-next-error-stack="Error: NEXT_HTTP_ERROR_FALLBACK;404 at notFound (C:\proyekin_project\proyekin\.next\dev\server\chunks\ssr\0hh1_1uzfykv316ozm._.js:56
+SSR /tugas/t-999: status=404 skipLink@-1 main#main-content@-1 mainCount=0 noindex=true
+SSR /tugas/t-002: status=200 skipLink@2940 main#main-content@6570 mainCount=1 noindex=false
+SSR /proyek/p-999: status=404 skipLink@-1 main#main-content@-1 mainCount=0 noindex=true
+S1 initial not-found (Owner, /tugas/t-999)
+  axe-predikat: {"isSkipLink":false,"target":"MAIN","firstAnchorIsSkip":false,"firstAnchorHref":"https://nextjs.org/docs/messages/version-staleness","hrefProp":"http://localhost:3557/tugas/t-999#main-content","locationHref":"http://localhost:3557/tugas/t-999","visibleToSR":true,"rect":[-1,-1,1,1]}
+  {"httpStatus":404,"robots":"noindex","active":"body","bodyChildren":"script#_R_ script script script script div[hidden] a aside div next-route-announcer","firstAnchors":["#main-content","/dashboard","/proyek","/tugas"],"mains":["main#main-content"],"mainContent":"main#main-content","notFoundInsideMain":true,"h1":["Tugas tidak ditemukan"]}
+  axe: [{"id":"region","nodes":["<a href=\"#main-content\" class=\"sr-only focus:not-sr-only focus:fixed f"]}]
+S2 not-found setelah sesi diketahui (Dewi, /tugas/t-001)
+  axe-predikat: {"isSkipLink":true,"target":"MAIN","firstAnchorIsSkip":true,"firstAnchorHref":"#main-content","hrefProp":"http://localhost:3557/tugas/t-001#main-content","locationHref":"http://localhost:3557/tugas/t-001","visibleToSR":true,"rect":[-1,-1,1,1]}
+  {"httpStatus":200,"robots":"noindex","active":"body","bodyChildren":"div[hidden] a aside div script#_R_ script script script script next-route-announcer","firstAnchors":["#main-content","/tugas","/proyek","/dokumen"],"mains":["main#main-content"],"mainContent":"main#main-content","notFoundInsideMain":true,"h1":["Tugas tidak ditemukan"]}
+  axe: []
+S3 ditemukan (Owner, /tugas/t-002)
+  axe-predikat: {"isSkipLink":true,"target":"MAIN","firstAnchorIsSkip":true,"firstAnchorHref":"#main-content","hrefProp":"http://localhost:3557/tugas/t-002#main-content","locationHref":"http://localhost:3557/tugas/t-002","visibleToSR":true,"rect":[-1,-1,1,1]}
+  {"httpStatus":200,"robots":null,"active":"body","bodyChildren":"div[hidden] a aside div script#_R_ script script script script next-route-announcer","firstAnchors":["#main-content","/dashboard","/proyek","/tugas"],"mains":["main#main-content"],"mainContent":"main#main-content","notFoundInsideMain":false,"h1":["Pengecekan sistem kelistrikan lama"]}
+  axe: []
+S4 initial not-found proyek (Owner, /proyek/p-999)
+  axe-predikat: {"isSkipLink":false,"target":"MAIN","firstAnchorIsSkip":false,"firstAnchorHref":"https://nextjs.org/docs/messages/version-staleness","hrefProp":"http://localhost:3557/proyek/p-999#main-content","locationHref":"http://localhost:3557/proyek/p-999","visibleToSR":true,"rect":[-1,-1,1,1]}
+  {"httpStatus":404,"robots":"noindex","active":"body","bodyChildren":"script#_R_ script script script script div[hidden] a aside div next-route-announcer","firstAnchors":["#main-content","/dashboard","/proyek","/tugas"],"mains":["main#main-content"],"mainContent":"main#main-content","notFoundInsideMain":true,"h1":["Proyek tidak ditemukan"]}
+  axe: [{"id":"region","nodes":["<a href=\"#main-content\" class=\"sr-only focus:not-sr-only focus:fixed f"]}]

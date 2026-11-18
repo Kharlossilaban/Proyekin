@@ -1,0 +1,6 @@
+S1 initial not-found (Owner, /tugas/t-999)
+  axe-predikat: {"isSkipLink":false,"target":"MAIN","firstAnchorIsSkip":false,"firstAnchorHref":"https://nextjs.org/docs/messages/version-staleness","hrefProp":"http://localhost:3558/tugas/t-999#main-content","locationHref":"http://localhost:3558/tugas/t-999","visibleToSR":true,"rect":[-1,-1,1,1]}
+  axe awal: [{"id":"region","nodes":["<a href=\"#main-content\" class=\"sr-only focus:not-sr-only focus:fixed f"]}]
+  posisi: {"portalParent":"SCRIPT","portalIndexInParent":0,"portalParentChildren":"nextjs-portal","skipParent":"BODY","skipIndexInParent":6,"shadowAnchorHrefs":["https://nextjs.org/docs/messages/version-staleness"],"lightDomFirstAnchor":"#main-content"}
+  INTERVENSI hapus <nextjs-portal> lalu axe: [{"id":"region","nodes":["<a href=\"#main-content\" class=\"sr-only focus:not-sr-only focus:fixed f"]}]
+PROBE GALAT: Timeout: muat /masuk

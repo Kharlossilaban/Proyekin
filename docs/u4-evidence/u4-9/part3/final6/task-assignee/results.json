@@ -1,0 +1,814 @@
+{
+  "checks": [
+    {
+      "name": "A u-001 mengganti penanggung jawab t-003 → u-004: berhasil, hanya assigneeId dan assigneeName (dari relasi User) yang berubah",
+      "ok": true,
+      "detail": "diharapkan [true,\"u-004\",\"Dewi Lestari\",true], hasil [true,\"u-004\",\"Dewi Lestari\",true]"
+    },
+    {
+      "name": "A   u-001 t-003: status, progres, tanggal tidak berubah; tugas lain, anggota, pengguna, proyek tidak tersentuh",
+      "ok": true,
+      "detail": "diharapkan [true,true,true,true,true,true,true], hasil [true,true,true,true,true,true,true]"
+    },
+    {
+      "name": "A u-001 mengganti penanggung jawab t-004 → u-005: berhasil, hanya assigneeId dan assigneeName (dari relasi User) yang berubah",
+      "ok": true,
+      "detail": "diharapkan [true,\"u-005\",\"Eko Prasetyo\",true], hasil [true,\"u-005\",\"Eko Prasetyo\",true]"
+    },
+    {
+      "name": "A   u-001 t-004: status, progres, tanggal tidak berubah; tugas lain, anggota, pengguna, proyek tidak tersentuh",
+      "ok": true,
+      "detail": "diharapkan [true,true,true,true,true,true,true], hasil [true,true,true,true,true,true,true]"
+    },
+    {
+      "name": "A u-002 mengganti penanggung jawab t-002 → u-003: berhasil, hanya assigneeId dan assigneeName (dari relasi User) yang berubah",
+      "ok": true,
+      "detail": "diharapkan [true,\"u-003\",\"Ahmad Rizal\",true], hasil [true,\"u-003\",\"Ahmad Rizal\",true]"
+    },
+    {
+      "name": "A   u-002 t-002: status, progres, tanggal tidak berubah; tugas lain, anggota, pengguna, proyek tidak tersentuh",
+      "ok": true,
+      "detail": "diharapkan [true,true,true,true,true,true,true], hasil [true,true,true,true,true,true,true]"
+    },
+    {
+      "name": "A u-002 mengganti penanggung jawab t-005 → u-003: berhasil, hanya assigneeId dan assigneeName (dari relasi User) yang berubah",
+      "ok": true,
+      "detail": "diharapkan [true,\"u-003\",\"Ahmad Rizal\",true], hasil [true,\"u-003\",\"Ahmad Rizal\",true]"
+    },
+    {
+      "name": "A   u-002 t-005: status, progres, tanggal tidak berubah; tugas lain, anggota, pengguna, proyek tidak tersentuh",
+      "ok": true,
+      "detail": "diharapkan [true,true,true,true,true,true,true], hasil [true,true,true,true,true,true,true]"
+    },
+    {
+      "name": "A seed tidak dimutasi setelah reassign: MOCK_TASKS t-003 tetap dipegang u-005",
+      "ok": true,
+      "detail": "diharapkan \"u-005\", hasil \"u-005\""
+    },
+    {
+      "name": "A kandidat tidak sah → INVALID_ASSIGNEE dan data tidak berubah (snapshot identik): Owner → Anggota Tim yang bukan anggota proyek p-002; Owner → Admin Kantor (bukan Mandor/Anggota Tim); Owner → Owner; Owner → Admin Kantor lain; Owner → pengguna tidak dikenal; Owner → pilihan kosong; Owner → null; Owner → bukan string; Admin principal → Anggota Tim di luar proyek",
+      "ok": true,
+      "detail": "diharapkan [true,true,true,true,true,true,true,true,true], hasil [true,true,true,true,true,true,true,true,true]"
+    },
+    {
+      "name": "A kandidat sama dengan penanggung jawab sekarang → ERROR (tidak ada yang berubah), data tidak berubah",
+      "ok": true,
+      "detail": "diharapkan [{\"ok\":false,\"reason\":\"ERROR\"},true], hasil [{\"ok\":false,\"reason\":\"ERROR\"},true]"
+    },
+    {
+      "name": "A Admin Kantor lain (Rina) tidak berwenang: semua tugas seed → NOT_FOUND (di luar lingkup), data tidak berubah",
+      "ok": true,
+      "detail": "diharapkan [[\"NOT_FOUND\",\"NOT_FOUND\",\"NOT_FOUND\",\"NOT_FOUND\",\"NOT_FOUND\",\"NOT_FOUND\"],true], hasil [[\"NOT_FOUND\",\"NOT_FOUND\",\"NOT_FOUND\",\"NOT_FOUND\",\"NOT_FOUND\",\"NOT_FOUND\"],true]"
+    },
+    {
+      "name": "A Mandor (Ahmad) mengganti tugas Anggota Tim (t-002, Dewi) ke Anggota Tim proyek yang sama (Fajar): berhasil, hanya penanggung jawab berubah",
+      "ok": true,
+      "detail": "diharapkan [true,\"u-007\",\"Fajar Nugroho\",true], hasil [true,\"u-007\",\"Fajar Nugroho\",true]"
+    },
+    {
+      "name": "A Mandor G1 fail-closed: Mandor → Mandor lain (Eko); Mandor → dirinya sendiri (Mandor); Mandor → Admin Kantor; Mandor → Owner; Mandor atas tugasnya sendiri yang dipegang Mandor (t-001); Mandor atas tugas Mandor lain (t-003, Eko); Mandor atas tugas Mandor di p-002 (t-004); Mandor atas tugas Mandor lain di p-002 (t-005) ditolak sesuai alasan, data tidak berubah",
+      "ok": true,
+      "detail": "diharapkan [true,true,true,true,true,true,true,true], hasil [true,true,true,true,true,true,true,true]"
+    },
+    {
+      "name": "A Mandor TIDAK boleh menugaskan tugas tanpa penanggung jawab (G1 fail-closed); tugas di proyek bukan keanggotaannya → NOT_FOUND",
+      "ok": true,
+      "detail": "diharapkan [\"FORBIDDEN\",\"NOT_FOUND\"], hasil [\"FORBIDDEN\",\"NOT_FOUND\"]"
+    },
+    {
+      "name": "A Owner boleh menugaskan tugas tanpa penanggung jawab (expected kosong atau undefined sama-sama cocok)",
+      "ok": true,
+      "detail": "diharapkan [true,\"u-004\"], hasil [true,\"u-004\"]"
+    },
+    {
+      "name": "A Anggota Tim TIDAK boleh mengganti penanggung jawab, bahkan tugas miliknya sendiri (t-002, t-006) → FORBIDDEN, data tidak berubah",
+      "ok": true,
+      "detail": "diharapkan [\"FORBIDDEN\",\"FORBIDDEN\",true], hasil [\"FORBIDDEN\",\"FORBIDDEN\",true]"
+    },
+    {
+      "name": "A Anggota Tim pada tugas di luar lingkupnya (t-001, t-004) → NOT_FOUND (bukan FORBIDDEN)",
+      "ok": true,
+      "detail": "diharapkan [\"NOT_FOUND\",\"NOT_FOUND\"], hasil [\"NOT_FOUND\",\"NOT_FOUND\"]"
+    },
+    {
+      "name": "A Guest dan aktor tidak valid (null, undefined, palsu) → FORBIDDEN, data tidak berubah",
+      "ok": true,
+      "detail": "diharapkan [\"FORBIDDEN\",\"FORBIDDEN\",\"FORBIDDEN\",\"FORBIDDEN\"], hasil [\"FORBIDDEN\",\"FORBIDDEN\",\"FORBIDDEN\",\"FORBIDDEN\"]"
+    },
+    {
+      "name": "A role yang dipalsukan di objek pemanggil tidak dipercaya (Dewi berkedok OWNER tetap tidak berwenang)",
+      "ok": true,
+      "detail": "diharapkan [\"FORBIDDEN\",\"NOT_FOUND\"], hasil [\"FORBIDDEN\",\"NOT_FOUND\"]"
+    },
+    {
+      "name": "A tugas di luar lingkup dan ID tidak ada → hasil IDENTIK (NOT_FOUND), juga dengan kandidat/acuan yang salah (tidak mengungkap keberadaan, kandidat, atau penanggung jawab)",
+      "ok": true,
+      "detail": "diharapkan [true,true,true,true], hasil [true,true,true,true]"
+    },
+    {
+      "name": "A Guest/aktor tidak valid: hasil FORBIDDEN identik untuk tugas yang ada dan yang tidak ada",
+      "ok": true,
+      "detail": "diharapkan [true,true,true], hasil [true,true,true]"
+    },
+    {
+      "name": "A pelaku yang berhak melihat tetapi tidak berwenang (Ahmad t-003, Dewi t-002) → FORBIDDEN dengan acuan/kandidat apa pun (tanpa STALE/INVALID_ASSIGNEE yang membocorkan data)",
+      "ok": true,
+      "detail": "diharapkan [\"FORBIDDEN\",\"FORBIDDEN\",\"FORBIDDEN\",true], hasil [\"FORBIDDEN\",\"FORBIDDEN\",\"FORBIDDEN\",true]"
+    },
+    {
+      "name": "A proyek Arsip (p-005): Owner ditolak ARCHIVED, data tidak berubah",
+      "ok": true,
+      "detail": "diharapkan [{\"ok\":false,\"reason\":\"ARCHIVED\"},true], hasil [{\"ok\":false,\"reason\":\"ARCHIVED\"},true]"
+    },
+    {
+      "name": "A p-001 menjadi Arsip SETELAH tombol tampil: Owner, Siti, Ahmad (Mandor), Dewi (hanya melihat) → ARCHIVED (diperiksa ulang di store); di luar lingkup tetap NOT_FOUND; data tidak berubah",
+      "ok": true,
+      "detail": "diharapkan [[\"ARCHIVED\",\"ARCHIVED\"],\"ARCHIVED\",\"ARCHIVED\",\"NOT_FOUND\",true], hasil [[\"ARCHIVED\",\"ARCHIVED\"],\"ARCHIVED\",\"ARCHIVED\",\"NOT_FOUND\",true]"
+    },
+    {
+      "name": "A sebelum dicabut: Siti berwenang mengganti penanggung jawab t-004 (canReassignTask)",
+      "ok": true,
+      "detail": "diharapkan true, hasil true"
+    },
+    {
+      "name": "A Admin principal p-002 dicabut: tugas keluar dari lingkup Siti → NOT_FOUND, data tidak berubah",
+      "ok": true,
+      "detail": "diharapkan [{\"ok\":false,\"reason\":\"NOT_FOUND\"},true,\"u-003\"], hasil [{\"ok\":false,\"reason\":\"NOT_FOUND\"},true,\"u-003\"]"
+    },
+    {
+      "name": "A penanggung jawab berubah lewat operasi lain: acuan lama → STALE, data tidak berubah",
+      "ok": true,
+      "detail": "diharapkan [{\"ok\":false,\"reason\":\"STALE\"},true], hasil [{\"ok\":false,\"reason\":\"STALE\"},true]"
+    },
+    {
+      "name": "A dua pengguna melihat Eko: A menyimpan Dewi (berhasil), B menyimpan Ahmad → STALE; Dewi tidak tertimpa",
+      "ok": true,
+      "detail": "diharapkan [true,{\"ok\":false,\"reason\":\"STALE\"},\"u-004\",true], hasil [true,{\"ok\":false,\"reason\":\"STALE\"},\"u-004\",true]"
+    },
+    {
+      "name": "A setelah memakai penanggung jawab terbaru sebagai acuan, B berhasil",
+      "ok": true,
+      "detail": "diharapkan [true,\"u-003\"], hasil [true,\"u-003\"]"
+    },
+    {
+      "name": "A kirim ganda (acuan sama): yang pertama berhasil, yang kedua STALE, data tidak berubah lagi",
+      "ok": true,
+      "detail": "diharapkan [true,{\"ok\":false,\"reason\":\"STALE\"},true], hasil [true,{\"ok\":false,\"reason\":\"STALE\"},true]"
+    },
+    {
+      "name": "A fixture: Fajar (Anggota Tim) anggota p-001 → Owner boleh menugaskan t-003 kepadanya (sebelum dicabut)",
+      "ok": true,
+      "detail": "diharapkan [\"u-003\",\"u-004\",\"u-005\",\"u-007\"], hasil [\"u-003\",\"u-004\",\"u-005\",\"u-007\"]"
+    },
+    {
+      "name": "A membership Fajar dicabut sebelum menyimpan → INVALID_ASSIGNEE (Owner dan Mandor), penanggung jawab lama dipertahankan, data tidak berubah",
+      "ok": true,
+      "detail": "diharapkan [\"INVALID_ASSIGNEE\",\"INVALID_ASSIGNEE\",true,\"u-005\",\"u-004\"], hasil [\"INVALID_ASSIGNEE\",\"INVALID_ASSIGNEE\",true,\"u-005\",\"u-004\"]"
+    },
+    {
+      "name": "A role kandidat berubah (bukan lagi Mandor/Anggota Tim) → INVALID_ASSIGNEE, data tidak berubah",
+      "ok": true,
+      "detail": "diharapkan [\"INVALID_ASSIGNEE\",\"INVALID_ASSIGNEE\",true], hasil [\"INVALID_ASSIGNEE\",\"INVALID_ASSIGNEE\",true]"
+    },
+    {
+      "name": "A kandidat berubah menjadi Mandor: sah bagi Owner, tetapi Mandor tidak boleh memilih Mandor (INVALID_ASSIGNEE)",
+      "ok": true,
+      "detail": "diharapkan [\"INVALID_ASSIGNEE\",true], hasil [\"INVALID_ASSIGNEE\",true]"
+    },
+    {
+      "name": "A Arsip mendahului STALE/INVALID_ASSIGNEE/FORBIDDEN untuk pelaku yang melihat",
+      "ok": true,
+      "detail": "diharapkan [\"ARCHIVED\",\"ARCHIVED\"], hasil [\"ARCHIVED\",\"ARCHIVED\"]"
+    },
+    {
+      "name": "A STALE mendahului INVALID_ASSIGNEE untuk pelaku berwenang (acuan salah + kandidat tidak sah → STALE)",
+      "ok": true,
+      "detail": "diharapkan \"STALE\", hasil \"STALE\""
+    },
+    {
+      "name": "A mutasi atomik: satu perubahan state (tugas baru), membership/pengguna/proyek identik, tugas lain objek yang sama",
+      "ok": true,
+      "detail": "diharapkan [true,true,true,true,true,true,true], hasil [true,true,true,true,true,true,true]"
+    },
+    {
+      "name": "A pesan sukses menyebut kode dan nama baru dan (simulasi)",
+      "ok": true,
+      "detail": "diharapkan \"Penanggung jawab TSK-003 diganti menjadi Dewi Lestari (simulasi).\", hasil \"Penanggung jawab TSK-003 diganti menjadi Dewi Lestari (simulasi).\""
+    },
+    {
+      "name": "A semua pesan penolakan menyebut 'Tidak ada data yang diubah.', Bahasa Indonesia",
+      "ok": true,
+      "detail": "[\"Anda tidak lagi berhak mengganti penanggung jawab tugas ini. Tidak ada data yang diubah.\",\"Proyek tugas ini sudah berstatus Arsip dan hanya dapat dibaca. Tidak ada data yang diubah.\",\"Tugas ini tidak tersedia. Tidak ada data yang diubah.\",\"Fajar Nugroho tidak lagi dapat dipilih sebagai penanggung jawab karena keanggotaan proyek atau perannya berubah. Pilih penanggung jawab lain. Tidak ada data yang diubah.\",\"Penanggung jawab tugas ini sudah berubah menjadi Dewi Lestari sejak halaman dibuka. Periksa lagi, lalu pilih dan simpan ulang. Tidak ada data yang diubah.\",\"Penanggung jawab belum tersimpan dan tetap Dewi Lestari. Coba lagi. Tidak ada data yang diubah.\"]"
+    },
+    {
+      "name": "A pesan NOT_FOUND tidak mengungkap sebab (tidak menyebut 'akses', 'lingkup', 'ditolak', atau kode tugas) dan SAMA untuk ID tidak ada dan di luar akses",
+      "ok": true,
+      "detail": "Tugas ini tidak tersedia. Tidak ada data yang diubah."
+    },
+    {
+      "name": "A pesan INVALID_ASSIGNEE menyebut kandidat dan alasan umum; STALE menyebut penanggung jawab terbaru dan langkah berikutnya",
+      "ok": true,
+      "detail": "[\"Fajar Nugroho tidak lagi dapat dipilih sebagai penanggung jawab karena keanggotaan proyek atau perannya berubah. Pilih penanggung jawab lain. Tidak ada data yang diubah.\",\"Penanggung jawab tugas ini sudah berubah menjadi Dewi Lestari sejak halaman dibuka. Periksa lagi, lalu pilih dan simpan ulang. Tidak ada data yang diubah.\"]"
+    },
+    {
+      "name": "A sumber: kandidat dan wewenang hanya dari access.ts (getAssigneeCandidates + canReassignTask); tanpa sumber kandidat kedua (tanpa MOCK_USERS, TASK_ASSIGNEE_ROLES, atau filter role sendiri) dan tanpa .role (selain ROLE_LABELS[user.role] untuk label tampilan) atau literal role",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A sumber: nama kandidat dari relasi User (getUserName), tidak dari salinan lama Task.assigneeName",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A sumber: Select hanya mengubah pilihan lokal lewat handleSelect (tanpa simpan otomatis); reassignTask dipanggil tepat sekali, di handleSubmit, di dalam try/finally",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A sumber: tombol simpan eksplisit (type=submit) di <form onSubmit>, pencegahan kirim ganda (busyRef + loading), role=\"status\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A sumber: memakai Select, Label, Button existing (tanpa <select>/<button> mentah), label dari labels.ts, tanpa warna mentah, tanpa input progres/status",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A sumber: store.reassignTask memakai gerbang bersama + canReassignTask + getAssigneeCandidates (access.ts), tanpa .role dan tanpa penyimpanan permanen atau jaringan",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A sumber: store.reassignTask hanya menulis assigneeId dan assigneeName ({ ...task, assigneeId, assigneeName }), satu commit, tanpa menyentuh status/progres/tanggal/membership/pengguna",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A fungsi store lama (proyek, anggota, Admin principal, tugas, createTask) tidak diubah: baris yang dihapus dari mock-store.ts sejak commit dasar hanya bagian import",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "A access.ts, model Task (types/index.ts), dan seed (mock.ts) tidak diubah sejak d8c51e3 (diff kosong)",
+      "ok": true,
+      "detail": "exit 0"
+    },
+    {
+      "name": "A hook uji development (yang sudah ada) hanya ditambah reassignTask dan tetap dijaga NODE_ENV development",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A tidak ada route baru sejak d8c51e3 (tanpa route debug publik)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A tidak ada role/persona di luar lima role resmi ('Tukang', 'Project Manager') di komponen dan label baru",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi 1280: /tugas/t-003 ditemukan",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B hook uji development yang sudah ada menyediakan reassignTask (hanya development)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi: kontrol ganti penanggung jawab tampil — label 'Penanggung jawab baru', pilihan HANYA Mandor/Anggota Tim anggota p-001, pilihan awal = penanggung jawab sekarang (Eko), nama saat ini tampil di kartu",
+      "ok": true,
+      "detail": "[{\"value\":\"u-005\",\"options\":[\"Pilih penanggung jawab\",\"Ahmad Rizal (Mandor)\",\"Dewi Lestari (Anggota Tim)\",\"Eko Prasetyo (Mandor)\"],\"optionValues\":[\"\",\"u-003\",\"u-004\",\"u-005\"],\"disabled\":false,\"label\":\"Penanggung jawab baru\",\"describedBy\":true,\"font\":16,\"x\":301,\"y\":867,\"w\":288,\"h\":44,\"right\":589},\"Eko Prasetyo\"]"
+    },
+    {
+      "name": "B budi: pilihan kandidat tidak memuat Owner, Admin Kantor, atau anggota proyek lain (Siti, Budi, Rina)",
+      "ok": true,
+      "detail": "[\"Pilih penanggung jawab\",\"Ahmad Rizal (Mandor)\",\"Dewi Lestari (Anggota Tim)\",\"Eko Prasetyo (Mandor)\"]"
+    },
+    {
+      "name": "B budi: tombol 'Simpan penanggung jawab' (type submit) nonaktif selagi tidak ada perubahan; petunjuk tampil; wilayah role=status kosong; status dan progres tidak disentuh",
+      "ok": true,
+      "detail": "[{\"text\":\"Simpan penanggung jawab\",\"disabled\":true,\"busy\":null,\"type\":\"submit\",\"x\":601,\"y\":867,\"w\":237,\"h\":44,\"right\":838},{\"role\":\"status\",\"text\":\"\",\"kind\":null},\"Belum Dimulai\",\"0\"]"
+    },
+    {
+      "name": "B budi: memilih Dewi TIDAK menyimpan otomatis (kartu tetap Eko Prasetyo, store tetap u-005, tanpa pesan), tombol aktif",
+      "ok": true,
+      "detail": "[\"Eko Prasetyo\",\"u-005\",false]"
+    },
+    {
+      "name": "B budi: saat menyimpan — tombol sibuk ('Menyimpan penanggung jawab', aria-busy) dan pilihan nonaktif; penanggung jawab belum berubah",
+      "ok": true,
+      "detail": "[{\"text\":\"Menyimpan penanggung jawab Sedang memproses\",\"disabled\":false,\"busy\":\"true\",\"type\":\"submit\",\"x\":601,\"y\":867,\"w\":291,\"h\":44,\"right\":892},true,\"Eko Prasetyo\"]"
+    },
+    {
+      "name": "B budi: sukses — 'Penanggung jawab TSK-003 diganti menjadi Dewi Lestari (simulasi).' (role=status), kartu menampilkan Dewi Lestari, store u-004 dengan nama dari relasi User",
+      "ok": true,
+      "detail": "[{\"role\":\"status\",\"text\":\"Penanggung jawab TSK-003 diganti menjadi Dewi Lestari (simulasi).\",\"kind\":\"success\"},\"Dewi Lestari\",{\"id\":\"t-003\",\"code\":\"TSK-003\",\"projectId\":\"p-001\",\"title\":\"Pembersihan material sisa pembongkaran\",\"description\":\"Mengangkut dan membuang sisa material pembongkaran ke TPA resmi.\",\"status\":\"TODO\",\"priority\":\"MEDIUM\",\"assigneeId\":\"u-004\",\"assigneeName\":\"Dewi Lestari\",\"dueDate\":\"2026-03-05\",\"startDate\":\"2026-03-02\",\"progress\":0}]"
+    },
+    {
+      "name": "B budi: status Belum Dimulai, progres 0%, tanggal, dan judul tugas TIDAK berubah (hanya penanggung jawab)",
+      "ok": true,
+      "detail": "{\"id\":\"t-003\",\"code\":\"TSK-003\",\"projectId\":\"p-001\",\"title\":\"Pembersihan material sisa pembongkaran\",\"description\":\"Mengangkut dan membuang sisa material pembongkaran ke TPA resmi.\",\"status\":\"TODO\",\"priority\":\"MEDIUM\",\"assigneeId\":\"u-004\",\"assigneeName\":\"Dewi Lestari\",\"dueDate\":\"2026-03-05\",\"startDate\":\"2026-03-02\",\"progress\":0}"
+    },
+    {
+      "name": "B budi: setelah sukses pilihan = Dewi, tombol kembali nonaktif, form dapat dipakai lagi (tidak terkunci)",
+      "ok": true,
+      "detail": "[{\"value\":\"u-004\",\"options\":[\"Pilih penanggung jawab\",\"Ahmad Rizal (Mandor)\",\"Dewi Lestari (Anggota Tim)\",\"Eko Prasetyo (Mandor)\"],\"optionValues\":[\"\",\"u-003\",\"u-004\",\"u-005\"],\"disabled\":false,\"label\":\"Penanggung jawab baru\",\"describedBy\":true,\"font\":16,\"x\":301,\"y\":867,\"w\":288,\"h\":44,\"right\":589},{\"text\":\"Simpan penanggung jawab\",\"disabled\":true,\"busy\":null,\"type\":\"submit\",\"x\":601,\"y\":867,\"w\":237,\"h\":44,\"right\":838}]"
+    },
+    {
+      "name": "overflow halaman: budi t-003 sukses 1280",
+      "ok": true,
+      "detail": "1280 <= 1280"
+    },
+    {
+      "name": "axe 0 pelanggaran: budi t-003 sukses 1280",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi: memilih ulang menghapus pesan SUKSES sebelumnya; kartu tetap Dewi Lestari sampai disimpan",
+      "ok": true,
+      "detail": "[{\"role\":\"status\",\"text\":\"\",\"kind\":null},\"Dewi Lestari\"]"
+    },
+    {
+      "name": "B budi: /tugas/t-005 (p-002) ditemukan (kirim ganda)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi: p-002 hanya memuat anggotanya (Ahmad, Eko) — Dewi (anggota p-001 saja) TIDAK ada di pilihan",
+      "ok": true,
+      "detail": "[\"Pilih penanggung jawab\",\"Ahmad Rizal (Mandor)\",\"Eko Prasetyo (Mandor)\"]"
+    },
+    {
+      "name": "B budi: memilih Ahmad pada t-005",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi: dokumen t-005 tidak dimuat ulang di tengah langkah",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi: kirim ganda (3 klik cepat) — hanya satu penyimpanan: pesan akhir tetap sukses (bukan STALE), penanggung jawab Ahmad Rizal",
+      "ok": true,
+      "detail": "[{\"role\":\"status\",\"text\":\"Penanggung jawab TSK-005 diganti menjadi Ahmad Rizal (simulasi).\",\"kind\":\"success\"},\"u-003\"]"
+    },
+    {
+      "name": "B budi: t-003 kembali ke seed (Eko Prasetyo) di dokumen baru",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi: memilih Ahmad (u-003)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi: penanggung jawab berubah di luar form → kartu Dewi Lestari dan peringatan STALE tampil di wilayah status; pilihan pengguna tidak ditimpa diam-diam",
+      "ok": true,
+      "detail": "[\"Dewi Lestari\",{\"role\":\"status\",\"text\":\"Penanggung jawab tugas ini sudah berubah menjadi Dewi Lestari sejak halaman dibuka. Periksa lagi, lalu pilih dan simpan ulang. Tidak ada data yang diubah.\",\"kind\":\"error\"},\"u-003\"]"
+    },
+    {
+      "name": "B budi: simpan Ahmad dengan acuan lama ditolak (STALE): store tetap Dewi (u-004, tidak tertimpa), form disinkronkan ke penanggung jawab terbaru, pesan jelas",
+      "ok": true,
+      "detail": "[\"u-004\",\"u-004\",{\"role\":\"status\",\"text\":\"Penanggung jawab tugas ini sudah berubah menjadi Dewi Lestari sejak halaman dibuka. Periksa lagi, lalu pilih dan simpan ulang. Tidak ada data yang diubah.\",\"kind\":\"error\"}]"
+    },
+    {
+      "name": "axe 0 pelanggaran: budi t-003 stale 1280",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi: sukses menyimpan Dewi pada t-003 (dokumen baru)",
+      "ok": true,
+      "detail": "{\"role\":\"status\",\"text\":\"Penanggung jawab TSK-003 diganti menjadi Dewi Lestari (simulasi).\",\"kind\":\"success\"}"
+    },
+    {
+      "name": "B budi: setelah sukses, penanggung jawab diganti di tempat lain → peringatan STALE MENGGANTIKAN pesan sukses lama (tidak bertahan), kartu menampilkan Ahmad Rizal",
+      "ok": true,
+      "detail": "[{\"role\":\"status\",\"text\":\"Penanggung jawab tugas ini sudah berubah menjadi Ahmad Rizal sejak halaman dibuka. Periksa lagi, lalu pilih dan simpan ulang. Tidak ada data yang diubah.\",\"kind\":\"error\"},\"Ahmad Rizal\"]"
+    },
+    {
+      "name": "B siti 1280: Admin principal p-002 melihat kontrol pada t-004 (Ahmad), pilihan hanya anggota p-002",
+      "ok": true,
+      "detail": "[\"Ahmad Rizal\",{\"value\":\"u-003\",\"options\":[\"Pilih penanggung jawab\",\"Ahmad Rizal (Mandor)\",\"Eko Prasetyo (Mandor)\"],\"optionValues\":[\"\",\"u-003\",\"u-005\"],\"disabled\":false,\"label\":\"Penanggung jawab baru\",\"describedBy\":true,\"font\":16,\"x\":301,\"y\":867,\"w\":288,\"h\":44,\"right\":589}]"
+    },
+    {
+      "name": "B siti: menyimpan t-004 → Eko Prasetyo (sukses, status Dalam Progres dan progres 35% tetap)",
+      "ok": true,
+      "detail": "[{\"role\":\"status\",\"text\":\"Penanggung jawab TSK-004 diganti menjadi Eko Prasetyo (simulasi).\",\"kind\":\"success\"},\"Eko Prasetyo\",\"Dalam Progres\",\"35\"]"
+    },
+    {
+      "name": "B ahmad (Mandor): tugas Anggota Tim (t-002, Dewi) → kontrol tampil; pilihan HANYA Anggota Tim proyek (tanpa Mandor lain: Eko dan dirinya tidak ada)",
+      "ok": true,
+      "detail": "[[\"Pilih penanggung jawab\",\"Dewi Lestari (Anggota Tim)\"],\"u-004\",true]"
+    },
+    {
+      "name": "B ahmad: Anggota Tim baru ditambahkan ke tim proyek → pilihan diperbarui langsung (sumber kandidat = relasi keanggotaan terbaru)",
+      "ok": true,
+      "detail": "[\"Pilih penanggung jawab\",\"Dewi Lestari (Anggota Tim)\",\"Fajar Nugroho (Anggota Tim)\"]"
+    },
+    {
+      "name": "B ahmad: Mandor menugaskan Anggota Tim (Fajar) → sukses; status Dalam Progres, progres 60% tetap; hanya penanggung jawab berubah (u-007)",
+      "ok": true,
+      "detail": "[{\"role\":\"status\",\"text\":\"Penanggung jawab TSK-002 diganti menjadi Fajar Nugroho (simulasi).\",\"kind\":\"success\"},\"Fajar Nugroho\",{\"id\":\"t-002\",\"code\":\"TSK-002\",\"projectId\":\"p-001\",\"title\":\"Pengecekan sistem kelistrikan lama\",\"description\":\"Audit menyeluruh terhadap instalasi kelistrikan existing termasuk MCB, kabel, dan panel.\",\"status\":\"IN_PROGRESS\",\"priority\":\"HIGH\",\"assigneeId\":\"u-007\",\"assigneeName\":\"Fajar Nugroho\",\"dueDate\":\"2026-02-28\",\"startDate\":\"2026-02-10\",\"progress\":60}]"
+    },
+    {
+      "name": "B ahmad: tugas miliknya yang dipegang Mandor (t-001) → TIDAK ada kontrol ganti penanggung jawab; kalimat 'Anda tidak dapat mengganti penanggung jawab tugas ini.' tampil; kontrol status tetap ada",
+      "ok": true,
+      "detail": "[true,null,\"Anda tidak dapat mengganti penanggung jawab tugas ini.\",true]"
+    },
+    {
+      "name": "B ahmad: tugas Mandor lain (t-003, Eko) hanya dapat DILIHAT: nama Eko Prasetyo tampil, tanpa kontrol ganti, kalimat penjelasan tampil",
+      "ok": true,
+      "detail": "[null,\"Anda tidak dapat mengganti penanggung jawab tugas ini.\",\"Eko Prasetyo\",false]"
+    },
+    {
+      "name": "axe 0 pelanggaran: ahmad t-003 read-only 1280",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B dewi (Anggota Tim): tugas miliknya sendiri (t-002) → TIDAK ada kontrol ganti penanggung jawab (nama Dewi Lestari read-only + kalimat penjelasan); kontrol status tetap ada",
+      "ok": true,
+      "detail": "[null,\"Anda tidak dapat mengganti penanggung jawab tugas ini.\",\"Dewi Lestari\",true]"
+    },
+    {
+      "name": "B dewi: tugas pengguna lain (t-001) tidak dapat dibuka (not-found)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi: tugas runtime di proyek Arsip terbuka",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi: proyek Arsip — tanpa kontrol ganti penanggung jawab dan tanpa kalimat read-only (catatan Arsip yang menjelaskan); nama Ahmad Rizal tetap tampil",
+      "ok": true,
+      "detail": "[false,null,\"Proyek berstatus Arsip bersifat hanya baca.\",\"Ahmad Rizal\",0]"
+    },
+    {
+      "name": "B budi: mutasi langsung ke store pada proyek Arsip ditolak (ARCHIVED) dan penanggung jawab tetap Ahmad (bukan hanya tombol disembunyikan)",
+      "ok": true,
+      "detail": "[{\"ok\":false,\"reason\":\"ARCHIVED\"},\"u-003\"]"
+    },
+    {
+      "name": "B budi: memilih Fajar (anggota p-001)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi: Fajar ditambahkan lagi ke tim → muncul kembali di pilihan, tetapi pilihan lama TIDAK hidup kembali (tetap Eko, tombol nonaktif)",
+      "ok": true,
+      "detail": "[\"u-005\",true]"
+    },
+    {
+      "name": "B budi: keanggotaan Fajar dicabut saat form terbuka → Fajar hilang dari pilihan, pilihan kembali ke penanggung jawab sekarang (Eko), peringatan menyebut nama dan alasan, tombol nonaktif",
+      "ok": true,
+      "detail": "[{\"value\":\"u-005\",\"options\":[\"Pilih penanggung jawab\",\"Ahmad Rizal (Mandor)\",\"Dewi Lestari (Anggota Tim)\",\"Eko Prasetyo (Mandor)\"],\"optionValues\":[\"\",\"u-003\",\"u-004\",\"u-005\"],\"disabled\":false,\"label\":\"Penanggung jawab baru\",\"describedBy\":true,\"font\":16,\"x\":301,\"y\":867,\"w\":288,\"h\":44,\"right\":589},{\"role\":\"status\",\"text\":\"Fajar Nugroho tidak lagi dapat dipilih sebagai penanggung jawab karena keanggotaan proyek atau perannya berubah. Pilih penanggung jawab lain. Tidak ada data yang diubah.\",\"kind\":\"error\"},true]"
+    },
+    {
+      "name": "B budi: keanggotaan dicabut TEPAT saat menyimpan → ditolak (INVALID_ASSIGNEE), penanggung jawab lama (Eko) dipertahankan di store dan di kartu, pilihan kembali ke penanggung jawab sekarang",
+      "ok": true,
+      "detail": "[\"u-005\",\"Eko Prasetyo\",\"u-005\",{\"role\":\"status\",\"text\":\"Fajar Nugroho tidak lagi dapat dipilih sebagai penanggung jawab karena keanggotaan proyek atau perannya berubah. Pilih penanggung jawab lain. Tidak ada data yang diubah.\",\"kind\":\"error\"}]"
+    },
+    {
+      "name": "B siti: Admin principal p-002 dicabut tepat saat menyimpan → halaman beralih ke not-found dan penanggung jawab t-004 TIDAK berubah (tetap Ahmad)",
+      "ok": true,
+      "detail": "[\"not-found\",\"u-003\"]"
+    },
+    {
+      "name": "B budi: proyek menjadi Arsip tepat saat menyimpan → ditolak dengan pesan Arsip; penanggung jawab t-003 TIDAK berubah (tetap Eko); kontrol hilang dan fokus dipindah ke pesan",
+      "ok": true,
+      "detail": "[{\"role\":\"status\",\"text\":\"Proyek tugas ini sudah berstatus Arsip dan hanya dapat dibaca. Tidak ada data yang diubah.\",\"kind\":\"error\"},\"u-005\",null,\"task-assignee-feedback\"]"
+    },
+    {
+      "name": "B budi: /tugas/t-003 ditemukan (galat tak terduga)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B galat tak terduga: pesan 'Penanggung jawab belum tersimpan dan tetap Eko Prasetyo. Coba lagi. Tidak ada data yang diubah.' (role=status); penanggung jawab lama dipertahankan; status dan progres tidak berubah",
+      "ok": true,
+      "detail": "[{\"role\":\"status\",\"text\":\"Penanggung jawab belum tersimpan dan tetap Eko Prasetyo. Coba lagi. Tidak ada data yang diubah.\",\"kind\":\"error\"},{\"id\":\"t-003\",\"code\":\"TSK-003\",\"projectId\":\"p-001\",\"title\":\"Pembersihan material sisa pembongkaran\",\"description\":\"Mengangkut dan membuang sisa material pembongkaran ke TPA resmi.\",\"status\":\"TODO\",\"priority\":\"MEDIUM\",\"assigneeId\":\"u-005\",\"assigneeName\":\"Eko Prasetyo\",\"dueDate\":\"2026-03-05\",\"startDate\":\"2026-03-02\",\"progress\":0},\"Eko Prasetyo\"]"
+    },
+    {
+      "name": "B galat tak terduga: loading SELALU dilepas — tombol tidak sibuk, tidak macet nonaktif, pilihan tidak terkunci",
+      "ok": true,
+      "detail": "[{\"text\":\"Simpan penanggung jawab\",\"disabled\":false,\"busy\":null,\"type\":\"submit\",\"x\":601,\"y\":867,\"w\":237,\"h\":44,\"right\":838},{\"value\":\"u-004\",\"options\":[\"Pilih penanggung jawab\",\"Ahmad Rizal (Mandor)\",\"Dewi Lestari (Anggota Tim)\",\"Eko Prasetyo (Mandor)\"],\"optionValues\":[\"\",\"u-003\",\"u-004\",\"u-005\"],\"disabled\":false,\"label\":\"Penanggung jawab baru\",\"describedBy\":true,\"font\":16,\"x\":301,\"y\":867,\"w\":288,\"h\":44,\"right\":589}]"
+    },
+    {
+      "name": "B galat tak terduga: setelah galat, simpan berikutnya berhasil (tidak macet): Dewi Lestari, store u-004",
+      "ok": true,
+      "detail": "[{\"role\":\"status\",\"text\":\"Penanggung jawab TSK-003 diganti menjadi Dewi Lestari (simulasi).\",\"kind\":\"success\"},\"Dewi Lestari\",\"u-004\"]"
+    },
+    {
+      "name": "B keyboard: ArrowUp pada select memilih kandidat sebelumnya (Ahmad) tanpa menyimpan",
+      "ok": true,
+      "detail": "[\"u-003\",\"Eko Prasetyo\",\"SELECT\"]"
+    },
+    {
+      "name": "B keyboard: Tab memindahkan fokus ke tombol 'Simpan penanggung jawab'",
+      "ok": true,
+      "detail": "\"save-task-assignee\""
+    },
+    {
+      "name": "B keyboard: Enter pada tombol menyimpan; pesan sukses tampil; fokus TETAP di tombol (tidak jatuh ke <body>)",
+      "ok": true,
+      "detail": "[\"Ahmad Rizal\",\"save-task-assignee\",\"BUTTON\"]"
+    },
+    {
+      "name": "B keyboard: formulir dikirim saat pilihan fokus → fokus pindah ke tombol (sibuk), tidak jatuh ke <body>",
+      "ok": true,
+      "detail": "[\"save-task-assignee\",\"BUTTON\",\"true\"]"
+    },
+    {
+      "name": "B keyboard: setelah selesai, fokus tetap di tombol 'Simpan penanggung jawab'",
+      "ok": true,
+      "detail": "[\"Ahmad Rizal\",\"save-task-assignee\"]"
+    },
+    {
+      "name": "B siti 768: kontrol tampil di dalam kartu Informasi, tanpa overflow",
+      "ok": true,
+      "detail": "[{\"value\":\"u-003\",\"options\":[\"Pilih penanggung jawab\",\"Ahmad Rizal (Mandor)\",\"Eko Prasetyo (Mandor)\"],\"optionValues\":[\"\",\"u-003\",\"u-005\"],\"disabled\":false,\"label\":\"Penanggung jawab baru\",\"describedBy\":true,\"font\":16,\"x\":37,\"y\":970,\"w\":694,\"h\":44,\"right\":731},{\"text\":\"Simpan penanggung jawab\",\"disabled\":true,\"busy\":null,\"type\":\"submit\",\"x\":37,\"y\":1026,\"w\":694,\"h\":44,\"right\":731}]"
+    },
+    {
+      "name": "overflow halaman: siti t-004 768",
+      "ok": true,
+      "detail": "768 <= 768"
+    },
+    {
+      "name": "axe 0 pelanggaran: siti t-004 768",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B ahmad 375: emulasi sentuh aktif",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B ahmad 375: pilihan dan tombol tertumpuk (tombol di bawah pilihan), tinggi >= 44px, font pilihan >= 16px, di dalam viewport",
+      "ok": true,
+      "detail": "[{\"value\":\"u-004\",\"options\":[\"Pilih penanggung jawab\",\"Dewi Lestari (Anggota Tim)\",\"Fajar Nugroho (Anggota Tim)\"],\"optionValues\":[\"\",\"u-004\",\"u-007\"],\"disabled\":false,\"label\":\"Penanggung jawab baru\",\"describedBy\":true,\"font\":16,\"x\":37,\"y\":1210,\"w\":301,\"h\":44,\"right\":338},{\"text\":\"Simpan penanggung jawab\",\"disabled\":true,\"busy\":null,\"type\":\"submit\",\"x\":37,\"y\":1266,\"w\":301,\"h\":44,\"right\":338}]"
+    },
+    {
+      "name": "overflow halaman: ahmad t-006 375",
+      "ok": true,
+      "detail": "375 <= 375"
+    },
+    {
+      "name": "axe 0 pelanggaran: ahmad t-006 375",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B ahmad 375: ketuk 'Simpan penanggung jawab' menyimpan (sukses 'Penanggung jawab TSK-006 diganti menjadi Fajar Nugroho (simulasi).'), status dan progres tetap",
+      "ok": true,
+      "detail": "[{\"role\":\"status\",\"text\":\"Penanggung jawab TSK-006 diganti menjadi Fajar Nugroho (simulasi).\",\"kind\":\"success\"},\"Belum Dimulai\",\"0\"]"
+    },
+    {
+      "name": "axe 0 pelanggaran: ahmad t-006 sukses 375",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B ahmad 375: tugas Mandor lain (t-005) read-only — kalimat penjelasan tampil, tanpa kontrol ganti",
+      "ok": true,
+      "detail": "[\"Anda tidak dapat mengganti penanggung jawab tugas ini.\",null]"
+    },
+    {
+      "name": "overflow halaman: ahmad t-005 read-only 375",
+      "ok": true,
+      "detail": "375 <= 375"
+    },
+    {
+      "name": "axe 0 pelanggaran: ahmad t-005 read-only 375",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "measurements": {
+    "budi t-003 awal": {
+      "id": "t-003",
+      "hasEditor": true,
+      "assignee": "Eko Prasetyo",
+      "select": {
+        "value": "u-005",
+        "options": [
+          "Pilih penanggung jawab",
+          "Ahmad Rizal (Mandor)",
+          "Dewi Lestari (Anggota Tim)",
+          "Eko Prasetyo (Mandor)"
+        ],
+        "optionValues": [
+          "",
+          "u-003",
+          "u-004",
+          "u-005"
+        ],
+        "disabled": false,
+        "label": "Penanggung jawab baru",
+        "describedBy": true,
+        "font": 16,
+        "x": 301,
+        "y": 867,
+        "w": 288,
+        "h": 44,
+        "right": 589
+      },
+      "button": {
+        "text": "Simpan penanggung jawab",
+        "disabled": true,
+        "busy": null,
+        "type": "submit",
+        "x": 601,
+        "y": 867,
+        "w": 237,
+        "h": 44,
+        "right": 838
+      },
+      "feedback": {
+        "role": "status",
+        "text": "",
+        "kind": null
+      },
+      "viewOnly": null,
+      "noCandidates": null,
+      "status": "Belum Dimulai",
+      "statusEditor": true,
+      "progress": "0",
+      "archivedNote": null,
+      "controls": 4,
+      "activeAction": null,
+      "activeSlot": null,
+      "activeTag": "BODY",
+      "editorRect": {
+        "x": 301,
+        "y": 820,
+        "w": 934,
+        "h": 135,
+        "right": 1235
+      },
+      "infoRect": {
+        "x": 280,
+        "y": 571,
+        "w": 976,
+        "h": 405,
+        "right": 1256
+      }
+    },
+    "budi t-003 sukses": {
+      "id": "t-003",
+      "hasEditor": true,
+      "assignee": "Dewi Lestari",
+      "select": {
+        "value": "u-004",
+        "options": [
+          "Pilih penanggung jawab",
+          "Ahmad Rizal (Mandor)",
+          "Dewi Lestari (Anggota Tim)",
+          "Eko Prasetyo (Mandor)"
+        ],
+        "optionValues": [
+          "",
+          "u-003",
+          "u-004",
+          "u-005"
+        ],
+        "disabled": false,
+        "label": "Penanggung jawab baru",
+        "describedBy": true,
+        "font": 16,
+        "x": 301,
+        "y": 867,
+        "w": 288,
+        "h": 44,
+        "right": 589
+      },
+      "button": {
+        "text": "Simpan penanggung jawab",
+        "disabled": true,
+        "busy": null,
+        "type": "submit",
+        "x": 601,
+        "y": 867,
+        "w": 237,
+        "h": 44,
+        "right": 838
+      },
+      "feedback": {
+        "role": "status",
+        "text": "Penanggung jawab TSK-003 diganti menjadi Dewi Lestari (simulasi).",
+        "kind": "success"
+      },
+      "viewOnly": null,
+      "noCandidates": null,
+      "status": "Belum Dimulai",
+      "statusEditor": true,
+      "progress": "0",
+      "archivedNote": null,
+      "controls": 4,
+      "activeAction": null,
+      "activeSlot": null,
+      "activeTag": "BODY",
+      "editorRect": {
+        "x": 301,
+        "y": 820,
+        "w": 934,
+        "h": 155,
+        "right": 1235
+      },
+      "infoRect": {
+        "x": 280,
+        "y": 571,
+        "w": 976,
+        "h": 425,
+        "right": 1256
+      }
+    },
+    "axe budi t-003 sukses 1280": [],
+    "axe budi t-003 stale 1280": [],
+    "axe ahmad t-003 read-only 1280": [],
+    "axe siti t-004 768": [],
+    "ahmad t-006 375": {
+      "id": "t-006",
+      "hasEditor": true,
+      "assignee": "Dewi Lestari",
+      "select": {
+        "value": "u-004",
+        "options": [
+          "Pilih penanggung jawab",
+          "Dewi Lestari (Anggota Tim)",
+          "Fajar Nugroho (Anggota Tim)"
+        ],
+        "optionValues": [
+          "",
+          "u-004",
+          "u-007"
+        ],
+        "disabled": false,
+        "label": "Penanggung jawab baru",
+        "describedBy": true,
+        "font": 16,
+        "x": 37,
+        "y": 1210,
+        "w": 301,
+        "h": 44,
+        "right": 338
+      },
+      "button": {
+        "text": "Simpan penanggung jawab",
+        "disabled": true,
+        "busy": null,
+        "type": "submit",
+        "x": 37,
+        "y": 1266,
+        "w": 301,
+        "h": 44,
+        "right": 338
+      },
+      "feedback": {
+        "role": "status",
+        "text": "",
+        "kind": null
+      },
+      "viewOnly": null,
+      "noCandidates": null,
+      "status": "Belum Dimulai",
+      "statusEditor": true,
+      "progress": "0",
+      "archivedNote": null,
+      "controls": 4,
+      "activeAction": null,
+      "activeSlot": null,
+      "activeTag": "BODY",
+      "editorRect": {
+        "x": 37,
+        "y": 1163,
+        "w": 301,
+        "h": 251,
+        "right": 338
+      },
+      "infoRect": {
+        "x": 16,
+        "y": 834,
+        "w": 343,
+        "h": 601,
+        "right": 359
+      }
+    },
+    "axe ahmad t-006 375": [],
+    "axe ahmad t-006 sukses 375": [],
+    "axe ahmad t-005 read-only 375": []
+  },
+  "failures": []
+}

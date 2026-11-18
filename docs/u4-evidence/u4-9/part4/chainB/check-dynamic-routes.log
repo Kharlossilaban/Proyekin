@@ -1,0 +1,7 @@
+
+> proyekin@0.1.0 check:dynamic-routes
+> node scripts/check-dynamic-routes.mjs ../docs/u4-evidence/u4-9/part4/chainB/dynamic-routes
+
+Build produksi dengan U4_SPIKE=1 ...
+Build gagal (jalankan `npm run build` untuk melihat galat).
+EXIT=2

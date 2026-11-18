@@ -1,0 +1,32 @@
+
+> proyekin@0.1.0 check:login-touch
+> node scripts/check-login-touch.mjs ../docs/u4-evidence/u4-9/part4/chainB/login-touch
+
+ok:   375: emulasi sentuh aktif 
+ok:   375: seluruh kontrol login terdeteksi ["Proyekin — kembali ke beranda","email","password","Tampilkan kata sandi","Lupa kata sandi?","Masuk","Akun demo untuk pengujian","Daftar sebagai Owner"]
+ok:   375: "Proyekin — kembali ke beranda" >= 44x44 92x44
+ok:   375: "email" >= 44x44 293x44
+ok:   375: "password" >= 44x44 293x44
+ok:   375: "Tampilkan kata sandi" >= 44x44 44x44
+ok:   375: "Lupa kata sandi?" >= 44x44 111x44
+ok:   375: "Masuk" >= 44x44 293x48
+ok:   375: "Akun demo untuk pengujian" >= 44x44 291x44
+ok:   375: "Daftar sebagai Owner" >= 44x44 143x44
+ok:   375: input email font >= 16px (tanpa zoom otomatis iOS) 16px
+ok:   375: input password font >= 16px (tanpa zoom otomatis iOS) 16px
+ok:   375: tombol mata sejajar dan setinggi input kata sandi (tidak menjorok) {"ir":334,"br":334,"it":396,"bt":396,"ih":44,"bh":44}
+ok:   375: tidak ada area sentuh yang saling menimpa 
+ok:   375: gambar logo tetap 40px tinggi dengan rasio asli (tidak terdistorsi) {"w":92,"h":40,"natural":2.2857142857142856}
+ok:   overflow halaman: login 375 mobile 375 <= 375
+ok:   axe 0 pelanggaran: login normal 375 mobile 
+ok:   375: titik di padding bawah tautan Lupa kata sandi jatuh pada tautan itu (hit-test) 
+file:///C:/proyekin_project/proyekin/scripts/lib/cdp.mjs:33
+  throw new Error(`Timeout: ${label}`);
+        ^
+
+Error: Timeout: ketuk Lupa kata sandi
+    at waitFor (file:///C:/proyekin_project/proyekin/scripts/lib/cdp.mjs:33:9)
+    at async file:///C:/proyekin_project/proyekin/scripts/check-login-touch.mjs:130:1
+
+Node.js v24.18.0
+EXIT=1

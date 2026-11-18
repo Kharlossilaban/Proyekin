@@ -1,0 +1,2442 @@
+{
+  "checks": [
+    {
+      "name": "A Owner melihat semua 6 tugas",
+      "ok": true,
+      "detail": "diharapkan [\"t-001\",\"t-002\",\"t-003\",\"t-004\",\"t-005\",\"t-006\"], hasil [\"t-001\",\"t-002\",\"t-003\",\"t-004\",\"t-005\",\"t-006\"]"
+    },
+    {
+      "name": "A Siti (Admin principal p-001, p-002) melihat semua 6 tugas",
+      "ok": true,
+      "detail": "diharapkan [\"t-001\",\"t-002\",\"t-003\",\"t-004\",\"t-005\",\"t-006\"], hasil [\"t-001\",\"t-002\",\"t-003\",\"t-004\",\"t-005\",\"t-006\"]"
+    },
+    {
+      "name": "A Rina (Admin Kantor tanpa proyek) tidak melihat tugas apa pun",
+      "ok": true,
+      "detail": "diharapkan [], hasil []"
+    },
+    {
+      "name": "A Ahmad (Mandor p-001, p-002) melihat semua 6 tugas proyek anggotanya (G5)",
+      "ok": true,
+      "detail": "diharapkan [\"t-001\",\"t-002\",\"t-003\",\"t-004\",\"t-005\",\"t-006\"], hasil [\"t-001\",\"t-002\",\"t-003\",\"t-004\",\"t-005\",\"t-006\"]"
+    },
+    {
+      "name": "A Eko (Mandor p-001, p-002) melihat semua 6 tugas",
+      "ok": true,
+      "detail": "diharapkan [\"t-001\",\"t-002\",\"t-003\",\"t-004\",\"t-005\",\"t-006\"], hasil [\"t-001\",\"t-002\",\"t-003\",\"t-004\",\"t-005\",\"t-006\"]"
+    },
+    {
+      "name": "A Dewi (Anggota Tim) hanya tugas miliknya t-002 dan t-006 (J5)",
+      "ok": true,
+      "detail": "diharapkan [\"t-002\",\"t-006\"], hasil [\"t-002\",\"t-006\"]"
+    },
+    {
+      "name": "A Guest tidak melihat tugas apa pun",
+      "ok": true,
+      "detail": "diharapkan [], hasil []"
+    },
+    {
+      "name": "A tanpa aktor (null/undefined) tidak melihat tugas apa pun",
+      "ok": true,
+      "detail": "diharapkan [[],[]], hasil [[],[]]"
+    },
+    {
+      "name": "A getVisibleTasks sejalan dengan canViewTask untuk semua persona",
+      "ok": true,
+      "detail": "diharapkan [[\"t-001\",\"t-002\",\"t-003\",\"t-004\",\"t-005\",\"t-006\"],[\"t-001\",\"t-002\",\"t-003\",\"t-004\",\"t-005\",\"t-006\"],[],[\"t-001\",\"t-002\",\"t-003\",\"t-004\",\"t-005\",\"t-006\"],[\"t-001\",\"t-002\",\"t-003\",\"t-004\",\"t-005\",\"t-006\"],[\"t-002\",\"t-006\"]], hasil [[\"t-001\",\"t-002\",\"t-003\",\"t-004\",\"t-005\",\"t-006\"],[\"t-001\",\"t-002\",\"t-003\",\"t-004\",\"t-005\",\"t-006\"],[],[\"t-001\",\"t-002\",\"t-003\",\"t-004\",\"t-005\",\"t-006\"],[\"t-001\",\"t-002\",\"t-003\",\"t-004\",\"t-005\",\"t-006\"],[\"t-002\",\"t-006\"]]"
+    },
+    {
+      "name": "A bagian Tugas: Guest ditolak, empat role lain boleh",
+      "ok": true,
+      "detail": "diharapkan [true,true,true,true,false], hasil [true,true,true,true,false]"
+    },
+    {
+      "name": "A runtime: Owner melihat tugas proyek tanpa Admin (t-007) dan Arsip (t-008)",
+      "ok": true,
+      "detail": "diharapkan [\"t-007\",\"t-008\"], hasil [\"t-007\",\"t-008\"]"
+    },
+    {
+      "name": "A runtime: Siti TIDAK melihat t-007 (p-003 tanpa Admin principal) maupun t-008 (p-005 bukan proyeknya)",
+      "ok": true,
+      "detail": "diharapkan [], hasil []"
+    },
+    {
+      "name": "A runtime: Ahmad (anggota p-005) melihat t-008, tidak melihat t-007 (bukan anggota p-003)",
+      "ok": true,
+      "detail": "diharapkan [\"t-008\"], hasil [\"t-008\"]"
+    },
+    {
+      "name": "A runtime: Dewi (anggota p-005) melihat t-008 miliknya, bukan t-009 milik Ahmad di p-001",
+      "ok": true,
+      "detail": "diharapkan [\"t-008\"], hasil [\"t-008\"]"
+    },
+    {
+      "name": "A proyek Arsip (p-005) hanya baca: tidak ada izin ubah/status/tugas ulang/tambah untuk siapa pun (detail tetap dapat dibuka)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A tugas dengan proyek yang tidak ada: tidak terlihat oleh siapa pun (termasuk Owner)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A tidak ada hapus tugas untuk role mana pun (J6)",
+      "ok": true,
+      "detail": "diharapkan false, hasil false"
+    },
+    {
+      "name": "A label progres menyebut '(data demo)'",
+      "ok": true,
+      "detail": "diharapkan \"Progres (data demo)\", hasil \"Progres (data demo)\""
+    },
+    {
+      "name": "A label field detail tugas (kode tugas hanya di header, tanpa label field Kode)",
+      "ok": true,
+      "detail": "diharapkan [\"Status\",\"Prioritas\",\"Proyek\",\"Penanggung jawab\",\"Tanggal mulai\",\"Tenggat\",\"Deskripsi\"], hasil [\"Status\",\"Prioritas\",\"Proyek\",\"Penanggung jawab\",\"Tanggal mulai\",\"Tenggat\",\"Deskripsi\"]"
+    },
+    {
+      "name": "A label penanda proyek Arsip",
+      "ok": true,
+      "detail": "diharapkan \"Hanya baca\", hasil \"Hanya baca\""
+    },
+    {
+      "name": "A label: tidak ada label field 'Kode' yang tersisa di TASK_DETAIL_TEXT",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A sumber: task-detail.tsx ada dan memakai getVisibleTasks + canViewTask + canAccessSection (access.ts)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A sumber: task-detail.tsx tidak membaca seed langsung (@/data/mock)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A sumber: task-detail.tsx tidak memuat kontrol atau mutasi sendiri (mutasi status hanya di TaskStatusField; tanpa onChange/onSubmit/form)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A sumber: progres tidak dihitung dari status (tanpa status → progres di komponen)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A sumber: label dari labels.ts (tanpa peta status/prioritas/tenggat lokal, tanpa teks 'Belum Dimulai'/'Terlambat' literal)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A sumber: tanpa warna mentah (hex/palet default) di task-detail.tsx",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A sumber: tanpa role/persona/teks di luar scope ('Tukang', 'Project Manager') di detail tugas dan label barunya",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A sumber: tanpa salinan literal role di task-detail.tsx (aturan hanya di access.ts)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A sumber: page.tsx tetap generateStaticParams dari seed (pola U4-0) dan tidak membaca seed untuk isi",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A sumber: not-found tugas memakai teks netral dari labels.ts (tanpa kode atau ID tugas)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A model Task/seed, access.ts, dan use-mock-store.ts tidak diubah (diff terhadap HEAD kosong)",
+      "ok": true,
+      "detail": "exit 0"
+    },
+    {
+      "name": "A tidak ada route baru di src/app (tanpa route debug publik)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B HTML /tugas/t-001 memuat judul seed dan data-detail=found (prerender seed; disembunyikan guard sampai sesi diketahui)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi 1280: /tugas/t-002 ditemukan",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi 1280: t-002 judul h1 'Pengecekan sistem kelistrikan lama' (satu h1), kode di atas judul",
+      "ok": true,
+      "detail": "[[\"Pengecekan sistem kelistrikan lama\"],\"TSK-002\"]"
+    },
+    {
+      "name": "B budi 1280: t-002 semua field existing dari data seed (kode, proyek, penanggung jawab dari User, status, prioritas, mulai, tenggat, progres, deskripsi)",
+      "ok": true,
+      "detail": "{\"Status\":\"Dalam Progres\",\"Prioritas\":\"Tinggi\",\"Tenggat\":\"28 Feb 2026 Terlambat\",\"Progres (data demo)\":\"60% Angka ini data demo dan tidak dihitung dari status tugas.\",\"Proyek\":\"PRJ-001 · Renovasi Gedung Kantor Batam\",\"Penanggung jawab\":\"Dewi Lestari\",\"Tanggal mulai\":\"10 Feb 2026\",\"Deskripsi\":\"Audit menyeluruh terhadap instalasi kelistrikan existing termasuk MCB, kabel, dan panel.\"}"
+    },
+    {
+      "name": "B budi 1280: t-002 progres read-only 60% berlabel '(data demo)' (nama progressbar menyebutnya), tanpa slider/input",
+      "ok": true,
+      "detail": "[{\"now\":\"60\",\"label\":\"Progres TSK-002 (data demo)\"},0]"
+    },
+    {
+      "name": "B budi 1280: t-002 lencana tenggat OVERDUE",
+      "ok": true,
+      "detail": "OVERDUE"
+    },
+    {
+      "name": "B budi 1280: t-002 bagian 'Status dan progres' lalu 'Informasi tugas'",
+      "ok": true,
+      "detail": "[\"Status dan progres\",\"Informasi tugas\"]"
+    },
+    {
+      "name": "B budi 1280: t-002 kode tugas hanya sekali di halaman (di header, bukan field), header hanya memuat kode dan judul",
+      "ok": true,
+      "detail": "[1,1]"
+    },
+    {
+      "name": "B budi 1280: t-002 proyek hanya sekali di halaman (kode dan nama proyek masing-masing satu kali)",
+      "ok": true,
+      "detail": "[1,1]"
+    },
+    {
+      "name": "B budi 1280: t-002 catatan data demo + acuan tanggal tampil",
+      "ok": true,
+      "detail": "Data demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server. Status tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini."
+    },
+    {
+      "name": "B budi 1280: t-002 kontrol: 4 (status 2 + penanggung jawab 2) sesuai wewenang; tanpa input/slider progres; hanya tautan kembali dan proyek",
+      "ok": true,
+      "detail": "[4,[\"/tugas\",\"/proyek/p-001\"]]"
+    },
+    {
+      "name": "B budi 1280: t-002 dua kartu bertumpuk selebar penuh (x dan lebar sama, lebar >= 900), tanpa ruang kosong di samping",
+      "ok": true,
+      "detail": "[{\"x\":280,\"y\":228,\"w\":976,\"h\":319,\"right\":1256},{\"x\":280,\"y\":571,\"w\":976,\"h\":405,\"right\":1256}]"
+    },
+    {
+      "name": "B budi 1280: t-002 keadaan tugas (status, prioritas, tenggat, progres) satu baris 4 kolom, tidak ada yang keluar kartu",
+      "ok": true,
+      "detail": "[{\"x\":301,\"y\":293,\"w\":216,\"h\":78,\"right\":517},{\"x\":541,\"y\":293,\"w\":216,\"h\":78,\"right\":756},{\"x\":780,\"y\":293,\"w\":216,\"h\":78,\"right\":996},{\"x\":1020,\"y\":293,\"w\":216,\"h\":78,\"right\":1235}]"
+    },
+    {
+      "name": "B budi 1280: bar progres >= 100px dan target tautan kembali >= 44px",
+      "ok": true,
+      "detail": "[{\"x\":1020,\"y\":321,\"w\":168,\"h\":8,\"right\":1187},{\"x\":280,\"y\":88,\"w\":105,\"h\":44,\"right\":385}]"
+    },
+    {
+      "name": "overflow halaman: budi t-002 1280",
+      "ok": true,
+      "detail": "1280 <= 1280"
+    },
+    {
+      "name": "axe 0 pelanggaran: budi t-002 1280",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi 1280: nama proyek bertaut ke /proyek/p-001 (canViewProject)",
+      "ok": true,
+      "detail": "/proyek/p-001"
+    },
+    {
+      "name": "B budi 1280: t-005 (tanpa tanggal mulai) ditemukan",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi 1280: t-005 judul h1 'Pemesanan baja WF untuk struktur' (satu h1), kode di atas judul",
+      "ok": true,
+      "detail": "[[\"Pemesanan baja WF untuk struktur\"],\"TSK-005\"]"
+    },
+    {
+      "name": "B budi 1280: t-005 semua field existing dari data seed (kode, proyek, penanggung jawab dari User, status, prioritas, mulai, tenggat, progres, deskripsi)",
+      "ok": true,
+      "detail": "{\"Status\":\"Belum Dimulai\",\"Prioritas\":\"Tinggi\",\"Tenggat\":\"25 Mar 2026 Mendatang\",\"Progres (data demo)\":\"0% Angka ini data demo dan tidak dihitung dari status tugas.\",\"Proyek\":\"PRJ-002 · Pembangunan Gudang Logistik Tanjung Pinang\",\"Penanggung jawab\":\"Eko Prasetyo\",\"Tanggal mulai\":\"Belum ditentukan\",\"Deskripsi\":\"Pengadaan baja WF 200.100.5.8 sesuai RAB yang disetujui.\"}"
+    },
+    {
+      "name": "B budi 1280: t-005 progres read-only 0% berlabel '(data demo)' (nama progressbar menyebutnya), tanpa slider/input",
+      "ok": true,
+      "detail": "[{\"now\":\"0\",\"label\":\"Progres TSK-005 (data demo)\"},0]"
+    },
+    {
+      "name": "B budi 1280: t-005 lencana tenggat UPCOMING",
+      "ok": true,
+      "detail": "UPCOMING"
+    },
+    {
+      "name": "B budi 1280: t-005 bagian 'Status dan progres' lalu 'Informasi tugas'",
+      "ok": true,
+      "detail": "[\"Status dan progres\",\"Informasi tugas\"]"
+    },
+    {
+      "name": "B budi 1280: t-005 kode tugas hanya sekali di halaman (di header, bukan field), header hanya memuat kode dan judul",
+      "ok": true,
+      "detail": "[1,1]"
+    },
+    {
+      "name": "B budi 1280: t-005 proyek hanya sekali di halaman (kode dan nama proyek masing-masing satu kali)",
+      "ok": true,
+      "detail": "[1,1]"
+    },
+    {
+      "name": "B budi 1280: t-005 catatan data demo + acuan tanggal tampil",
+      "ok": true,
+      "detail": "Data demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server. Status tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini."
+    },
+    {
+      "name": "B budi 1280: t-005 kontrol: 4 (status 2 + penanggung jawab 2) sesuai wewenang; tanpa input/slider progres; hanya tautan kembali dan proyek",
+      "ok": true,
+      "detail": "[4,[\"/tugas\",\"/proyek/p-002\"]]"
+    },
+    {
+      "name": "B budi 1280: t-001 (Selesai) ditemukan",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi 1280: t-001 judul h1 'Pembongkaran dinding partisi lantai 1' (satu h1), kode di atas judul",
+      "ok": true,
+      "detail": "[[\"Pembongkaran dinding partisi lantai 1\"],\"TSK-001\"]"
+    },
+    {
+      "name": "B budi 1280: t-001 semua field existing dari data seed (kode, proyek, penanggung jawab dari User, status, prioritas, mulai, tenggat, progres, deskripsi)",
+      "ok": true,
+      "detail": "{\"Status\":\"Selesai\",\"Prioritas\":\"Tinggi\",\"Tenggat\":\"15 Feb 2026\",\"Progres (data demo)\":\"100% Angka ini data demo dan tidak dihitung dari status tugas.\",\"Proyek\":\"PRJ-001 · Renovasi Gedung Kantor Batam\",\"Penanggung jawab\":\"Ahmad Rizal\",\"Tanggal mulai\":\"1 Feb 2026\",\"Deskripsi\":\"Lakukan pembongkaran seluruh dinding partisi ruang meeting dan ruang kerja di lantai 1.\"}"
+    },
+    {
+      "name": "B budi 1280: t-001 progres read-only 100% berlabel '(data demo)' (nama progressbar menyebutnya), tanpa slider/input",
+      "ok": true,
+      "detail": "[{\"now\":\"100\",\"label\":\"Progres TSK-001 (data demo)\"},0]"
+    },
+    {
+      "name": "B budi 1280: t-001 lencana tenggat tidak ada (Selesai)",
+      "ok": true,
+      "detail": "null"
+    },
+    {
+      "name": "B budi 1280: t-001 bagian 'Status dan progres' lalu 'Informasi tugas'",
+      "ok": true,
+      "detail": "[\"Status dan progres\",\"Informasi tugas\"]"
+    },
+    {
+      "name": "B budi 1280: t-001 kode tugas hanya sekali di halaman (di header, bukan field), header hanya memuat kode dan judul",
+      "ok": true,
+      "detail": "[1,1]"
+    },
+    {
+      "name": "B budi 1280: t-001 proyek hanya sekali di halaman (kode dan nama proyek masing-masing satu kali)",
+      "ok": true,
+      "detail": "[1,1]"
+    },
+    {
+      "name": "B budi 1280: t-001 catatan data demo + acuan tanggal tampil",
+      "ok": true,
+      "detail": "Data demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server. Status tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini."
+    },
+    {
+      "name": "B budi 1280: t-001 kontrol: 4 (status 2 + penanggung jawab 2) sesuai wewenang; tanpa input/slider progres; hanya tautan kembali dan proyek",
+      "ok": true,
+      "detail": "[4,[\"/tugas\",\"/proyek/p-001\"]]"
+    },
+    {
+      "name": "axe 0 pelanggaran: budi t-001 1280",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi 1280: seed t-001..t-006 semuanya dapat dibuka",
+      "ok": true,
+      "detail": "[\"t-001:found\",\"t-002:found\",\"t-003:found\",\"t-004:found\",\"t-005:found\",\"t-006:found\"]"
+    },
+    {
+      "name": "B siti 1280 (Admin principal p-001, p-002): tugas kedua proyek dapat dibuka",
+      "ok": true,
+      "detail": "[\"t-001:found\",\"t-004:found\",\"t-005:found\"]"
+    },
+    {
+      "name": "B siti 1280: t-004 penanggung jawab Ahmad Rizal (relasi User), proyek PRJ-002",
+      "ok": true,
+      "detail": "{\"Status\":\"Dalam Progres\",\"Prioritas\":\"Tinggi\",\"Tenggat\":\"10 Apr 2026 Mendatang\",\"Progres (data demo)\":\"35% Angka ini data demo dan tidak dihitung dari status tugas.\",\"Proyek\":\"PRJ-002 · Pembangunan Gudang Logistik Tanjung Pinang\",\"Penanggung jawab\":\"Ahmad Rizal\",\"Tanggal mulai\":\"20 Mar 2026\",\"Deskripsi\":\"Cor pondasi footplate untuk tiang kolom utama gudang.\"}"
+    },
+    {
+      "name": "B ahmad 1280 (Mandor): t-001 milik dirinya ditemukan",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B ahmad 1280: t-001 judul h1 'Pembongkaran dinding partisi lantai 1' (satu h1), kode di atas judul",
+      "ok": true,
+      "detail": "[[\"Pembongkaran dinding partisi lantai 1\"],\"TSK-001\"]"
+    },
+    {
+      "name": "B ahmad 1280: t-001 semua field existing dari data seed (kode, proyek, penanggung jawab dari User, status, prioritas, mulai, tenggat, progres, deskripsi)",
+      "ok": true,
+      "detail": "{\"Status\":\"Selesai\",\"Prioritas\":\"Tinggi\",\"Tenggat\":\"15 Feb 2026\",\"Progres (data demo)\":\"100% Angka ini data demo dan tidak dihitung dari status tugas.\",\"Proyek\":\"PRJ-001 · Renovasi Gedung Kantor Batam\",\"Penanggung jawab\":\"Ahmad Rizal\",\"Tanggal mulai\":\"1 Feb 2026\",\"Deskripsi\":\"Lakukan pembongkaran seluruh dinding partisi ruang meeting dan ruang kerja di lantai 1.\"}"
+    },
+    {
+      "name": "B ahmad 1280: t-001 progres read-only 100% berlabel '(data demo)' (nama progressbar menyebutnya), tanpa slider/input",
+      "ok": true,
+      "detail": "[{\"now\":\"100\",\"label\":\"Progres TSK-001 (data demo)\"},0]"
+    },
+    {
+      "name": "B ahmad 1280: t-001 lencana tenggat tidak ada (Selesai)",
+      "ok": true,
+      "detail": "null"
+    },
+    {
+      "name": "B ahmad 1280: t-001 bagian 'Status dan progres' lalu 'Informasi tugas'",
+      "ok": true,
+      "detail": "[\"Status dan progres\",\"Informasi tugas\"]"
+    },
+    {
+      "name": "B ahmad 1280: t-001 kode tugas hanya sekali di halaman (di header, bukan field), header hanya memuat kode dan judul",
+      "ok": true,
+      "detail": "[1,1]"
+    },
+    {
+      "name": "B ahmad 1280: t-001 proyek hanya sekali di halaman (kode dan nama proyek masing-masing satu kali)",
+      "ok": true,
+      "detail": "[1,1]"
+    },
+    {
+      "name": "B ahmad 1280: t-001 catatan data demo + acuan tanggal tampil",
+      "ok": true,
+      "detail": "Data demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server. Status tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini."
+    },
+    {
+      "name": "B ahmad 1280: t-001 kontrol: 2 (status 2 + penanggung jawab 0) sesuai wewenang; tanpa input/slider progres; hanya tautan kembali dan proyek",
+      "ok": true,
+      "detail": "[2,[\"/tugas\",\"/proyek/p-001\"]]"
+    },
+    {
+      "name": "B ahmad 1280 (Mandor): t-005 milik Mandor lain di proyek yang sama tetap dapat DILIHAT (G5)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B ahmad 1280: t-005 judul h1 'Pemesanan baja WF untuk struktur' (satu h1), kode di atas judul",
+      "ok": true,
+      "detail": "[[\"Pemesanan baja WF untuk struktur\"],\"TSK-005\"]"
+    },
+    {
+      "name": "B ahmad 1280: t-005 semua field existing dari data seed (kode, proyek, penanggung jawab dari User, status, prioritas, mulai, tenggat, progres, deskripsi)",
+      "ok": true,
+      "detail": "{\"Status\":\"Belum Dimulai\",\"Prioritas\":\"Tinggi\",\"Tenggat\":\"25 Mar 2026 Mendatang\",\"Progres (data demo)\":\"0% Angka ini data demo dan tidak dihitung dari status tugas.\",\"Proyek\":\"PRJ-002 · Pembangunan Gudang Logistik Tanjung Pinang\",\"Penanggung jawab\":\"Eko Prasetyo\",\"Tanggal mulai\":\"Belum ditentukan\",\"Deskripsi\":\"Pengadaan baja WF 200.100.5.8 sesuai RAB yang disetujui.\"}"
+    },
+    {
+      "name": "B ahmad 1280: t-005 progres read-only 0% berlabel '(data demo)' (nama progressbar menyebutnya), tanpa slider/input",
+      "ok": true,
+      "detail": "[{\"now\":\"0\",\"label\":\"Progres TSK-005 (data demo)\"},0]"
+    },
+    {
+      "name": "B ahmad 1280: t-005 lencana tenggat UPCOMING",
+      "ok": true,
+      "detail": "UPCOMING"
+    },
+    {
+      "name": "B ahmad 1280: t-005 bagian 'Status dan progres' lalu 'Informasi tugas'",
+      "ok": true,
+      "detail": "[\"Status dan progres\",\"Informasi tugas\"]"
+    },
+    {
+      "name": "B ahmad 1280: t-005 kode tugas hanya sekali di halaman (di header, bukan field), header hanya memuat kode dan judul",
+      "ok": true,
+      "detail": "[1,1]"
+    },
+    {
+      "name": "B ahmad 1280: t-005 proyek hanya sekali di halaman (kode dan nama proyek masing-masing satu kali)",
+      "ok": true,
+      "detail": "[1,1]"
+    },
+    {
+      "name": "B ahmad 1280: t-005 catatan data demo + acuan tanggal tampil",
+      "ok": true,
+      "detail": "Data demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server. Status tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini."
+    },
+    {
+      "name": "B ahmad 1280: t-005 kontrol: 0 (status 0 + penanggung jawab 0) sesuai wewenang; tanpa input/slider progres; hanya tautan kembali dan proyek",
+      "ok": true,
+      "detail": "[0,[\"/tugas\",\"/proyek/p-002\"]]"
+    },
+    {
+      "name": "B dewi 1280 (Anggota Tim): t-002 miliknya ditemukan",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B dewi 1280: t-002 judul h1 'Pengecekan sistem kelistrikan lama' (satu h1), kode di atas judul",
+      "ok": true,
+      "detail": "[[\"Pengecekan sistem kelistrikan lama\"],\"TSK-002\"]"
+    },
+    {
+      "name": "B dewi 1280: t-002 semua field existing dari data seed (kode, proyek, penanggung jawab dari User, status, prioritas, mulai, tenggat, progres, deskripsi)",
+      "ok": true,
+      "detail": "{\"Status\":\"Dalam Progres\",\"Prioritas\":\"Tinggi\",\"Tenggat\":\"28 Feb 2026 Terlambat\",\"Progres (data demo)\":\"60% Angka ini data demo dan tidak dihitung dari status tugas.\",\"Proyek\":\"PRJ-001 · Renovasi Gedung Kantor Batam\",\"Penanggung jawab\":\"Dewi Lestari\",\"Tanggal mulai\":\"10 Feb 2026\",\"Deskripsi\":\"Audit menyeluruh terhadap instalasi kelistrikan existing termasuk MCB, kabel, dan panel.\"}"
+    },
+    {
+      "name": "B dewi 1280: t-002 progres read-only 60% berlabel '(data demo)' (nama progressbar menyebutnya), tanpa slider/input",
+      "ok": true,
+      "detail": "[{\"now\":\"60\",\"label\":\"Progres TSK-002 (data demo)\"},0]"
+    },
+    {
+      "name": "B dewi 1280: t-002 lencana tenggat OVERDUE",
+      "ok": true,
+      "detail": "OVERDUE"
+    },
+    {
+      "name": "B dewi 1280: t-002 bagian 'Status dan progres' lalu 'Informasi tugas'",
+      "ok": true,
+      "detail": "[\"Status dan progres\",\"Informasi tugas\"]"
+    },
+    {
+      "name": "B dewi 1280: t-002 kode tugas hanya sekali di halaman (di header, bukan field), header hanya memuat kode dan judul",
+      "ok": true,
+      "detail": "[1,1]"
+    },
+    {
+      "name": "B dewi 1280: t-002 proyek hanya sekali di halaman (kode dan nama proyek masing-masing satu kali)",
+      "ok": true,
+      "detail": "[1,1]"
+    },
+    {
+      "name": "B dewi 1280: t-002 catatan data demo + acuan tanggal tampil",
+      "ok": true,
+      "detail": "Data demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server. Status tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini."
+    },
+    {
+      "name": "B dewi 1280: t-002 kontrol: 2 (status 2 + penanggung jawab 0) sesuai wewenang; tanpa input/slider progres; hanya tautan kembali dan proyek",
+      "ok": true,
+      "detail": "[2,[\"/tugas\",\"/proyek/p-001\"]]"
+    },
+    {
+      "name": "B dewi 1280: t-006 miliknya ditemukan",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B kontrol positif: pengamat kebocoran mendeteksi judul yang memang tampil",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B dewi 1280: /tugas/t-001 → not-found (tanpa isi tugas, judul/kode/deskripsi tidak pernah terlihat)",
+      "ok": true,
+      "detail": "not-found"
+    },
+    {
+      "name": "B dewi 1280: /tugas/t-003 → not-found (tanpa isi tugas, judul/kode/deskripsi tidak pernah terlihat)",
+      "ok": true,
+      "detail": "not-found"
+    },
+    {
+      "name": "B dewi 1280: /tugas/t-004 → not-found (tanpa isi tugas, judul/kode/deskripsi tidak pernah terlihat)",
+      "ok": true,
+      "detail": "not-found"
+    },
+    {
+      "name": "B dewi 1280: /tugas/t-005 → not-found (tanpa isi tugas, judul/kode/deskripsi tidak pernah terlihat)",
+      "ok": true,
+      "detail": "not-found"
+    },
+    {
+      "name": "B dewi 1280: /tugas/t-999 → not-found (tanpa isi tugas, judul/kode/deskripsi tidak pernah terlihat)",
+      "ok": true,
+      "detail": "not-found"
+    },
+    {
+      "name": "B rina 1280: /tugas/t-001 → not-found (tanpa isi tugas, judul/kode/deskripsi tidak pernah terlihat)",
+      "ok": true,
+      "detail": "not-found"
+    },
+    {
+      "name": "B rina 1280: /tugas/t-005 → not-found (tanpa isi tugas, judul/kode/deskripsi tidak pernah terlihat)",
+      "ok": true,
+      "detail": "not-found"
+    },
+    {
+      "name": "B budi 1280: /tugas/t-999 → not-found (tanpa isi tugas, judul/kode/deskripsi tidak pernah terlihat)",
+      "ok": true,
+      "detail": "not-found"
+    },
+    {
+      "name": "B budi 1280: /tugas/abc → not-found (tanpa isi tugas, judul/kode/deskripsi tidak pernah terlihat)",
+      "ok": true,
+      "detail": "not-found"
+    },
+    {
+      "name": "B teks not-found untuk tugas di luar lingkup dan ID tidak dikenal IDENTIK (tidak mengungkap keberadaan tugas)",
+      "ok": true,
+      "detail": "[\"Tugas tidak ditemukan Tugas ini tidak ada, di luar lingkup akses Anda, atau data demo yang dibuat selama sesi ini hilang karena halaman dimuat ulang. Kembali ke daftar tugas untuk melihat tugas Anda. Kembali ke daftar tugas\"]"
+    },
+    {
+      "name": "B teks not-found netral: tidak menyebut kode tugas, 'akses ditolak', atau role",
+      "ok": true,
+      "detail": "\"Tugas tidak ditemukan Tugas ini tidak ada, di luar lingkup akses Anda, atau data demo yang dibuat selama sesi ini hilang karena halaman dimuat ulang. Kembali ke daftar tugas untuk melihat tugas Anda. Kembali ke daftar tugas\""
+    },
+    {
+      "name": "B dewi: not-found punya satu h1 'Tugas tidak ditemukan' dan tautan ke /tugas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "overflow halaman: dewi not-found 1280",
+      "ok": true,
+      "detail": "1280 <= 1280"
+    },
+    {
+      "name": "axe 0 pelanggaran: dewi t-001 not-found 1280",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B dewi: tautan 'Kembali ke daftar tugas' membuka /tugas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi: klik judul di daftar → detail t-002 lewat navigasi klien (dokumen tidak dimuat ulang)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi: tautan 'Daftar tugas' dapat diaktifkan dengan keyboard (Enter) dan kembali ke /tugas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi: tombol back browser memulihkan detail t-002",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi: tugas runtime t-007 (p-001, tanpa penanggung jawab) → found (navigasi klien, dokumen tidak dimuat ulang)",
+      "ok": true,
+      "detail": "found"
+    },
+    {
+      "name": "B budi: detail runtime t-007 memakai nilai kosong yang jelas (belum ditugaskan, belum ditentukan, tanpa tenggat, tanpa deskripsi) dan tanpa lencana tenggat",
+      "ok": true,
+      "detail": "{\"Status\":\"Belum Dimulai\",\"Prioritas\":\"Rendah\",\"Tenggat\":\"Tanpa tenggat\",\"Progres (data demo)\":\"0% Angka ini data demo dan tidak dihitung dari status tugas.\",\"Proyek\":\"PRJ-001 · Renovasi Gedung Kantor Batam\",\"Penanggung jawab\":\"Belum ditugaskan\",\"Tanggal mulai\":\"Belum ditentukan\",\"Deskripsi\":\"Tidak ada deskripsi.\"}"
+    },
+    {
+      "name": "B budi: runtime t-007 (Owner berwenang): empat kontrol (ubah status + ganti penanggung jawab), tanpa slider/input progres",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "name": "axe 0 pelanggaran: budi runtime t-007 1280",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi: muat ulang pada ID runtime → not-found (store memori reset)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B siti: tugas runtime di p-001 (Admin principal p-001) → found (navigasi klien, dokumen tidak dimuat ulang)",
+      "ok": true,
+      "detail": "found"
+    },
+    {
+      "name": "B siti: tugas runtime di p-003 (tanpa Admin principal, bukan proyeknya) → not-found (navigasi klien, dokumen tidak dimuat ulang)",
+      "ok": true,
+      "detail": "not-found"
+    },
+    {
+      "name": "B dewi: tugas runtime tanpa penanggung jawab (bukan miliknya) → not-found (navigasi klien, dokumen tidak dimuat ulang)",
+      "ok": true,
+      "detail": "not-found"
+    },
+    {
+      "name": "B ahmad: tugas runtime di p-003 (bukan anggota) → not-found (navigasi klien, dokumen tidak dimuat ulang)",
+      "ok": true,
+      "detail": "not-found"
+    },
+    {
+      "name": "B hook uji development yang sudah ada tersedia (tidak ada hook baru)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B hook: tugas runtime di proyek Arsip dibuat dengan ID berurutan t-007",
+      "ok": true,
+      "detail": "t-007"
+    },
+    {
+      "name": "B budi: tugas runtime di proyek Arsip terbuka lewat navigasi klien",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi: proyek Arsip — catatan 'Proyek berstatus Arsip bersifat hanya baca.' + penanda 'Hanya baca', semua field tampil",
+      "ok": true,
+      "detail": "[\"Proyek berstatus Arsip bersifat hanya baca.\",{\"Status\":\"Dalam Progres\",\"Prioritas\":\"Rendah\",\"Tenggat\":\"21 Mar 2026 Jatuh tempo hari ini\",\"Progres (data demo)\":\"40% Angka ini data demo dan tidak dihitung dari status tugas.\",\"Proyek\":\"PRJ-005 · Perbaikan Jembatan Kayu Angkut\",\"Penanggung jawab\":\"Belum ditugaskan\",\"Tanggal mulai\":\"1 Mar 2026\",\"Deskripsi\":\"Catatan akhir proyek arsip. Langkah kedua.\"}]"
+    },
+    {
+      "name": "B budi: deskripsi multi-baris mempertahankan baris baru (white-space pre-line)",
+      "ok": true,
+      "detail": "{\"ws\":\"pre-line\",\"text\":\"Catatan akhir proyek arsip.\\nLangkah kedua.\"}"
+    },
+    {
+      "name": "B budi: proyek Arsip tanpa kontrol mutasi (tidak ada button/input/select/textarea/slider)",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "B budi: header menandai 'Hanya baca' sebagai lencana (Badge) terlihat di sisi header",
+      "ok": true,
+      "detail": "{\"text\":\"Hanya baca\",\"x\":1150,\"y\":156,\"w\":106,\"h\":22,\"right\":1256}"
+    },
+    {
+      "name": "overflow halaman: budi arsip t-007 1280",
+      "ok": true,
+      "detail": "1280 <= 1280"
+    },
+    {
+      "name": "axe 0 pelanggaran: budi arsip t-007 1280",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi 768: proyek Arsip — catatan hanya baca, lencana 'Hanya baca' di dalam layar, tanpa kontrol ubah",
+      "ok": true,
+      "detail": "[\"Proyek berstatus Arsip bersifat hanya baca.\",{\"text\":\"Hanya baca\",\"x\":646,\"y\":156,\"w\":106,\"h\":22,\"right\":752},0]"
+    },
+    {
+      "name": "B budi 768: proyek Arsip — kartu status di atas informasi, lebar sama, di dalam viewport",
+      "ok": true,
+      "detail": "[{\"x\":16,\"y\":298,\"w\":736,\"h\":211,\"right\":752},{\"x\":16,\"y\":533,\"w\":736,\"h\":270,\"right\":752}]"
+    },
+    {
+      "name": "B budi 768: proyek Arsip — keadaan tugas 2x2",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "overflow halaman: budi arsip t-007 768",
+      "ok": true,
+      "detail": "768 <= 768"
+    },
+    {
+      "name": "axe 0 pelanggaran: budi arsip t-007 768",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi 375: proyek Arsip — catatan hanya baca, lencana 'Hanya baca' di dalam layar, tanpa kontrol ubah",
+      "ok": true,
+      "detail": "[\"Proyek berstatus Arsip bersifat hanya baca.\",{\"text\":\"Hanya baca\",\"x\":16,\"y\":220,\"w\":106,\"h\":22,\"right\":122},0]"
+    },
+    {
+      "name": "B budi 375: proyek Arsip — kartu status di atas informasi, lebar sama, di dalam viewport",
+      "ok": true,
+      "detail": "[{\"x\":16,\"y\":336,\"w\":343,\"h\":351,\"right\":359},{\"x\":16,\"y\":711,\"w\":343,\"h\":330,\"right\":359}]"
+    },
+    {
+      "name": "B budi 375: proyek Arsip — keadaan tugas tertumpuk 4 baris",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "name": "overflow halaman: budi arsip t-007 375",
+      "ok": true,
+      "detail": "375 <= 375"
+    },
+    {
+      "name": "axe 0 pelanggaran: budi arsip t-007 375",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B siti 768: t-002 ditemukan",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B siti 768: t-002 judul h1 'Pengecekan sistem kelistrikan lama' (satu h1), kode di atas judul",
+      "ok": true,
+      "detail": "[[\"Pengecekan sistem kelistrikan lama\"],\"TSK-002\"]"
+    },
+    {
+      "name": "B siti 768: t-002 semua field existing dari data seed (kode, proyek, penanggung jawab dari User, status, prioritas, mulai, tenggat, progres, deskripsi)",
+      "ok": true,
+      "detail": "{\"Status\":\"Dalam Progres\",\"Prioritas\":\"Tinggi\",\"Tenggat\":\"28 Feb 2026 Terlambat\",\"Progres (data demo)\":\"60% Angka ini data demo dan tidak dihitung dari status tugas.\",\"Proyek\":\"PRJ-001 · Renovasi Gedung Kantor Batam\",\"Penanggung jawab\":\"Dewi Lestari\",\"Tanggal mulai\":\"10 Feb 2026\",\"Deskripsi\":\"Audit menyeluruh terhadap instalasi kelistrikan existing termasuk MCB, kabel, dan panel.\"}"
+    },
+    {
+      "name": "B siti 768: t-002 progres read-only 60% berlabel '(data demo)' (nama progressbar menyebutnya), tanpa slider/input",
+      "ok": true,
+      "detail": "[{\"now\":\"60\",\"label\":\"Progres TSK-002 (data demo)\"},0]"
+    },
+    {
+      "name": "B siti 768: t-002 lencana tenggat OVERDUE",
+      "ok": true,
+      "detail": "OVERDUE"
+    },
+    {
+      "name": "B siti 768: t-002 bagian 'Status dan progres' lalu 'Informasi tugas'",
+      "ok": true,
+      "detail": "[\"Status dan progres\",\"Informasi tugas\"]"
+    },
+    {
+      "name": "B siti 768: t-002 kode tugas hanya sekali di halaman (di header, bukan field), header hanya memuat kode dan judul",
+      "ok": true,
+      "detail": "[1,1]"
+    },
+    {
+      "name": "B siti 768: t-002 proyek hanya sekali di halaman (kode dan nama proyek masing-masing satu kali)",
+      "ok": true,
+      "detail": "[1,1]"
+    },
+    {
+      "name": "B siti 768: t-002 catatan data demo + acuan tanggal tampil",
+      "ok": true,
+      "detail": "Data demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server. Status tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini."
+    },
+    {
+      "name": "B siti 768: t-002 kontrol: 4 (status 2 + penanggung jawab 2) sesuai wewenang; tanpa input/slider progres; hanya tautan kembali dan proyek",
+      "ok": true,
+      "detail": "[4,[\"/tugas\",\"/proyek/p-001\"]]"
+    },
+    {
+      "name": "B siti 768: kartu status di atas informasi (satu kolom), lebar sama",
+      "ok": true,
+      "detail": "[{\"x\":16,\"y\":228,\"w\":736,\"h\":422,\"right\":752},{\"x\":16,\"y\":674,\"w\":736,\"h\":481,\"right\":752}]"
+    },
+    {
+      "name": "B siti 768: keadaan tugas 2x2 (dua baris, dua kolom)",
+      "ok": true,
+      "detail": "[{\"x\":37,\"y\":293,\"w\":335,\"h\":47,\"right\":372},{\"x\":396,\"y\":293,\"w\":335,\"h\":47,\"right\":731},{\"x\":37,\"y\":356,\"w\":335,\"h\":62,\"right\":372},{\"x\":396,\"y\":356,\"w\":335,\"h\":62,\"right\":731}]"
+    },
+    {
+      "name": "overflow halaman: siti t-002 768",
+      "ok": true,
+      "detail": "768 <= 768"
+    },
+    {
+      "name": "axe 0 pelanggaran: siti t-002 768",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B ahmad 375: emulasi sentuh aktif",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B ahmad 375: t-005 ditemukan",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B ahmad 375: t-005 judul h1 'Pemesanan baja WF untuk struktur' (satu h1), kode di atas judul",
+      "ok": true,
+      "detail": "[[\"Pemesanan baja WF untuk struktur\"],\"TSK-005\"]"
+    },
+    {
+      "name": "B ahmad 375: t-005 semua field existing dari data seed (kode, proyek, penanggung jawab dari User, status, prioritas, mulai, tenggat, progres, deskripsi)",
+      "ok": true,
+      "detail": "{\"Status\":\"Belum Dimulai\",\"Prioritas\":\"Tinggi\",\"Tenggat\":\"25 Mar 2026 Mendatang\",\"Progres (data demo)\":\"0% Angka ini data demo dan tidak dihitung dari status tugas.\",\"Proyek\":\"PRJ-002 · Pembangunan Gudang Logistik Tanjung Pinang\",\"Penanggung jawab\":\"Eko Prasetyo\",\"Tanggal mulai\":\"Belum ditentukan\",\"Deskripsi\":\"Pengadaan baja WF 200.100.5.8 sesuai RAB yang disetujui.\"}"
+    },
+    {
+      "name": "B ahmad 375: t-005 progres read-only 0% berlabel '(data demo)' (nama progressbar menyebutnya), tanpa slider/input",
+      "ok": true,
+      "detail": "[{\"now\":\"0\",\"label\":\"Progres TSK-005 (data demo)\"},0]"
+    },
+    {
+      "name": "B ahmad 375: t-005 lencana tenggat UPCOMING",
+      "ok": true,
+      "detail": "UPCOMING"
+    },
+    {
+      "name": "B ahmad 375: t-005 bagian 'Status dan progres' lalu 'Informasi tugas'",
+      "ok": true,
+      "detail": "[\"Status dan progres\",\"Informasi tugas\"]"
+    },
+    {
+      "name": "B ahmad 375: t-005 kode tugas hanya sekali di halaman (di header, bukan field), header hanya memuat kode dan judul",
+      "ok": true,
+      "detail": "[1,1]"
+    },
+    {
+      "name": "B ahmad 375: t-005 proyek hanya sekali di halaman (kode dan nama proyek masing-masing satu kali)",
+      "ok": true,
+      "detail": "[1,1]"
+    },
+    {
+      "name": "B ahmad 375: t-005 catatan data demo + acuan tanggal tampil",
+      "ok": true,
+      "detail": "Data demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server. Status tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini."
+    },
+    {
+      "name": "B ahmad 375: t-005 kontrol: 0 (status 0 + penanggung jawab 0) sesuai wewenang; tanpa input/slider progres; hanya tautan kembali dan proyek",
+      "ok": true,
+      "detail": "[0,[\"/tugas\",\"/proyek/p-002\"]]"
+    },
+    {
+      "name": "B ahmad 375: satu kolom — status dan progres di atas informasi, tanpa gulir samping",
+      "ok": true,
+      "detail": "[{\"x\":16,\"y\":260,\"w\":343,\"h\":424,\"right\":359},{\"x\":16,\"y\":708,\"w\":343,\"h\":443,\"right\":359}]"
+    },
+    {
+      "name": "B ahmad 375: keadaan tugas tertumpuk satu kolom (4 baris, x sama)",
+      "ok": true,
+      "detail": "[{\"x\":37,\"y\":325,\"w\":301,\"h\":47,\"right\":338},{\"x\":37,\"y\":388,\"w\":301,\"h\":46,\"right\":338},{\"x\":37,\"y\":450,\"w\":301,\"h\":46,\"right\":338},{\"x\":37,\"y\":512,\"w\":301,\"h\":78,\"right\":338}]"
+    },
+    {
+      "name": "B ahmad 375: target sentuh 'Daftar tugas' >= 44px dan bar progres >= 48px",
+      "ok": true,
+      "detail": "[{\"x\":16,\"y\":88,\"w\":105,\"h\":44,\"right\":121},{\"x\":37,\"y\":540,\"w\":253,\"h\":8,\"right\":290}]"
+    },
+    {
+      "name": "B ahmad 375: target sentuh tautan proyek >= 44px (area ketuk diperluas tanpa menambah tinggi baris)",
+      "ok": true,
+      "detail": "{\"x\":37,\"y\":785,\"w\":301,\"h\":64,\"right\":338}"
+    },
+    {
+      "name": "B ahmad 375: kartu Status dan progres mulai dalam layar pertama (tanpa gulir)",
+      "ok": true,
+      "detail": "{\"top\":260,\"bottom\":684,\"vh\":800}"
+    },
+    {
+      "name": "overflow halaman: ahmad t-005 375",
+      "ok": true,
+      "detail": "375 <= 375"
+    },
+    {
+      "name": "axe 0 pelanggaran: ahmad t-005 375",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B ahmad 320: reflow — kartu status dan informasi di dalam viewport, tanpa gulir horizontal",
+      "ok": true,
+      "detail": "[{\"x\":16,\"y\":260,\"w\":288,\"h\":444,\"right\":304},{\"x\":16,\"y\":728,\"w\":288,\"h\":443,\"right\":304},{\"x\":37,\"y\":805,\"w\":246,\"h\":64,\"right\":283}]"
+    },
+    {
+      "name": "overflow halaman: ahmad t-005 320",
+      "ok": true,
+      "detail": "320 <= 320"
+    },
+    {
+      "name": "axe 0 pelanggaran: ahmad t-005 320",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B dewi 375: emulasi sentuh aktif",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B dewi 375: t-002 ditemukan",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B dewi 375: t-002 judul h1 'Pengecekan sistem kelistrikan lama' (satu h1), kode di atas judul",
+      "ok": true,
+      "detail": "[[\"Pengecekan sistem kelistrikan lama\"],\"TSK-002\"]"
+    },
+    {
+      "name": "B dewi 375: t-002 semua field existing dari data seed (kode, proyek, penanggung jawab dari User, status, prioritas, mulai, tenggat, progres, deskripsi)",
+      "ok": true,
+      "detail": "{\"Status\":\"Dalam Progres\",\"Prioritas\":\"Tinggi\",\"Tenggat\":\"28 Feb 2026 Terlambat\",\"Progres (data demo)\":\"60% Angka ini data demo dan tidak dihitung dari status tugas.\",\"Proyek\":\"PRJ-001 · Renovasi Gedung Kantor Batam\",\"Penanggung jawab\":\"Dewi Lestari\",\"Tanggal mulai\":\"10 Feb 2026\",\"Deskripsi\":\"Audit menyeluruh terhadap instalasi kelistrikan existing termasuk MCB, kabel, dan panel.\"}"
+    },
+    {
+      "name": "B dewi 375: t-002 progres read-only 60% berlabel '(data demo)' (nama progressbar menyebutnya), tanpa slider/input",
+      "ok": true,
+      "detail": "[{\"now\":\"60\",\"label\":\"Progres TSK-002 (data demo)\"},0]"
+    },
+    {
+      "name": "B dewi 375: t-002 lencana tenggat OVERDUE",
+      "ok": true,
+      "detail": "OVERDUE"
+    },
+    {
+      "name": "B dewi 375: t-002 bagian 'Status dan progres' lalu 'Informasi tugas'",
+      "ok": true,
+      "detail": "[\"Status dan progres\",\"Informasi tugas\"]"
+    },
+    {
+      "name": "B dewi 375: t-002 kode tugas hanya sekali di halaman (di header, bukan field), header hanya memuat kode dan judul",
+      "ok": true,
+      "detail": "[1,1]"
+    },
+    {
+      "name": "B dewi 375: t-002 proyek hanya sekali di halaman (kode dan nama proyek masing-masing satu kali)",
+      "ok": true,
+      "detail": "[1,1]"
+    },
+    {
+      "name": "B dewi 375: t-002 catatan data demo + acuan tanggal tampil",
+      "ok": true,
+      "detail": "Data demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server. Status tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini."
+    },
+    {
+      "name": "B dewi 375: t-002 kontrol: 2 (status 2 + penanggung jawab 0) sesuai wewenang; tanpa input/slider progres; hanya tautan kembali dan proyek",
+      "ok": true,
+      "detail": "[2,[\"/tugas\",\"/proyek/p-001\"]]"
+    },
+    {
+      "name": "B dewi 375: satu kolom — status dan progres di atas informasi, tanpa gulir samping",
+      "ok": true,
+      "detail": "[{\"x\":16,\"y\":260,\"w\":343,\"h\":582,\"right\":359},{\"x\":16,\"y\":866,\"w\":343,\"h\":423,\"right\":359}]"
+    },
+    {
+      "name": "B dewi 375: keadaan tugas tertumpuk satu kolom (4 baris, x sama)",
+      "ok": true,
+      "detail": "[{\"x\":37,\"y\":325,\"w\":301,\"h\":47,\"right\":338},{\"x\":37,\"y\":388,\"w\":301,\"h\":46,\"right\":338},{\"x\":37,\"y\":450,\"w\":301,\"h\":46,\"right\":338},{\"x\":37,\"y\":512,\"w\":301,\"h\":78,\"right\":338}]"
+    },
+    {
+      "name": "B dewi 375: target sentuh 'Daftar tugas' >= 44px dan bar progres >= 48px",
+      "ok": true,
+      "detail": "[{\"x\":16,\"y\":88,\"w\":105,\"h\":44,\"right\":121},{\"x\":37,\"y\":540,\"w\":253,\"h\":8,\"right\":290}]"
+    },
+    {
+      "name": "B dewi 375: target sentuh tautan proyek >= 44px (area ketuk diperluas tanpa menambah tinggi baris)",
+      "ok": true,
+      "detail": "{\"x\":37,\"y\":943,\"w\":269,\"h\":44,\"right\":306}"
+    },
+    {
+      "name": "B dewi 375: kartu Status dan progres mulai dalam layar pertama (tanpa gulir)",
+      "ok": true,
+      "detail": "{\"top\":260,\"bottom\":842,\"vh\":800}"
+    },
+    {
+      "name": "overflow halaman: dewi t-002 375",
+      "ok": true,
+      "detail": "375 <= 375"
+    },
+    {
+      "name": "axe 0 pelanggaran: dewi t-002 375",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B dewi 375: ketuk kartu t-006 membuka detail tanpa muat ulang dokumen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B dewi 375: ketuk 'Daftar tugas' kembali ke /tugas tanpa muat ulang",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B dewi 375: /tugas/t-001 (bukan miliknya) → not-found",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "overflow halaman: dewi not-found 375",
+      "ok": true,
+      "detail": "375 <= 375"
+    },
+    {
+      "name": "axe 0 pelanggaran: dewi t-001 not-found 375",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "measurements": {
+    "budi t-002 1280": {
+      "id": "t-002",
+      "entity": "task",
+      "h1": [
+        "Pengecekan sistem kelistrikan lama"
+      ],
+      "h2": [
+        "Status dan progres",
+        "Informasi tugas"
+      ],
+      "eyebrow": "TSK-002",
+      "headerParagraphs": 1,
+      "text": "Daftar tugas\n\nTSK-002\n\nPengecekan sistem kelistrikan lama\nStatus dan progres\nStatus\nDalam Progres\nPrioritas\nTinggi\nTenggat\n28 Feb 2026\nTerlambat\nProgres (data demo)\n60%\n\nAngka ini data demo dan tidak dihitung dari status tugas.\n\nUbah status\nBelum Dimulai\nDalam Progres\nSelesai\nSimpan status\n\nPerubahan baru disimpan setelah Anda memilih Simpan status.\n\nInformasi tugas\nProyek\nPRJ-001 · Renovasi Gedung Kantor Batam\nPenanggung jawab\nDewi Lestari\nTanggal mulai\n10 Feb 2026\nDeskripsi\nAudit menyeluruh terhadap instalasi kelistrikan existing termasuk MCB, kabel, dan panel.\nPenanggung jawab baru\nPilih penanggung jawab\nAhmad Rizal (Mandor)\nDewi Lestari (Anggota Tim)\nEko Prasetyo (Mandor)\nSimpan penanggung jawab\n\nPerubahan baru disimpan setelah Anda memilih Simpan penanggung jawab. Hanya anggota proyek yang memenuhi syarat yang dapat dipilih.\n\nData demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server.\n\nStatus tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini.",
+      "statusCells": [
+        {
+          "x": 301,
+          "y": 293,
+          "w": 216,
+          "h": 78,
+          "right": 517
+        },
+        {
+          "x": 541,
+          "y": 293,
+          "w": 216,
+          "h": 78,
+          "right": 756
+        },
+        {
+          "x": 780,
+          "y": 293,
+          "w": 216,
+          "h": 78,
+          "right": 996
+        },
+        {
+          "x": 1020,
+          "y": 293,
+          "w": 216,
+          "h": 78,
+          "right": 1235
+        }
+      ],
+      "readonlyBadge": null,
+      "fields": {
+        "Status": "Dalam Progres",
+        "Prioritas": "Tinggi",
+        "Tenggat": "28 Feb 2026 Terlambat",
+        "Progres (data demo)": "60% Angka ini data demo dan tidak dihitung dari status tugas.",
+        "Proyek": "PRJ-001 · Renovasi Gedung Kantor Batam",
+        "Penanggung jawab": "Dewi Lestari",
+        "Tanggal mulai": "10 Feb 2026",
+        "Deskripsi": "Audit menyeluruh terhadap instalasi kelistrikan existing termasuk MCB, kabel, dan panel."
+      },
+      "progress": {
+        "now": "60",
+        "label": "Progres TSK-002 (data demo)"
+      },
+      "deadlineBadge": "OVERDUE",
+      "archivedNote": null,
+      "readonlyAttr": null,
+      "interactive": 4,
+      "links": [
+        "/tugas",
+        "/proyek/p-001"
+      ],
+      "demoNotice": "Data demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server. Status tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini.",
+      "sliderCount": 0,
+      "statusCard": {
+        "x": 280,
+        "y": 228,
+        "w": 976,
+        "h": 319,
+        "right": 1256
+      },
+      "infoCard": {
+        "x": 280,
+        "y": 571,
+        "w": 976,
+        "h": 405,
+        "right": 1256
+      },
+      "backLink": {
+        "x": 280,
+        "y": 88,
+        "w": 105,
+        "h": 44,
+        "right": 385
+      },
+      "projectLink": {
+        "x": 301,
+        "y": 648,
+        "w": 269,
+        "h": 44,
+        "right": 570
+      },
+      "bar": {
+        "x": 1020,
+        "y": 321,
+        "w": 168,
+        "h": 8,
+        "right": 1187
+      }
+    },
+    "axe budi t-002 1280": [],
+    "budi t-005 1280": {
+      "id": "t-005",
+      "entity": "task",
+      "h1": [
+        "Pemesanan baja WF untuk struktur"
+      ],
+      "h2": [
+        "Status dan progres",
+        "Informasi tugas"
+      ],
+      "eyebrow": "TSK-005",
+      "headerParagraphs": 1,
+      "text": "Daftar tugas\n\nTSK-005\n\nPemesanan baja WF untuk struktur\nStatus dan progres\nStatus\nBelum Dimulai\nPrioritas\nTinggi\nTenggat\n25 Mar 2026\nMendatang\nProgres (data demo)\n0%\n\nAngka ini data demo dan tidak dihitung dari status tugas.\n\nUbah status\nBelum Dimulai\nDalam Progres\nSelesai\nSimpan status\n\nPerubahan baru disimpan setelah Anda memilih Simpan status.\n\nInformasi tugas\nProyek\nPRJ-002 · Pembangunan Gudang Logistik Tanjung Pinang\nPenanggung jawab\nEko Prasetyo\nTanggal mulai\nBelum ditentukan\nDeskripsi\nPengadaan baja WF 200.100.5.8 sesuai RAB yang disetujui.\nPenanggung jawab baru\nPilih penanggung jawab\nAhmad Rizal (Mandor)\nEko Prasetyo (Mandor)\nSimpan penanggung jawab\n\nPerubahan baru disimpan setelah Anda memilih Simpan penanggung jawab. Hanya anggota proyek yang memenuhi syarat yang dapat dipilih.\n\nData demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server.\n\nStatus tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini.",
+      "statusCells": [
+        {
+          "x": 301,
+          "y": 293,
+          "w": 216,
+          "h": 78,
+          "right": 517
+        },
+        {
+          "x": 541,
+          "y": 293,
+          "w": 216,
+          "h": 78,
+          "right": 756
+        },
+        {
+          "x": 780,
+          "y": 293,
+          "w": 216,
+          "h": 78,
+          "right": 996
+        },
+        {
+          "x": 1020,
+          "y": 293,
+          "w": 216,
+          "h": 78,
+          "right": 1235
+        }
+      ],
+      "readonlyBadge": null,
+      "fields": {
+        "Status": "Belum Dimulai",
+        "Prioritas": "Tinggi",
+        "Tenggat": "25 Mar 2026 Mendatang",
+        "Progres (data demo)": "0% Angka ini data demo dan tidak dihitung dari status tugas.",
+        "Proyek": "PRJ-002 · Pembangunan Gudang Logistik Tanjung Pinang",
+        "Penanggung jawab": "Eko Prasetyo",
+        "Tanggal mulai": "Belum ditentukan",
+        "Deskripsi": "Pengadaan baja WF 200.100.5.8 sesuai RAB yang disetujui."
+      },
+      "progress": {
+        "now": "0",
+        "label": "Progres TSK-005 (data demo)"
+      },
+      "deadlineBadge": "UPCOMING",
+      "archivedNote": null,
+      "readonlyAttr": null,
+      "interactive": 4,
+      "links": [
+        "/tugas",
+        "/proyek/p-002"
+      ],
+      "demoNotice": "Data demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server. Status tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini.",
+      "sliderCount": 0,
+      "statusCard": {
+        "x": 280,
+        "y": 228,
+        "w": 976,
+        "h": 319,
+        "right": 1256
+      },
+      "infoCard": {
+        "x": 280,
+        "y": 571,
+        "w": 976,
+        "h": 405,
+        "right": 1256
+      },
+      "backLink": {
+        "x": 280,
+        "y": 88,
+        "w": 105,
+        "h": 44,
+        "right": 385
+      },
+      "projectLink": {
+        "x": 301,
+        "y": 648,
+        "w": 371,
+        "h": 44,
+        "right": 672
+      },
+      "bar": {
+        "x": 1020,
+        "y": 321,
+        "w": 168,
+        "h": 8,
+        "right": 1187
+      }
+    },
+    "budi t-001 1280": {
+      "id": "t-001",
+      "entity": "task",
+      "h1": [
+        "Pembongkaran dinding partisi lantai 1"
+      ],
+      "h2": [
+        "Status dan progres",
+        "Informasi tugas"
+      ],
+      "eyebrow": "TSK-001",
+      "headerParagraphs": 1,
+      "text": "Daftar tugas\n\nTSK-001\n\nPembongkaran dinding partisi lantai 1\nStatus dan progres\nStatus\nSelesai\nPrioritas\nTinggi\nTenggat\n15 Feb 2026\nProgres (data demo)\n100%\n\nAngka ini data demo dan tidak dihitung dari status tugas.\n\nUbah status\nBelum Dimulai\nDalam Progres\nSelesai\nSimpan status\n\nPerubahan baru disimpan setelah Anda memilih Simpan status.\n\nInformasi tugas\nProyek\nPRJ-001 · Renovasi Gedung Kantor Batam\nPenanggung jawab\nAhmad Rizal\nTanggal mulai\n1 Feb 2026\nDeskripsi\nLakukan pembongkaran seluruh dinding partisi ruang meeting dan ruang kerja di lantai 1.\nPenanggung jawab baru\nPilih penanggung jawab\nAhmad Rizal (Mandor)\nDewi Lestari (Anggota Tim)\nEko Prasetyo (Mandor)\nSimpan penanggung jawab\n\nPerubahan baru disimpan setelah Anda memilih Simpan penanggung jawab. Hanya anggota proyek yang memenuhi syarat yang dapat dipilih.\n\nData demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server.\n\nStatus tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini.",
+      "statusCells": [
+        {
+          "x": 301,
+          "y": 293,
+          "w": 216,
+          "h": 78,
+          "right": 517
+        },
+        {
+          "x": 541,
+          "y": 293,
+          "w": 216,
+          "h": 78,
+          "right": 756
+        },
+        {
+          "x": 780,
+          "y": 293,
+          "w": 216,
+          "h": 78,
+          "right": 996
+        },
+        {
+          "x": 1020,
+          "y": 293,
+          "w": 216,
+          "h": 78,
+          "right": 1235
+        }
+      ],
+      "readonlyBadge": null,
+      "fields": {
+        "Status": "Selesai",
+        "Prioritas": "Tinggi",
+        "Tenggat": "15 Feb 2026",
+        "Progres (data demo)": "100% Angka ini data demo dan tidak dihitung dari status tugas.",
+        "Proyek": "PRJ-001 · Renovasi Gedung Kantor Batam",
+        "Penanggung jawab": "Ahmad Rizal",
+        "Tanggal mulai": "1 Feb 2026",
+        "Deskripsi": "Lakukan pembongkaran seluruh dinding partisi ruang meeting dan ruang kerja di lantai 1."
+      },
+      "progress": {
+        "now": "100",
+        "label": "Progres TSK-001 (data demo)"
+      },
+      "deadlineBadge": null,
+      "archivedNote": null,
+      "readonlyAttr": null,
+      "interactive": 4,
+      "links": [
+        "/tugas",
+        "/proyek/p-001"
+      ],
+      "demoNotice": "Data demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server. Status tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini.",
+      "sliderCount": 0,
+      "statusCard": {
+        "x": 280,
+        "y": 228,
+        "w": 976,
+        "h": 319,
+        "right": 1256
+      },
+      "infoCard": {
+        "x": 280,
+        "y": 571,
+        "w": 976,
+        "h": 405,
+        "right": 1256
+      },
+      "backLink": {
+        "x": 280,
+        "y": 88,
+        "w": 105,
+        "h": 44,
+        "right": 385
+      },
+      "projectLink": {
+        "x": 301,
+        "y": 648,
+        "w": 269,
+        "h": 44,
+        "right": 570
+      },
+      "bar": {
+        "x": 1020,
+        "y": 321,
+        "w": 168,
+        "h": 8,
+        "right": 1187
+      }
+    },
+    "axe budi t-001 1280": [],
+    "ahmad t-001 1280": {
+      "id": "t-001",
+      "entity": "task",
+      "h1": [
+        "Pembongkaran dinding partisi lantai 1"
+      ],
+      "h2": [
+        "Status dan progres",
+        "Informasi tugas"
+      ],
+      "eyebrow": "TSK-001",
+      "headerParagraphs": 1,
+      "text": "Daftar tugas\n\nTSK-001\n\nPembongkaran dinding partisi lantai 1\nStatus dan progres\nStatus\nSelesai\nPrioritas\nTinggi\nTenggat\n15 Feb 2026\nProgres (data demo)\n100%\n\nAngka ini data demo dan tidak dihitung dari status tugas.\n\nUbah status\nBelum Dimulai\nDalam Progres\nSelesai\nSimpan status\n\nPerubahan baru disimpan setelah Anda memilih Simpan status.\n\nInformasi tugas\nProyek\nPRJ-001 · Renovasi Gedung Kantor Batam\nPenanggung jawab\nAhmad Rizal\nTanggal mulai\n1 Feb 2026\nDeskripsi\nLakukan pembongkaran seluruh dinding partisi ruang meeting dan ruang kerja di lantai 1.\n\nAnda tidak dapat mengganti penanggung jawab tugas ini.\n\nData demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server.\n\nStatus tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini.",
+      "statusCells": [
+        {
+          "x": 301,
+          "y": 293,
+          "w": 216,
+          "h": 78,
+          "right": 517
+        },
+        {
+          "x": 541,
+          "y": 293,
+          "w": 216,
+          "h": 78,
+          "right": 756
+        },
+        {
+          "x": 780,
+          "y": 293,
+          "w": 216,
+          "h": 78,
+          "right": 996
+        },
+        {
+          "x": 1020,
+          "y": 293,
+          "w": 216,
+          "h": 78,
+          "right": 1235
+        }
+      ],
+      "readonlyBadge": null,
+      "fields": {
+        "Status": "Selesai",
+        "Prioritas": "Tinggi",
+        "Tenggat": "15 Feb 2026",
+        "Progres (data demo)": "100% Angka ini data demo dan tidak dihitung dari status tugas.",
+        "Proyek": "PRJ-001 · Renovasi Gedung Kantor Batam",
+        "Penanggung jawab": "Ahmad Rizal",
+        "Tanggal mulai": "1 Feb 2026",
+        "Deskripsi": "Lakukan pembongkaran seluruh dinding partisi ruang meeting dan ruang kerja di lantai 1."
+      },
+      "progress": {
+        "now": "100",
+        "label": "Progres TSK-001 (data demo)"
+      },
+      "deadlineBadge": null,
+      "archivedNote": null,
+      "readonlyAttr": null,
+      "interactive": 2,
+      "links": [
+        "/tugas",
+        "/proyek/p-001"
+      ],
+      "demoNotice": "Data demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server. Status tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini.",
+      "sliderCount": 0,
+      "statusCard": {
+        "x": 280,
+        "y": 228,
+        "w": 976,
+        "h": 319,
+        "right": 1256
+      },
+      "infoCard": {
+        "x": 280,
+        "y": 571,
+        "w": 976,
+        "h": 323,
+        "right": 1256
+      },
+      "backLink": {
+        "x": 280,
+        "y": 88,
+        "w": 105,
+        "h": 44,
+        "right": 385
+      },
+      "projectLink": {
+        "x": 301,
+        "y": 648,
+        "w": 269,
+        "h": 44,
+        "right": 570
+      },
+      "bar": {
+        "x": 1020,
+        "y": 321,
+        "w": 168,
+        "h": 8,
+        "right": 1187
+      }
+    },
+    "ahmad t-005 1280": {
+      "id": "t-005",
+      "entity": "task",
+      "h1": [
+        "Pemesanan baja WF untuk struktur"
+      ],
+      "h2": [
+        "Status dan progres",
+        "Informasi tugas"
+      ],
+      "eyebrow": "TSK-005",
+      "headerParagraphs": 1,
+      "text": "Daftar tugas\n\nTSK-005\n\nPemesanan baja WF untuk struktur\nStatus dan progres\nStatus\nBelum Dimulai\nPrioritas\nTinggi\nTenggat\n25 Mar 2026\nMendatang\nProgres (data demo)\n0%\n\nAngka ini data demo dan tidak dihitung dari status tugas.\n\nAnda hanya dapat melihat status tugas ini.\n\nInformasi tugas\nProyek\nPRJ-002 · Pembangunan Gudang Logistik Tanjung Pinang\nPenanggung jawab\nEko Prasetyo\nTanggal mulai\nBelum ditentukan\nDeskripsi\nPengadaan baja WF 200.100.5.8 sesuai RAB yang disetujui.\n\nAnda tidak dapat mengganti penanggung jawab tugas ini.\n\nData demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server.\n\nStatus tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini.",
+      "statusCells": [
+        {
+          "x": 301,
+          "y": 293,
+          "w": 216,
+          "h": 78,
+          "right": 517
+        },
+        {
+          "x": 541,
+          "y": 293,
+          "w": 216,
+          "h": 78,
+          "right": 756
+        },
+        {
+          "x": 780,
+          "y": 293,
+          "w": 216,
+          "h": 78,
+          "right": 996
+        },
+        {
+          "x": 1020,
+          "y": 293,
+          "w": 216,
+          "h": 78,
+          "right": 1235
+        }
+      ],
+      "readonlyBadge": null,
+      "fields": {
+        "Status": "Belum Dimulai",
+        "Prioritas": "Tinggi",
+        "Tenggat": "25 Mar 2026 Mendatang",
+        "Progres (data demo)": "0% Angka ini data demo dan tidak dihitung dari status tugas.",
+        "Proyek": "PRJ-002 · Pembangunan Gudang Logistik Tanjung Pinang",
+        "Penanggung jawab": "Eko Prasetyo",
+        "Tanggal mulai": "Belum ditentukan",
+        "Deskripsi": "Pengadaan baja WF 200.100.5.8 sesuai RAB yang disetujui."
+      },
+      "progress": {
+        "now": "0",
+        "label": "Progres TSK-005 (data demo)"
+      },
+      "deadlineBadge": "UPCOMING",
+      "archivedNote": null,
+      "readonlyAttr": null,
+      "interactive": 0,
+      "links": [
+        "/tugas",
+        "/proyek/p-002"
+      ],
+      "demoNotice": "Data demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server. Status tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini.",
+      "sliderCount": 0,
+      "statusCard": {
+        "x": 280,
+        "y": 228,
+        "w": 976,
+        "h": 237,
+        "right": 1256
+      },
+      "infoCard": {
+        "x": 280,
+        "y": 489,
+        "w": 976,
+        "h": 323,
+        "right": 1256
+      },
+      "backLink": {
+        "x": 280,
+        "y": 88,
+        "w": 105,
+        "h": 44,
+        "right": 385
+      },
+      "projectLink": {
+        "x": 301,
+        "y": 566,
+        "w": 371,
+        "h": 44,
+        "right": 672
+      },
+      "bar": {
+        "x": 1020,
+        "y": 321,
+        "w": 168,
+        "h": 8,
+        "right": 1187
+      }
+    },
+    "dewi t-002 1280": {
+      "id": "t-002",
+      "entity": "task",
+      "h1": [
+        "Pengecekan sistem kelistrikan lama"
+      ],
+      "h2": [
+        "Status dan progres",
+        "Informasi tugas"
+      ],
+      "eyebrow": "TSK-002",
+      "headerParagraphs": 1,
+      "text": "Daftar tugas\n\nTSK-002\n\nPengecekan sistem kelistrikan lama\nStatus dan progres\nStatus\nDalam Progres\nPrioritas\nTinggi\nTenggat\n28 Feb 2026\nTerlambat\nProgres (data demo)\n60%\n\nAngka ini data demo dan tidak dihitung dari status tugas.\n\nUbah status\nBelum Dimulai\nDalam Progres\nSelesai\nSimpan status\n\nPerubahan baru disimpan setelah Anda memilih Simpan status.\n\nInformasi tugas\nProyek\nPRJ-001 · Renovasi Gedung Kantor Batam\nPenanggung jawab\nDewi Lestari\nTanggal mulai\n10 Feb 2026\nDeskripsi\nAudit menyeluruh terhadap instalasi kelistrikan existing termasuk MCB, kabel, dan panel.\n\nAnda tidak dapat mengganti penanggung jawab tugas ini.\n\nData demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server.\n\nStatus tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini.",
+      "statusCells": [
+        {
+          "x": 301,
+          "y": 293,
+          "w": 216,
+          "h": 78,
+          "right": 517
+        },
+        {
+          "x": 541,
+          "y": 293,
+          "w": 216,
+          "h": 78,
+          "right": 756
+        },
+        {
+          "x": 780,
+          "y": 293,
+          "w": 216,
+          "h": 78,
+          "right": 996
+        },
+        {
+          "x": 1020,
+          "y": 293,
+          "w": 216,
+          "h": 78,
+          "right": 1235
+        }
+      ],
+      "readonlyBadge": null,
+      "fields": {
+        "Status": "Dalam Progres",
+        "Prioritas": "Tinggi",
+        "Tenggat": "28 Feb 2026 Terlambat",
+        "Progres (data demo)": "60% Angka ini data demo dan tidak dihitung dari status tugas.",
+        "Proyek": "PRJ-001 · Renovasi Gedung Kantor Batam",
+        "Penanggung jawab": "Dewi Lestari",
+        "Tanggal mulai": "10 Feb 2026",
+        "Deskripsi": "Audit menyeluruh terhadap instalasi kelistrikan existing termasuk MCB, kabel, dan panel."
+      },
+      "progress": {
+        "now": "60",
+        "label": "Progres TSK-002 (data demo)"
+      },
+      "deadlineBadge": "OVERDUE",
+      "archivedNote": null,
+      "readonlyAttr": null,
+      "interactive": 2,
+      "links": [
+        "/tugas",
+        "/proyek/p-001"
+      ],
+      "demoNotice": "Data demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server. Status tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini.",
+      "sliderCount": 0,
+      "statusCard": {
+        "x": 280,
+        "y": 228,
+        "w": 976,
+        "h": 319,
+        "right": 1256
+      },
+      "infoCard": {
+        "x": 280,
+        "y": 571,
+        "w": 976,
+        "h": 323,
+        "right": 1256
+      },
+      "backLink": {
+        "x": 280,
+        "y": 88,
+        "w": 105,
+        "h": 44,
+        "right": 385
+      },
+      "projectLink": {
+        "x": 301,
+        "y": 648,
+        "w": 269,
+        "h": 44,
+        "right": 570
+      },
+      "bar": {
+        "x": 1020,
+        "y": 321,
+        "w": 168,
+        "h": 8,
+        "right": 1187
+      }
+    },
+    "axe dewi t-001 not-found 1280": [],
+    "budi runtime t-007": {
+      "id": "t-007",
+      "entity": "task",
+      "h1": [
+        "Tugas uji runtime"
+      ],
+      "h2": [
+        "Status dan progres",
+        "Informasi tugas"
+      ],
+      "eyebrow": "TSK-007",
+      "headerParagraphs": 1,
+      "text": "Daftar tugas\n\nTSK-007\n\nTugas uji runtime\nStatus dan progres\nStatus\nBelum Dimulai\nPrioritas\nRendah\nTenggat\nTanpa tenggat\nProgres (data demo)\n0%\n\nAngka ini data demo dan tidak dihitung dari status tugas.\n\nUbah status\nBelum Dimulai\nDalam Progres\nSelesai\nSimpan status\n\nPerubahan baru disimpan setelah Anda memilih Simpan status.\n\nInformasi tugas\nProyek\nPRJ-001 · Renovasi Gedung Kantor Batam\nPenanggung jawab\nBelum ditugaskan\nTanggal mulai\nBelum ditentukan\nDeskripsi\nTidak ada deskripsi.\nPenanggung jawab baru\nPilih penanggung jawab\nAhmad Rizal (Mandor)\nDewi Lestari (Anggota Tim)\nEko Prasetyo (Mandor)\nSimpan penanggung jawab\n\nPerubahan baru disimpan setelah Anda memilih Simpan penanggung jawab. Hanya anggota proyek yang memenuhi syarat yang dapat dipilih.\n\nData demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server.\n\nStatus tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini.",
+      "statusCells": [
+        {
+          "x": 301,
+          "y": 293,
+          "w": 216,
+          "h": 78,
+          "right": 517
+        },
+        {
+          "x": 541,
+          "y": 293,
+          "w": 216,
+          "h": 78,
+          "right": 756
+        },
+        {
+          "x": 780,
+          "y": 293,
+          "w": 216,
+          "h": 78,
+          "right": 996
+        },
+        {
+          "x": 1020,
+          "y": 293,
+          "w": 216,
+          "h": 78,
+          "right": 1235
+        }
+      ],
+      "readonlyBadge": null,
+      "fields": {
+        "Status": "Belum Dimulai",
+        "Prioritas": "Rendah",
+        "Tenggat": "Tanpa tenggat",
+        "Progres (data demo)": "0% Angka ini data demo dan tidak dihitung dari status tugas.",
+        "Proyek": "PRJ-001 · Renovasi Gedung Kantor Batam",
+        "Penanggung jawab": "Belum ditugaskan",
+        "Tanggal mulai": "Belum ditentukan",
+        "Deskripsi": "Tidak ada deskripsi."
+      },
+      "progress": {
+        "now": "0",
+        "label": "Progres TSK-007 (data demo)"
+      },
+      "deadlineBadge": null,
+      "archivedNote": null,
+      "readonlyAttr": null,
+      "interactive": 4,
+      "links": [
+        "/tugas",
+        "/proyek/p-001"
+      ],
+      "demoNotice": "Data demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server. Status tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini.",
+      "sliderCount": 0,
+      "statusCard": {
+        "x": 280,
+        "y": 228,
+        "w": 976,
+        "h": 319,
+        "right": 1256
+      },
+      "infoCard": {
+        "x": 280,
+        "y": 571,
+        "w": 976,
+        "h": 405,
+        "right": 1256
+      },
+      "backLink": {
+        "x": 280,
+        "y": 88,
+        "w": 105,
+        "h": 44,
+        "right": 385
+      },
+      "projectLink": {
+        "x": 301,
+        "y": 648,
+        "w": 269,
+        "h": 44,
+        "right": 570
+      },
+      "bar": {
+        "x": 1020,
+        "y": 321,
+        "w": 168,
+        "h": 8,
+        "right": 1187
+      }
+    },
+    "axe budi runtime t-007 1280": [],
+    "budi arsip t-007": {
+      "id": "t-007",
+      "entity": "task",
+      "h1": [
+        "Pemeriksaan akhir jembatan"
+      ],
+      "h2": [
+        "Status dan progres",
+        "Informasi tugas"
+      ],
+      "eyebrow": "TSK-007",
+      "headerParagraphs": 1,
+      "text": "Daftar tugas\n\nTSK-007\n\nPemeriksaan akhir jembatan\nHanya baca\n\nProyek berstatus Arsip bersifat hanya baca.\n\nStatus dan progres\nStatus\nDalam Progres\nPrioritas\nRendah\nTenggat\n21 Mar 2026\nJatuh tempo hari ini\nProgres (data demo)\n40%\n\nAngka ini data demo dan tidak dihitung dari status tugas.\n\nInformasi tugas\nProyek\nPRJ-005 · Perbaikan Jembatan Kayu Angkut\nPenanggung jawab\nBelum ditugaskan\nTanggal mulai\n1 Mar 2026\nDeskripsi\nCatatan akhir proyek arsip.\nLangkah kedua.\n\nData demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server.\n\nStatus tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini.",
+      "statusCells": [
+        {
+          "x": 301,
+          "y": 363,
+          "w": 216,
+          "h": 78,
+          "right": 517
+        },
+        {
+          "x": 541,
+          "y": 363,
+          "w": 216,
+          "h": 78,
+          "right": 756
+        },
+        {
+          "x": 780,
+          "y": 363,
+          "w": 216,
+          "h": 78,
+          "right": 996
+        },
+        {
+          "x": 1020,
+          "y": 363,
+          "w": 216,
+          "h": 78,
+          "right": 1235
+        }
+      ],
+      "readonlyBadge": {
+        "text": "Hanya baca",
+        "x": 1150,
+        "y": 156,
+        "w": 106,
+        "h": 22,
+        "right": 1256
+      },
+      "fields": {
+        "Status": "Dalam Progres",
+        "Prioritas": "Rendah",
+        "Tenggat": "21 Mar 2026 Jatuh tempo hari ini",
+        "Progres (data demo)": "40% Angka ini data demo dan tidak dihitung dari status tugas.",
+        "Proyek": "PRJ-005 · Perbaikan Jembatan Kayu Angkut",
+        "Penanggung jawab": "Belum ditugaskan",
+        "Tanggal mulai": "1 Mar 2026",
+        "Deskripsi": "Catatan akhir proyek arsip. Langkah kedua."
+      },
+      "progress": {
+        "now": "40",
+        "label": "Progres TSK-007 (data demo)"
+      },
+      "deadlineBadge": "DUE_TODAY",
+      "archivedNote": "Proyek berstatus Arsip bersifat hanya baca.",
+      "readonlyAttr": "archived",
+      "interactive": 0,
+      "links": [
+        "/tugas",
+        "/proyek/p-005"
+      ],
+      "demoNotice": "Data demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server. Status tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini.",
+      "sliderCount": 0,
+      "statusCard": {
+        "x": 280,
+        "y": 298,
+        "w": 976,
+        "h": 164,
+        "right": 1256
+      },
+      "infoCard": {
+        "x": 280,
+        "y": 486,
+        "w": 976,
+        "h": 270,
+        "right": 1256
+      },
+      "backLink": {
+        "x": 280,
+        "y": 88,
+        "w": 105,
+        "h": 44,
+        "right": 385
+      },
+      "projectLink": {
+        "x": 301,
+        "y": 563,
+        "w": 287,
+        "h": 44,
+        "right": 588
+      },
+      "bar": {
+        "x": 1020,
+        "y": 391,
+        "w": 168,
+        "h": 8,
+        "right": 1187
+      }
+    },
+    "axe budi arsip t-007 1280": [],
+    "budi arsip t-007 768": {
+      "id": "t-007",
+      "entity": "task",
+      "h1": [
+        "Pemeriksaan akhir jembatan"
+      ],
+      "h2": [
+        "Status dan progres",
+        "Informasi tugas"
+      ],
+      "eyebrow": "TSK-007",
+      "headerParagraphs": 1,
+      "text": "Daftar tugas\n\nTSK-007\n\nPemeriksaan akhir jembatan\nHanya baca\n\nProyek berstatus Arsip bersifat hanya baca.\n\nStatus dan progres\nStatus\nDalam Progres\nPrioritas\nRendah\nTenggat\n21 Mar 2026\nJatuh tempo hari ini\nProgres (data demo)\n40%\n\nAngka ini data demo dan tidak dihitung dari status tugas.\n\nInformasi tugas\nProyek\nPRJ-005 · Perbaikan Jembatan Kayu Angkut\nPenanggung jawab\nBelum ditugaskan\nTanggal mulai\n1 Mar 2026\nDeskripsi\nCatatan akhir proyek arsip.\nLangkah kedua.\n\nData demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server.\n\nStatus tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini.",
+      "statusCells": [
+        {
+          "x": 37,
+          "y": 363,
+          "w": 335,
+          "h": 47,
+          "right": 372
+        },
+        {
+          "x": 396,
+          "y": 363,
+          "w": 335,
+          "h": 47,
+          "right": 731
+        },
+        {
+          "x": 37,
+          "y": 426,
+          "w": 335,
+          "h": 62,
+          "right": 372
+        },
+        {
+          "x": 396,
+          "y": 426,
+          "w": 335,
+          "h": 62,
+          "right": 731
+        }
+      ],
+      "readonlyBadge": {
+        "text": "Hanya baca",
+        "x": 646,
+        "y": 156,
+        "w": 106,
+        "h": 22,
+        "right": 752
+      },
+      "fields": {
+        "Status": "Dalam Progres",
+        "Prioritas": "Rendah",
+        "Tenggat": "21 Mar 2026 Jatuh tempo hari ini",
+        "Progres (data demo)": "40% Angka ini data demo dan tidak dihitung dari status tugas.",
+        "Proyek": "PRJ-005 · Perbaikan Jembatan Kayu Angkut",
+        "Penanggung jawab": "Belum ditugaskan",
+        "Tanggal mulai": "1 Mar 2026",
+        "Deskripsi": "Catatan akhir proyek arsip. Langkah kedua."
+      },
+      "progress": {
+        "now": "40",
+        "label": "Progres TSK-007 (data demo)"
+      },
+      "deadlineBadge": "DUE_TODAY",
+      "archivedNote": "Proyek berstatus Arsip bersifat hanya baca.",
+      "readonlyAttr": "archived",
+      "interactive": 0,
+      "links": [
+        "/tugas",
+        "/proyek/p-005"
+      ],
+      "demoNotice": "Data demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server. Status tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini.",
+      "sliderCount": 0,
+      "statusCard": {
+        "x": 16,
+        "y": 298,
+        "w": 736,
+        "h": 211,
+        "right": 752
+      },
+      "infoCard": {
+        "x": 16,
+        "y": 533,
+        "w": 736,
+        "h": 270,
+        "right": 752
+      },
+      "backLink": {
+        "x": 16,
+        "y": 88,
+        "w": 105,
+        "h": 44,
+        "right": 121
+      },
+      "projectLink": {
+        "x": 37,
+        "y": 610,
+        "w": 287,
+        "h": 44,
+        "right": 324
+      },
+      "bar": {
+        "x": 396,
+        "y": 454,
+        "w": 287,
+        "h": 8,
+        "right": 683
+      }
+    },
+    "axe budi arsip t-007 768": [],
+    "budi arsip t-007 375": {
+      "id": "t-007",
+      "entity": "task",
+      "h1": [
+        "Pemeriksaan akhir jembatan"
+      ],
+      "h2": [
+        "Status dan progres",
+        "Informasi tugas"
+      ],
+      "eyebrow": "TSK-007",
+      "headerParagraphs": 1,
+      "text": "Daftar tugas\n\nTSK-007\n\nPemeriksaan akhir jembatan\nHanya baca\n\nProyek berstatus Arsip bersifat hanya baca.\n\nStatus dan progres\nStatus\nDalam Progres\nPrioritas\nRendah\nTenggat\n21 Mar 2026\nJatuh tempo hari ini\nProgres (data demo)\n40%\n\nAngka ini data demo dan tidak dihitung dari status tugas.\n\nInformasi tugas\nProyek\nPRJ-005 · Perbaikan Jembatan Kayu Angkut\nPenanggung jawab\nBelum ditugaskan\nTanggal mulai\n1 Mar 2026\nDeskripsi\nCatatan akhir proyek arsip.\nLangkah kedua.\n\nData demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server.\n\nStatus tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini.",
+      "statusCells": [
+        {
+          "x": 37,
+          "y": 401,
+          "w": 301,
+          "h": 47,
+          "right": 338
+        },
+        {
+          "x": 37,
+          "y": 464,
+          "w": 301,
+          "h": 46,
+          "right": 338
+        },
+        {
+          "x": 37,
+          "y": 526,
+          "w": 301,
+          "h": 46,
+          "right": 338
+        },
+        {
+          "x": 37,
+          "y": 588,
+          "w": 301,
+          "h": 78,
+          "right": 338
+        }
+      ],
+      "readonlyBadge": {
+        "text": "Hanya baca",
+        "x": 16,
+        "y": 220,
+        "w": 106,
+        "h": 22,
+        "right": 122
+      },
+      "fields": {
+        "Status": "Dalam Progres",
+        "Prioritas": "Rendah",
+        "Tenggat": "21 Mar 2026 Jatuh tempo hari ini",
+        "Progres (data demo)": "40% Angka ini data demo dan tidak dihitung dari status tugas.",
+        "Proyek": "PRJ-005 · Perbaikan Jembatan Kayu Angkut",
+        "Penanggung jawab": "Belum ditugaskan",
+        "Tanggal mulai": "1 Mar 2026",
+        "Deskripsi": "Catatan akhir proyek arsip. Langkah kedua."
+      },
+      "progress": {
+        "now": "40",
+        "label": "Progres TSK-007 (data demo)"
+      },
+      "deadlineBadge": "DUE_TODAY",
+      "archivedNote": "Proyek berstatus Arsip bersifat hanya baca.",
+      "readonlyAttr": "archived",
+      "interactive": 0,
+      "links": [
+        "/tugas",
+        "/proyek/p-005"
+      ],
+      "demoNotice": "Data demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server. Status tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini.",
+      "sliderCount": 0,
+      "statusCard": {
+        "x": 16,
+        "y": 336,
+        "w": 343,
+        "h": 351,
+        "right": 359
+      },
+      "infoCard": {
+        "x": 16,
+        "y": 711,
+        "w": 343,
+        "h": 330,
+        "right": 359
+      },
+      "backLink": {
+        "x": 16,
+        "y": 88,
+        "w": 105,
+        "h": 44,
+        "right": 121
+      },
+      "projectLink": {
+        "x": 37,
+        "y": 788,
+        "w": 287,
+        "h": 44,
+        "right": 324
+      },
+      "bar": {
+        "x": 37,
+        "y": 616,
+        "w": 253,
+        "h": 8,
+        "right": 290
+      }
+    },
+    "axe budi arsip t-007 375": [],
+    "siti t-002 768": {
+      "id": "t-002",
+      "entity": "task",
+      "h1": [
+        "Pengecekan sistem kelistrikan lama"
+      ],
+      "h2": [
+        "Status dan progres",
+        "Informasi tugas"
+      ],
+      "eyebrow": "TSK-002",
+      "headerParagraphs": 1,
+      "text": "Daftar tugas\n\nTSK-002\n\nPengecekan sistem kelistrikan lama\nStatus dan progres\nStatus\nDalam Progres\nPrioritas\nTinggi\nTenggat\n28 Feb 2026\nTerlambat\nProgres (data demo)\n60%\n\nAngka ini data demo dan tidak dihitung dari status tugas.\n\nUbah status\nBelum Dimulai\nDalam Progres\nSelesai\nSimpan status\n\nPerubahan baru disimpan setelah Anda memilih Simpan status.\n\nInformasi tugas\nProyek\nPRJ-001 · Renovasi Gedung Kantor Batam\nPenanggung jawab\nDewi Lestari\nTanggal mulai\n10 Feb 2026\nDeskripsi\nAudit menyeluruh terhadap instalasi kelistrikan existing termasuk MCB, kabel, dan panel.\nPenanggung jawab baru\nPilih penanggung jawab\nAhmad Rizal (Mandor)\nDewi Lestari (Anggota Tim)\nEko Prasetyo (Mandor)\nSimpan penanggung jawab\n\nPerubahan baru disimpan setelah Anda memilih Simpan penanggung jawab. Hanya anggota proyek yang memenuhi syarat yang dapat dipilih.\n\nData demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server.\n\nStatus tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini.",
+      "statusCells": [
+        {
+          "x": 37,
+          "y": 293,
+          "w": 335,
+          "h": 47,
+          "right": 372
+        },
+        {
+          "x": 396,
+          "y": 293,
+          "w": 335,
+          "h": 47,
+          "right": 731
+        },
+        {
+          "x": 37,
+          "y": 356,
+          "w": 335,
+          "h": 62,
+          "right": 372
+        },
+        {
+          "x": 396,
+          "y": 356,
+          "w": 335,
+          "h": 62,
+          "right": 731
+        }
+      ],
+      "readonlyBadge": null,
+      "fields": {
+        "Status": "Dalam Progres",
+        "Prioritas": "Tinggi",
+        "Tenggat": "28 Feb 2026 Terlambat",
+        "Progres (data demo)": "60% Angka ini data demo dan tidak dihitung dari status tugas.",
+        "Proyek": "PRJ-001 · Renovasi Gedung Kantor Batam",
+        "Penanggung jawab": "Dewi Lestari",
+        "Tanggal mulai": "10 Feb 2026",
+        "Deskripsi": "Audit menyeluruh terhadap instalasi kelistrikan existing termasuk MCB, kabel, dan panel."
+      },
+      "progress": {
+        "now": "60",
+        "label": "Progres TSK-002 (data demo)"
+      },
+      "deadlineBadge": "OVERDUE",
+      "archivedNote": null,
+      "readonlyAttr": null,
+      "interactive": 4,
+      "links": [
+        "/tugas",
+        "/proyek/p-001"
+      ],
+      "demoNotice": "Data demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server. Status tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini.",
+      "sliderCount": 0,
+      "statusCard": {
+        "x": 16,
+        "y": 228,
+        "w": 736,
+        "h": 422,
+        "right": 752
+      },
+      "infoCard": {
+        "x": 16,
+        "y": 674,
+        "w": 736,
+        "h": 481,
+        "right": 752
+      },
+      "backLink": {
+        "x": 16,
+        "y": 88,
+        "w": 105,
+        "h": 44,
+        "right": 121
+      },
+      "projectLink": {
+        "x": 37,
+        "y": 751,
+        "w": 269,
+        "h": 44,
+        "right": 306
+      },
+      "bar": {
+        "x": 396,
+        "y": 384,
+        "w": 287,
+        "h": 8,
+        "right": 683
+      }
+    },
+    "axe siti t-002 768": [],
+    "ahmad t-005 375": {
+      "id": "t-005",
+      "entity": "task",
+      "h1": [
+        "Pemesanan baja WF untuk struktur"
+      ],
+      "h2": [
+        "Status dan progres",
+        "Informasi tugas"
+      ],
+      "eyebrow": "TSK-005",
+      "headerParagraphs": 1,
+      "text": "Daftar tugas\n\nTSK-005\n\nPemesanan baja WF untuk struktur\nStatus dan progres\nStatus\nBelum Dimulai\nPrioritas\nTinggi\nTenggat\n25 Mar 2026\nMendatang\nProgres (data demo)\n0%\n\nAngka ini data demo dan tidak dihitung dari status tugas.\n\nAnda hanya dapat melihat status tugas ini.\n\nInformasi tugas\nProyek\nPRJ-002 · Pembangunan Gudang Logistik Tanjung Pinang\nPenanggung jawab\nEko Prasetyo\nTanggal mulai\nBelum ditentukan\nDeskripsi\nPengadaan baja WF 200.100.5.8 sesuai RAB yang disetujui.\n\nAnda tidak dapat mengganti penanggung jawab tugas ini.\n\nData demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server.\n\nStatus tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini.",
+      "statusCells": [
+        {
+          "x": 37,
+          "y": 325,
+          "w": 301,
+          "h": 47,
+          "right": 338
+        },
+        {
+          "x": 37,
+          "y": 388,
+          "w": 301,
+          "h": 46,
+          "right": 338
+        },
+        {
+          "x": 37,
+          "y": 450,
+          "w": 301,
+          "h": 46,
+          "right": 338
+        },
+        {
+          "x": 37,
+          "y": 512,
+          "w": 301,
+          "h": 78,
+          "right": 338
+        }
+      ],
+      "readonlyBadge": null,
+      "fields": {
+        "Status": "Belum Dimulai",
+        "Prioritas": "Tinggi",
+        "Tenggat": "25 Mar 2026 Mendatang",
+        "Progres (data demo)": "0% Angka ini data demo dan tidak dihitung dari status tugas.",
+        "Proyek": "PRJ-002 · Pembangunan Gudang Logistik Tanjung Pinang",
+        "Penanggung jawab": "Eko Prasetyo",
+        "Tanggal mulai": "Belum ditentukan",
+        "Deskripsi": "Pengadaan baja WF 200.100.5.8 sesuai RAB yang disetujui."
+      },
+      "progress": {
+        "now": "0",
+        "label": "Progres TSK-005 (data demo)"
+      },
+      "deadlineBadge": "UPCOMING",
+      "archivedNote": null,
+      "readonlyAttr": null,
+      "interactive": 0,
+      "links": [
+        "/tugas",
+        "/proyek/p-002"
+      ],
+      "demoNotice": "Data demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server. Status tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini.",
+      "sliderCount": 0,
+      "statusCard": {
+        "x": 16,
+        "y": 260,
+        "w": 343,
+        "h": 424,
+        "right": 359
+      },
+      "infoCard": {
+        "x": 16,
+        "y": 708,
+        "w": 343,
+        "h": 443,
+        "right": 359
+      },
+      "backLink": {
+        "x": 16,
+        "y": 88,
+        "w": 105,
+        "h": 44,
+        "right": 121
+      },
+      "projectLink": {
+        "x": 37,
+        "y": 785,
+        "w": 301,
+        "h": 64,
+        "right": 338
+      },
+      "bar": {
+        "x": 37,
+        "y": 540,
+        "w": 253,
+        "h": 8,
+        "right": 290
+      }
+    },
+    "axe ahmad t-005 375": [],
+    "axe ahmad t-005 320": [],
+    "dewi t-002 375": {
+      "id": "t-002",
+      "entity": "task",
+      "h1": [
+        "Pengecekan sistem kelistrikan lama"
+      ],
+      "h2": [
+        "Status dan progres",
+        "Informasi tugas"
+      ],
+      "eyebrow": "TSK-002",
+      "headerParagraphs": 1,
+      "text": "Daftar tugas\n\nTSK-002\n\nPengecekan sistem kelistrikan lama\nStatus dan progres\nStatus\nDalam Progres\nPrioritas\nTinggi\nTenggat\n28 Feb 2026\nTerlambat\nProgres (data demo)\n60%\n\nAngka ini data demo dan tidak dihitung dari status tugas.\n\nUbah status\nBelum Dimulai\nDalam Progres\nSelesai\nSimpan status\n\nPerubahan baru disimpan setelah Anda memilih Simpan status.\n\nInformasi tugas\nProyek\nPRJ-001 · Renovasi Gedung Kantor Batam\nPenanggung jawab\nDewi Lestari\nTanggal mulai\n10 Feb 2026\nDeskripsi\nAudit menyeluruh terhadap instalasi kelistrikan existing termasuk MCB, kabel, dan panel.\n\nAnda tidak dapat mengganti penanggung jawab tugas ini.\n\nData demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server.\n\nStatus tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini.",
+      "statusCells": [
+        {
+          "x": 37,
+          "y": 325,
+          "w": 301,
+          "h": 47,
+          "right": 338
+        },
+        {
+          "x": 37,
+          "y": 388,
+          "w": 301,
+          "h": 46,
+          "right": 338
+        },
+        {
+          "x": 37,
+          "y": 450,
+          "w": 301,
+          "h": 46,
+          "right": 338
+        },
+        {
+          "x": 37,
+          "y": 512,
+          "w": 301,
+          "h": 78,
+          "right": 338
+        }
+      ],
+      "readonlyBadge": null,
+      "fields": {
+        "Status": "Dalam Progres",
+        "Prioritas": "Tinggi",
+        "Tenggat": "28 Feb 2026 Terlambat",
+        "Progres (data demo)": "60% Angka ini data demo dan tidak dihitung dari status tugas.",
+        "Proyek": "PRJ-001 · Renovasi Gedung Kantor Batam",
+        "Penanggung jawab": "Dewi Lestari",
+        "Tanggal mulai": "10 Feb 2026",
+        "Deskripsi": "Audit menyeluruh terhadap instalasi kelistrikan existing termasuk MCB, kabel, dan panel."
+      },
+      "progress": {
+        "now": "60",
+        "label": "Progres TSK-002 (data demo)"
+      },
+      "deadlineBadge": "OVERDUE",
+      "archivedNote": null,
+      "readonlyAttr": null,
+      "interactive": 2,
+      "links": [
+        "/tugas",
+        "/proyek/p-001"
+      ],
+      "demoNotice": "Data demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server. Status tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini.",
+      "sliderCount": 0,
+      "statusCard": {
+        "x": 16,
+        "y": 260,
+        "w": 343,
+        "h": 582,
+        "right": 359
+      },
+      "infoCard": {
+        "x": 16,
+        "y": 866,
+        "w": 343,
+        "h": 423,
+        "right": 359
+      },
+      "backLink": {
+        "x": 16,
+        "y": 88,
+        "w": 105,
+        "h": 44,
+        "right": 121
+      },
+      "projectLink": {
+        "x": 37,
+        "y": 943,
+        "w": 269,
+        "h": 44,
+        "right": 306
+      },
+      "bar": {
+        "x": 37,
+        "y": 540,
+        "w": 253,
+        "h": 8,
+        "right": 290
+      }
+    },
+    "axe dewi t-002 375": [],
+    "axe dewi t-001 not-found 375": []
+  },
+  "failures": []
+}

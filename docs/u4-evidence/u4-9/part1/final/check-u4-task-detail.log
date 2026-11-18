@@ -1,0 +1,216 @@
+
+> proyekin@0.1.0 check:u4-task-detail
+> node scripts/check-u4-task-detail.mjs ../docs/u4-evidence/u4-9/part1/final/task-detail
+
+ok:   A Owner melihat semua 6 tugas diharapkan ["t-001","t-002","t-003","t-004","t-005","t-006"], hasil ["t-001","t-002","t-003","t-004","t-005","t-006"]
+ok:   A Siti (Admin principal p-001, p-002) melihat semua 6 tugas diharapkan ["t-001","t-002","t-003","t-004","t-005","t-006"], hasil ["t-001","t-002","t-003","t-004","t-005","t-006"]
+ok:   A Rina (Admin Kantor tanpa proyek) tidak melihat tugas apa pun diharapkan [], hasil []
+ok:   A Ahmad (Mandor p-001, p-002) melihat semua 6 tugas proyek anggotanya (G5) diharapkan ["t-001","t-002","t-003","t-004","t-005","t-006"], hasil ["t-001","t-002","t-003","t-004","t-005","t-006"]
+ok:   A Eko (Mandor p-001, p-002) melihat semua 6 tugas diharapkan ["t-001","t-002","t-003","t-004","t-005","t-006"], hasil ["t-001","t-002","t-003","t-004","t-005","t-006"]
+ok:   A Dewi (Anggota Tim) hanya tugas miliknya t-002 dan t-006 (J5) diharapkan ["t-002","t-006"], hasil ["t-002","t-006"]
+ok:   A Guest tidak melihat tugas apa pun diharapkan [], hasil []
+ok:   A tanpa aktor (null/undefined) tidak melihat tugas apa pun diharapkan [[],[]], hasil [[],[]]
+ok:   A getVisibleTasks sejalan dengan canViewTask untuk semua persona diharapkan [["t-001","t-002","t-003","t-004","t-005","t-006"],["t-001","t-002","t-003","t-004","t-005","t-006"],[],["t-001","t-002","t-003","t-004","t-005","t-006"],["t-001","t-002","t-003","t-004","t-005","t-006"],["t-002","t-006"]], hasil [["t-001","t-002","t-003","t-004","t-005","t-006"],["t-001","t-002","t-003","t-004","t-005","t-006"],[],["t-001","t-002","t-003","t-004","t-005","t-006"],["t-001","t-002","t-003","t-004","t-005","t-006"],["t-002","t-006"]]
+ok:   A bagian Tugas: Guest ditolak, empat role lain boleh diharapkan [true,true,true,true,false], hasil [true,true,true,true,false]
+ok:   A runtime: Owner melihat tugas proyek tanpa Admin (t-007) dan Arsip (t-008) diharapkan ["t-007","t-008"], hasil ["t-007","t-008"]
+ok:   A runtime: Siti TIDAK melihat t-007 (p-003 tanpa Admin principal) maupun t-008 (p-005 bukan proyeknya) diharapkan [], hasil []
+ok:   A runtime: Ahmad (anggota p-005) melihat t-008, tidak melihat t-007 (bukan anggota p-003) diharapkan ["t-008"], hasil ["t-008"]
+ok:   A runtime: Dewi (anggota p-005) melihat t-008 miliknya, bukan t-009 milik Ahmad di p-001 diharapkan ["t-008"], hasil ["t-008"]
+ok:   A proyek Arsip (p-005) hanya baca: tidak ada izin ubah/status/tugas ulang/tambah untuk siapa pun (detail tetap dapat dibuka) 
+ok:   A tugas dengan proyek yang tidak ada: tidak terlihat oleh siapa pun (termasuk Owner) 
+ok:   A tidak ada hapus tugas untuk role mana pun (J6) diharapkan false, hasil false
+ok:   A label progres menyebut '(data demo)' diharapkan "Progres (data demo)", hasil "Progres (data demo)"
+ok:   A label field detail tugas (kode tugas hanya di header, tanpa label field Kode) diharapkan ["Status","Prioritas","Proyek","Penanggung jawab","Tanggal mulai","Tenggat","Deskripsi"], hasil ["Status","Prioritas","Proyek","Penanggung jawab","Tanggal mulai","Tenggat","Deskripsi"]
+ok:   A label penanda proyek Arsip diharapkan "Hanya baca", hasil "Hanya baca"
+ok:   A label: tidak ada label field 'Kode' yang tersisa di TASK_DETAIL_TEXT 
+ok:   A sumber: task-detail.tsx ada dan memakai getVisibleTasks + canViewTask + canAccessSection (access.ts) 
+ok:   A sumber: task-detail.tsx tidak membaca seed langsung (@/data/mock) 
+ok:   A sumber: task-detail.tsx hanya baca (tanpa fungsi mutasi store, tanpa onChange/onSubmit/form) 
+ok:   A sumber: progres tidak dihitung dari status (tanpa status → progres di komponen) 
+ok:   A sumber: label dari labels.ts (tanpa peta status/prioritas/tenggat lokal, tanpa teks 'Belum Dimulai'/'Terlambat' literal) 
+ok:   A sumber: tanpa warna mentah (hex/palet default) di task-detail.tsx 
+ok:   A sumber: tanpa role/persona/teks di luar scope ('Tukang', 'Project Manager') di detail tugas dan label barunya 
+ok:   A sumber: tanpa salinan literal role di task-detail.tsx (aturan hanya di access.ts) 
+ok:   A sumber: page.tsx tetap generateStaticParams dari seed (pola U4-0) dan tidak membaca seed untuk isi 
+ok:   A sumber: not-found tugas memakai teks netral dari labels.ts (tanpa kode atau ID tugas) 
+ok:   A tidak ada hook uji baru, model Task/seed, store, atau access.ts yang diubah (diff terhadap HEAD kosong) exit 0
+ok:   A tidak ada route baru di src/app (tanpa route debug publik) 
+ok:   B HTML /tugas/t-001 memuat judul seed dan data-detail=found (prerender seed; disembunyikan guard sampai sesi diketahui) 
+ok:   B budi 1280: /tugas/t-002 ditemukan 
+ok:   B budi 1280: t-002 judul h1 'Pengecekan sistem kelistrikan lama' (satu h1), kode di atas judul [["Pengecekan sistem kelistrikan lama"],"TSK-002"]
+ok:   B budi 1280: t-002 semua field existing dari data seed (kode, proyek, penanggung jawab dari User, status, prioritas, mulai, tenggat, progres, deskripsi) {"Status":"Dalam Progres","Prioritas":"Tinggi","Tenggat":"28 Feb 2026 Terlambat","Progres (data demo)":"60% Angka ini data demo dan tidak dihitung dari status tugas.","Proyek":"PRJ-001 · Renovasi Gedung Kantor Batam","Penanggung jawab":"Dewi Lestari","Tanggal mulai":"10 Feb 2026","Deskripsi":"Audit menyeluruh terhadap instalasi kelistrikan existing termasuk MCB, kabel, dan panel."}
+ok:   B budi 1280: t-002 progres read-only 60% berlabel '(data demo)' (nama progressbar menyebutnya), tanpa slider/input [{"now":"60","label":"Progres TSK-002 (data demo)"},0]
+ok:   B budi 1280: t-002 lencana tenggat OVERDUE OVERDUE
+ok:   B budi 1280: t-002 bagian 'Status dan progres' lalu 'Informasi tugas' ["Status dan progres","Informasi tugas"]
+ok:   B budi 1280: t-002 kode tugas hanya sekali di halaman (di header, bukan field), header hanya memuat kode dan judul [1,1]
+ok:   B budi 1280: t-002 proyek hanya sekali di halaman (kode dan nama proyek masing-masing satu kali) [1,1]
+ok:   B budi 1280: t-002 catatan data demo + acuan tanggal tampil Data demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server. Status tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini.
+ok:   B budi 1280: t-002 tidak ada kontrol ubah (tanpa button/input/select/textarea/slider); hanya tautan kembali dan proyek [0,["/tugas","/proyek/p-001"]]
+ok:   B budi 1280: t-002 dua kartu bertumpuk selebar penuh (x dan lebar sama, lebar >= 900), tanpa ruang kosong di samping [{"x":280,"y":228,"w":976,"h":164,"right":1256},{"x":280,"y":416,"w":976,"h":250,"right":1256}]
+ok:   B budi 1280: t-002 keadaan tugas (status, prioritas, tenggat, progres) satu baris 4 kolom, tidak ada yang keluar kartu [{"x":301,"y":293,"w":216,"h":78,"right":517},{"x":541,"y":293,"w":216,"h":78,"right":756},{"x":780,"y":293,"w":216,"h":78,"right":996},{"x":1020,"y":293,"w":216,"h":78,"right":1235}]
+ok:   B budi 1280: bar progres >= 100px dan target tautan kembali >= 44px [{"x":1020,"y":321,"w":168,"h":8,"right":1187},{"x":280,"y":88,"w":105,"h":44,"right":385}]
+ok:   overflow halaman: budi t-002 1280 1280 <= 1280
+ok:   axe 0 pelanggaran: budi t-002 1280 
+ok:   B budi 1280: nama proyek bertaut ke /proyek/p-001 (canViewProject) /proyek/p-001
+ok:   B budi 1280: t-005 (tanpa tanggal mulai) ditemukan 
+ok:   B budi 1280: t-005 judul h1 'Pemesanan baja WF untuk struktur' (satu h1), kode di atas judul [["Pemesanan baja WF untuk struktur"],"TSK-005"]
+ok:   B budi 1280: t-005 semua field existing dari data seed (kode, proyek, penanggung jawab dari User, status, prioritas, mulai, tenggat, progres, deskripsi) {"Status":"Belum Dimulai","Prioritas":"Tinggi","Tenggat":"25 Mar 2026 Mendatang","Progres (data demo)":"0% Angka ini data demo dan tidak dihitung dari status tugas.","Proyek":"PRJ-002 · Pembangunan Gudang Logistik Tanjung Pinang","Penanggung jawab":"Eko Prasetyo","Tanggal mulai":"Belum ditentukan","Deskripsi":"Pengadaan baja WF 200.100.5.8 sesuai RAB yang disetujui."}
+ok:   B budi 1280: t-005 progres read-only 0% berlabel '(data demo)' (nama progressbar menyebutnya), tanpa slider/input [{"now":"0","label":"Progres TSK-005 (data demo)"},0]
+ok:   B budi 1280: t-005 lencana tenggat UPCOMING UPCOMING
+ok:   B budi 1280: t-005 bagian 'Status dan progres' lalu 'Informasi tugas' ["Status dan progres","Informasi tugas"]
+ok:   B budi 1280: t-005 kode tugas hanya sekali di halaman (di header, bukan field), header hanya memuat kode dan judul [1,1]
+ok:   B budi 1280: t-005 proyek hanya sekali di halaman (kode dan nama proyek masing-masing satu kali) [1,1]
+ok:   B budi 1280: t-005 catatan data demo + acuan tanggal tampil Data demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server. Status tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini.
+ok:   B budi 1280: t-005 tidak ada kontrol ubah (tanpa button/input/select/textarea/slider); hanya tautan kembali dan proyek [0,["/tugas","/proyek/p-002"]]
+ok:   B budi 1280: t-001 (Selesai) ditemukan 
+ok:   B budi 1280: t-001 judul h1 'Pembongkaran dinding partisi lantai 1' (satu h1), kode di atas judul [["Pembongkaran dinding partisi lantai 1"],"TSK-001"]
+ok:   B budi 1280: t-001 semua field existing dari data seed (kode, proyek, penanggung jawab dari User, status, prioritas, mulai, tenggat, progres, deskripsi) {"Status":"Selesai","Prioritas":"Tinggi","Tenggat":"15 Feb 2026","Progres (data demo)":"100% Angka ini data demo dan tidak dihitung dari status tugas.","Proyek":"PRJ-001 · Renovasi Gedung Kantor Batam","Penanggung jawab":"Ahmad Rizal","Tanggal mulai":"1 Feb 2026","Deskripsi":"Lakukan pembongkaran seluruh dinding partisi ruang meeting dan ruang kerja di lantai 1."}
+ok:   B budi 1280: t-001 progres read-only 100% berlabel '(data demo)' (nama progressbar menyebutnya), tanpa slider/input [{"now":"100","label":"Progres TSK-001 (data demo)"},0]
+ok:   B budi 1280: t-001 lencana tenggat tidak ada (Selesai) null
+ok:   B budi 1280: t-001 bagian 'Status dan progres' lalu 'Informasi tugas' ["Status dan progres","Informasi tugas"]
+ok:   B budi 1280: t-001 kode tugas hanya sekali di halaman (di header, bukan field), header hanya memuat kode dan judul [1,1]
+ok:   B budi 1280: t-001 proyek hanya sekali di halaman (kode dan nama proyek masing-masing satu kali) [1,1]
+ok:   B budi 1280: t-001 catatan data demo + acuan tanggal tampil Data demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server. Status tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini.
+ok:   B budi 1280: t-001 tidak ada kontrol ubah (tanpa button/input/select/textarea/slider); hanya tautan kembali dan proyek [0,["/tugas","/proyek/p-001"]]
+ok:   axe 0 pelanggaran: budi t-001 1280 
+ok:   B budi 1280: seed t-001..t-006 semuanya dapat dibuka ["t-001:found","t-002:found","t-003:found","t-004:found","t-005:found","t-006:found"]
+ok:   B siti 1280 (Admin principal p-001, p-002): tugas kedua proyek dapat dibuka ["t-001:found","t-004:found","t-005:found"]
+ok:   B siti 1280: t-004 penanggung jawab Ahmad Rizal (relasi User), proyek PRJ-002 {"Status":"Dalam Progres","Prioritas":"Tinggi","Tenggat":"10 Apr 2026 Mendatang","Progres (data demo)":"35% Angka ini data demo dan tidak dihitung dari status tugas.","Proyek":"PRJ-002 · Pembangunan Gudang Logistik Tanjung Pinang","Penanggung jawab":"Ahmad Rizal","Tanggal mulai":"20 Mar 2026","Deskripsi":"Cor pondasi footplate untuk tiang kolom utama gudang."}
+ok:   B ahmad 1280 (Mandor): t-001 milik dirinya ditemukan 
+ok:   B ahmad 1280: t-001 judul h1 'Pembongkaran dinding partisi lantai 1' (satu h1), kode di atas judul [["Pembongkaran dinding partisi lantai 1"],"TSK-001"]
+ok:   B ahmad 1280: t-001 semua field existing dari data seed (kode, proyek, penanggung jawab dari User, status, prioritas, mulai, tenggat, progres, deskripsi) {"Status":"Selesai","Prioritas":"Tinggi","Tenggat":"15 Feb 2026","Progres (data demo)":"100% Angka ini data demo dan tidak dihitung dari status tugas.","Proyek":"PRJ-001 · Renovasi Gedung Kantor Batam","Penanggung jawab":"Ahmad Rizal","Tanggal mulai":"1 Feb 2026","Deskripsi":"Lakukan pembongkaran seluruh dinding partisi ruang meeting dan ruang kerja di lantai 1."}
+ok:   B ahmad 1280: t-001 progres read-only 100% berlabel '(data demo)' (nama progressbar menyebutnya), tanpa slider/input [{"now":"100","label":"Progres TSK-001 (data demo)"},0]
+ok:   B ahmad 1280: t-001 lencana tenggat tidak ada (Selesai) null
+ok:   B ahmad 1280: t-001 bagian 'Status dan progres' lalu 'Informasi tugas' ["Status dan progres","Informasi tugas"]
+ok:   B ahmad 1280: t-001 kode tugas hanya sekali di halaman (di header, bukan field), header hanya memuat kode dan judul [1,1]
+ok:   B ahmad 1280: t-001 proyek hanya sekali di halaman (kode dan nama proyek masing-masing satu kali) [1,1]
+ok:   B ahmad 1280: t-001 catatan data demo + acuan tanggal tampil Data demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server. Status tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini.
+ok:   B ahmad 1280: t-001 tidak ada kontrol ubah (tanpa button/input/select/textarea/slider); hanya tautan kembali dan proyek [0,["/tugas","/proyek/p-001"]]
+ok:   B ahmad 1280 (Mandor): t-005 milik Mandor lain di proyek yang sama tetap dapat DILIHAT (G5) 
+ok:   B ahmad 1280: t-005 judul h1 'Pemesanan baja WF untuk struktur' (satu h1), kode di atas judul [["Pemesanan baja WF untuk struktur"],"TSK-005"]
+ok:   B ahmad 1280: t-005 semua field existing dari data seed (kode, proyek, penanggung jawab dari User, status, prioritas, mulai, tenggat, progres, deskripsi) {"Status":"Belum Dimulai","Prioritas":"Tinggi","Tenggat":"25 Mar 2026 Mendatang","Progres (data demo)":"0% Angka ini data demo dan tidak dihitung dari status tugas.","Proyek":"PRJ-002 · Pembangunan Gudang Logistik Tanjung Pinang","Penanggung jawab":"Eko Prasetyo","Tanggal mulai":"Belum ditentukan","Deskripsi":"Pengadaan baja WF 200.100.5.8 sesuai RAB yang disetujui."}
+ok:   B ahmad 1280: t-005 progres read-only 0% berlabel '(data demo)' (nama progressbar menyebutnya), tanpa slider/input [{"now":"0","label":"Progres TSK-005 (data demo)"},0]
+ok:   B ahmad 1280: t-005 lencana tenggat UPCOMING UPCOMING
+ok:   B ahmad 1280: t-005 bagian 'Status dan progres' lalu 'Informasi tugas' ["Status dan progres","Informasi tugas"]
+ok:   B ahmad 1280: t-005 kode tugas hanya sekali di halaman (di header, bukan field), header hanya memuat kode dan judul [1,1]
+ok:   B ahmad 1280: t-005 proyek hanya sekali di halaman (kode dan nama proyek masing-masing satu kali) [1,1]
+ok:   B ahmad 1280: t-005 catatan data demo + acuan tanggal tampil Data demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server. Status tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini.
+ok:   B ahmad 1280: t-005 tidak ada kontrol ubah (tanpa button/input/select/textarea/slider); hanya tautan kembali dan proyek [0,["/tugas","/proyek/p-002"]]
+ok:   B dewi 1280 (Anggota Tim): t-002 miliknya ditemukan 
+ok:   B dewi 1280: t-002 judul h1 'Pengecekan sistem kelistrikan lama' (satu h1), kode di atas judul [["Pengecekan sistem kelistrikan lama"],"TSK-002"]
+ok:   B dewi 1280: t-002 semua field existing dari data seed (kode, proyek, penanggung jawab dari User, status, prioritas, mulai, tenggat, progres, deskripsi) {"Status":"Dalam Progres","Prioritas":"Tinggi","Tenggat":"28 Feb 2026 Terlambat","Progres (data demo)":"60% Angka ini data demo dan tidak dihitung dari status tugas.","Proyek":"PRJ-001 · Renovasi Gedung Kantor Batam","Penanggung jawab":"Dewi Lestari","Tanggal mulai":"10 Feb 2026","Deskripsi":"Audit menyeluruh terhadap instalasi kelistrikan existing termasuk MCB, kabel, dan panel."}
+ok:   B dewi 1280: t-002 progres read-only 60% berlabel '(data demo)' (nama progressbar menyebutnya), tanpa slider/input [{"now":"60","label":"Progres TSK-002 (data demo)"},0]
+ok:   B dewi 1280: t-002 lencana tenggat OVERDUE OVERDUE
+ok:   B dewi 1280: t-002 bagian 'Status dan progres' lalu 'Informasi tugas' ["Status dan progres","Informasi tugas"]
+ok:   B dewi 1280: t-002 kode tugas hanya sekali di halaman (di header, bukan field), header hanya memuat kode dan judul [1,1]
+ok:   B dewi 1280: t-002 proyek hanya sekali di halaman (kode dan nama proyek masing-masing satu kali) [1,1]
+ok:   B dewi 1280: t-002 catatan data demo + acuan tanggal tampil Data demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server. Status tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini.
+ok:   B dewi 1280: t-002 tidak ada kontrol ubah (tanpa button/input/select/textarea/slider); hanya tautan kembali dan proyek [0,["/tugas","/proyek/p-001"]]
+ok:   B dewi 1280: t-006 miliknya ditemukan 
+ok:   B kontrol positif: pengamat kebocoran mendeteksi judul yang memang tampil 
+ok:   B dewi 1280: /tugas/t-001 → not-found (tanpa isi tugas, judul/kode/deskripsi tidak pernah terlihat) not-found
+ok:   B dewi 1280: /tugas/t-003 → not-found (tanpa isi tugas, judul/kode/deskripsi tidak pernah terlihat) not-found
+ok:   B dewi 1280: /tugas/t-004 → not-found (tanpa isi tugas, judul/kode/deskripsi tidak pernah terlihat) not-found
+ok:   B dewi 1280: /tugas/t-005 → not-found (tanpa isi tugas, judul/kode/deskripsi tidak pernah terlihat) not-found
+ok:   B dewi 1280: /tugas/t-999 → not-found (tanpa isi tugas, judul/kode/deskripsi tidak pernah terlihat) not-found
+ok:   B rina 1280: /tugas/t-001 → not-found (tanpa isi tugas, judul/kode/deskripsi tidak pernah terlihat) not-found
+ok:   B rina 1280: /tugas/t-005 → not-found (tanpa isi tugas, judul/kode/deskripsi tidak pernah terlihat) not-found
+ok:   B budi 1280: /tugas/t-999 → not-found (tanpa isi tugas, judul/kode/deskripsi tidak pernah terlihat) not-found
+ok:   B budi 1280: /tugas/abc → not-found (tanpa isi tugas, judul/kode/deskripsi tidak pernah terlihat) not-found
+ok:   B teks not-found untuk tugas di luar lingkup dan ID tidak dikenal IDENTIK (tidak mengungkap keberadaan tugas) ["Tugas tidak ditemukan Tugas ini tidak ada, di luar lingkup akses Anda, atau data demo yang dibuat selama sesi ini hilang karena halaman dimuat ulang. Kembali ke daftar tugas untuk melihat tugas Anda. Kembali ke daftar tugas"]
+ok:   B teks not-found netral: tidak menyebut kode tugas, 'akses ditolak', atau role "Tugas tidak ditemukan Tugas ini tidak ada, di luar lingkup akses Anda, atau data demo yang dibuat selama sesi ini hilang karena halaman dimuat ulang. Kembali ke daftar tugas untuk melihat tugas Anda. Kembali ke daftar tugas"
+ok:   B dewi: not-found punya satu h1 'Tugas tidak ditemukan' dan tautan ke /tugas 
+ok:   overflow halaman: dewi not-found 1280 1280 <= 1280
+ok:   axe 0 pelanggaran: dewi t-001 not-found 1280 
+ok:   B dewi: tautan 'Kembali ke daftar tugas' membuka /tugas 
+ok:   B budi: klik judul di daftar → detail t-002 lewat navigasi klien (dokumen tidak dimuat ulang) 
+ok:   B budi: tautan 'Daftar tugas' dapat diaktifkan dengan keyboard (Enter) dan kembali ke /tugas 
+ok:   B budi: tombol back browser memulihkan detail t-002 
+ok:   B budi: tugas runtime t-007 (p-001, tanpa penanggung jawab) → found (navigasi klien, dokumen tidak dimuat ulang) found
+ok:   B budi: detail runtime t-007 memakai nilai kosong yang jelas (belum ditugaskan, belum ditentukan, tanpa tenggat, tanpa deskripsi) dan tanpa lencana tenggat {"Status":"Belum Dimulai","Prioritas":"Rendah","Tenggat":"Tanpa tenggat","Progres (data demo)":"0% Angka ini data demo dan tidak dihitung dari status tugas.","Proyek":"PRJ-001 · Renovasi Gedung Kantor Batam","Penanggung jawab":"Belum ditugaskan","Tanggal mulai":"Belum ditentukan","Deskripsi":"Tidak ada deskripsi."}
+ok:   B budi: runtime t-007 tanpa kontrol ubah 
+ok:   axe 0 pelanggaran: budi runtime t-007 1280 
+ok:   B budi: muat ulang pada ID runtime → not-found (store memori reset) 
+ok:   B siti: tugas runtime di p-001 (Admin principal p-001) → found (navigasi klien, dokumen tidak dimuat ulang) found
+ok:   B siti: tugas runtime di p-003 (tanpa Admin principal, bukan proyeknya) → not-found (navigasi klien, dokumen tidak dimuat ulang) not-found
+ok:   B dewi: tugas runtime tanpa penanggung jawab (bukan miliknya) → not-found (navigasi klien, dokumen tidak dimuat ulang) not-found
+ok:   B ahmad: tugas runtime di p-003 (bukan anggota) → not-found (navigasi klien, dokumen tidak dimuat ulang) not-found
+ok:   B hook uji development yang sudah ada tersedia (tidak ada hook baru) 
+ok:   B hook: tugas runtime di proyek Arsip dibuat dengan ID berurutan t-007 t-007
+ok:   B budi: tugas runtime di proyek Arsip terbuka lewat navigasi klien 
+ok:   B budi: proyek Arsip — catatan 'Proyek berstatus Arsip bersifat hanya baca.' + penanda 'Hanya baca', semua field tampil ["Proyek berstatus Arsip bersifat hanya baca.",{"Status":"Dalam Progres","Prioritas":"Rendah","Tenggat":"21 Mar 2026 Jatuh tempo hari ini","Progres (data demo)":"40% Angka ini data demo dan tidak dihitung dari status tugas.","Proyek":"PRJ-005 · Perbaikan Jembatan Kayu Angkut","Penanggung jawab":"Belum ditugaskan","Tanggal mulai":"1 Mar 2026","Deskripsi":"Catatan akhir proyek arsip. Langkah kedua."}]
+ok:   B budi: deskripsi multi-baris mempertahankan baris baru (white-space pre-line) {"ws":"pre-line","text":"Catatan akhir proyek arsip.\nLangkah kedua."}
+ok:   B budi: proyek Arsip tanpa kontrol mutasi (tidak ada button/input/select/textarea/slider) 0
+ok:   B budi: header menandai 'Hanya baca' sebagai lencana (Badge) terlihat di sisi header {"text":"Hanya baca","x":1150,"y":156,"w":106,"h":22,"right":1256}
+ok:   overflow halaman: budi arsip t-007 1280 1280 <= 1280
+ok:   axe 0 pelanggaran: budi arsip t-007 1280 
+ok:   B budi 768: proyek Arsip — catatan hanya baca, lencana 'Hanya baca' di dalam layar, tanpa kontrol ubah ["Proyek berstatus Arsip bersifat hanya baca.",{"text":"Hanya baca","x":646,"y":156,"w":106,"h":22,"right":752},0]
+ok:   B budi 768: proyek Arsip — kartu status di atas informasi, lebar sama, di dalam viewport [{"x":16,"y":298,"w":736,"h":211,"right":752},{"x":16,"y":533,"w":736,"h":270,"right":752}]
+ok:   B budi 768: proyek Arsip — keadaan tugas 2x2 2
+ok:   overflow halaman: budi arsip t-007 768 768 <= 768
+ok:   axe 0 pelanggaran: budi arsip t-007 768 
+ok:   B budi 375: proyek Arsip — catatan hanya baca, lencana 'Hanya baca' di dalam layar, tanpa kontrol ubah ["Proyek berstatus Arsip bersifat hanya baca.",{"text":"Hanya baca","x":16,"y":220,"w":106,"h":22,"right":122},0]
+ok:   B budi 375: proyek Arsip — kartu status di atas informasi, lebar sama, di dalam viewport [{"x":16,"y":336,"w":343,"h":351,"right":359},{"x":16,"y":711,"w":343,"h":330,"right":359}]
+ok:   B budi 375: proyek Arsip — keadaan tugas tertumpuk 4 baris 4
+ok:   overflow halaman: budi arsip t-007 375 375 <= 375
+ok:   axe 0 pelanggaran: budi arsip t-007 375 
+ok:   B siti 768: t-002 ditemukan 
+ok:   B siti 768: t-002 judul h1 'Pengecekan sistem kelistrikan lama' (satu h1), kode di atas judul [["Pengecekan sistem kelistrikan lama"],"TSK-002"]
+ok:   B siti 768: t-002 semua field existing dari data seed (kode, proyek, penanggung jawab dari User, status, prioritas, mulai, tenggat, progres, deskripsi) {"Status":"Dalam Progres","Prioritas":"Tinggi","Tenggat":"28 Feb 2026 Terlambat","Progres (data demo)":"60% Angka ini data demo dan tidak dihitung dari status tugas.","Proyek":"PRJ-001 · Renovasi Gedung Kantor Batam","Penanggung jawab":"Dewi Lestari","Tanggal mulai":"10 Feb 2026","Deskripsi":"Audit menyeluruh terhadap instalasi kelistrikan existing termasuk MCB, kabel, dan panel."}
+ok:   B siti 768: t-002 progres read-only 60% berlabel '(data demo)' (nama progressbar menyebutnya), tanpa slider/input [{"now":"60","label":"Progres TSK-002 (data demo)"},0]
+ok:   B siti 768: t-002 lencana tenggat OVERDUE OVERDUE
+ok:   B siti 768: t-002 bagian 'Status dan progres' lalu 'Informasi tugas' ["Status dan progres","Informasi tugas"]
+ok:   B siti 768: t-002 kode tugas hanya sekali di halaman (di header, bukan field), header hanya memuat kode dan judul [1,1]
+ok:   B siti 768: t-002 proyek hanya sekali di halaman (kode dan nama proyek masing-masing satu kali) [1,1]
+ok:   B siti 768: t-002 catatan data demo + acuan tanggal tampil Data demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server. Status tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini.
+ok:   B siti 768: t-002 tidak ada kontrol ubah (tanpa button/input/select/textarea/slider); hanya tautan kembali dan proyek [0,["/tugas","/proyek/p-001"]]
+ok:   B siti 768: kartu status di atas informasi (satu kolom), lebar sama [{"x":16,"y":228,"w":736,"h":211,"right":752},{"x":16,"y":463,"w":736,"h":250,"right":752}]
+ok:   B siti 768: keadaan tugas 2x2 (dua baris, dua kolom) [{"x":37,"y":293,"w":335,"h":47,"right":372},{"x":396,"y":293,"w":335,"h":47,"right":731},{"x":37,"y":356,"w":335,"h":62,"right":372},{"x":396,"y":356,"w":335,"h":62,"right":731}]
+ok:   overflow halaman: siti t-002 768 768 <= 768
+ok:   axe 0 pelanggaran: siti t-002 768 
+ok:   B ahmad 375: emulasi sentuh aktif 
+ok:   B ahmad 375: t-005 ditemukan 
+ok:   B ahmad 375: t-005 judul h1 'Pemesanan baja WF untuk struktur' (satu h1), kode di atas judul [["Pemesanan baja WF untuk struktur"],"TSK-005"]
+ok:   B ahmad 375: t-005 semua field existing dari data seed (kode, proyek, penanggung jawab dari User, status, prioritas, mulai, tenggat, progres, deskripsi) {"Status":"Belum Dimulai","Prioritas":"Tinggi","Tenggat":"25 Mar 2026 Mendatang","Progres (data demo)":"0% Angka ini data demo dan tidak dihitung dari status tugas.","Proyek":"PRJ-002 · Pembangunan Gudang Logistik Tanjung Pinang","Penanggung jawab":"Eko Prasetyo","Tanggal mulai":"Belum ditentukan","Deskripsi":"Pengadaan baja WF 200.100.5.8 sesuai RAB yang disetujui."}
+ok:   B ahmad 375: t-005 progres read-only 0% berlabel '(data demo)' (nama progressbar menyebutnya), tanpa slider/input [{"now":"0","label":"Progres TSK-005 (data demo)"},0]
+ok:   B ahmad 375: t-005 lencana tenggat UPCOMING UPCOMING
+ok:   B ahmad 375: t-005 bagian 'Status dan progres' lalu 'Informasi tugas' ["Status dan progres","Informasi tugas"]
+ok:   B ahmad 375: t-005 kode tugas hanya sekali di halaman (di header, bukan field), header hanya memuat kode dan judul [1,1]
+ok:   B ahmad 375: t-005 proyek hanya sekali di halaman (kode dan nama proyek masing-masing satu kali) [1,1]
+ok:   B ahmad 375: t-005 catatan data demo + acuan tanggal tampil Data demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server. Status tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini.
+ok:   B ahmad 375: t-005 tidak ada kontrol ubah (tanpa button/input/select/textarea/slider); hanya tautan kembali dan proyek [0,["/tugas","/proyek/p-002"]]
+ok:   B ahmad 375: satu kolom — status dan progres di atas informasi, tanpa gulir samping [{"x":16,"y":260,"w":343,"h":351,"right":359},{"x":16,"y":635,"w":343,"h":350,"right":359}]
+ok:   B ahmad 375: keadaan tugas tertumpuk satu kolom (4 baris, x sama) [{"x":37,"y":325,"w":301,"h":47,"right":338},{"x":37,"y":388,"w":301,"h":46,"right":338},{"x":37,"y":450,"w":301,"h":46,"right":338},{"x":37,"y":512,"w":301,"h":78,"right":338}]
+ok:   B ahmad 375: target sentuh 'Daftar tugas' >= 44px dan bar progres >= 48px [{"x":16,"y":88,"w":105,"h":44,"right":121},{"x":37,"y":540,"w":253,"h":8,"right":290}]
+ok:   B ahmad 375: target sentuh tautan proyek >= 44px (area ketuk diperluas tanpa menambah tinggi baris) {"x":37,"y":712,"w":301,"h":64,"right":338}
+ok:   B ahmad 375: kartu Status dan progres mulai dalam layar pertama (tanpa gulir) {"top":260,"bottom":611,"vh":800}
+ok:   overflow halaman: ahmad t-005 375 375 <= 375
+ok:   axe 0 pelanggaran: ahmad t-005 375 
+ok:   B ahmad 320: reflow — kartu status dan informasi di dalam viewport, tanpa gulir horizontal [{"x":16,"y":260,"w":288,"h":351,"right":304},{"x":16,"y":635,"w":288,"h":350,"right":304},{"x":37,"y":712,"w":246,"h":64,"right":283}]
+ok:   overflow halaman: ahmad t-005 320 320 <= 320
+ok:   axe 0 pelanggaran: ahmad t-005 320 
+ok:   B dewi 375: emulasi sentuh aktif 
+ok:   B dewi 375: t-002 ditemukan 
+ok:   B dewi 375: t-002 judul h1 'Pengecekan sistem kelistrikan lama' (satu h1), kode di atas judul [["Pengecekan sistem kelistrikan lama"],"TSK-002"]
+ok:   B dewi 375: t-002 semua field existing dari data seed (kode, proyek, penanggung jawab dari User, status, prioritas, mulai, tenggat, progres, deskripsi) {"Status":"Dalam Progres","Prioritas":"Tinggi","Tenggat":"28 Feb 2026 Terlambat","Progres (data demo)":"60% Angka ini data demo dan tidak dihitung dari status tugas.","Proyek":"PRJ-001 · Renovasi Gedung Kantor Batam","Penanggung jawab":"Dewi Lestari","Tanggal mulai":"10 Feb 2026","Deskripsi":"Audit menyeluruh terhadap instalasi kelistrikan existing termasuk MCB, kabel, dan panel."}
+ok:   B dewi 375: t-002 progres read-only 60% berlabel '(data demo)' (nama progressbar menyebutnya), tanpa slider/input [{"now":"60","label":"Progres TSK-002 (data demo)"},0]
+ok:   B dewi 375: t-002 lencana tenggat OVERDUE OVERDUE
+ok:   B dewi 375: t-002 bagian 'Status dan progres' lalu 'Informasi tugas' ["Status dan progres","Informasi tugas"]
+ok:   B dewi 375: t-002 kode tugas hanya sekali di halaman (di header, bukan field), header hanya memuat kode dan judul [1,1]
+ok:   B dewi 375: t-002 proyek hanya sekali di halaman (kode dan nama proyek masing-masing satu kali) [1,1]
+ok:   B dewi 375: t-002 catatan data demo + acuan tanggal tampil Data demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server. Status tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini.
+ok:   B dewi 375: t-002 tidak ada kontrol ubah (tanpa button/input/select/textarea/slider); hanya tautan kembali dan proyek [0,["/tugas","/proyek/p-001"]]
+ok:   B dewi 375: satu kolom — status dan progres di atas informasi, tanpa gulir samping [{"x":16,"y":260,"w":343,"h":351,"right":359},{"x":16,"y":635,"w":343,"h":330,"right":359}]
+ok:   B dewi 375: keadaan tugas tertumpuk satu kolom (4 baris, x sama) [{"x":37,"y":325,"w":301,"h":47,"right":338},{"x":37,"y":388,"w":301,"h":46,"right":338},{"x":37,"y":450,"w":301,"h":46,"right":338},{"x":37,"y":512,"w":301,"h":78,"right":338}]
+ok:   B dewi 375: target sentuh 'Daftar tugas' >= 44px dan bar progres >= 48px [{"x":16,"y":88,"w":105,"h":44,"right":121},{"x":37,"y":540,"w":253,"h":8,"right":290}]
+ok:   B dewi 375: target sentuh tautan proyek >= 44px (area ketuk diperluas tanpa menambah tinggi baris) {"x":37,"y":712,"w":269,"h":44,"right":306}
+ok:   B dewi 375: kartu Status dan progres mulai dalam layar pertama (tanpa gulir) {"top":260,"bottom":611,"vh":800}
+ok:   overflow halaman: dewi t-002 375 375 <= 375
+ok:   axe 0 pelanggaran: dewi t-002 375 
+ok:   B dewi 375: ketuk kartu t-006 membuka detail tanpa muat ulang dokumen 
+ok:   B dewi 375: ketuk 'Daftar tugas' kembali ke /tugas tanpa muat ulang 
+FAIL: B dewi 375: /tugas/t-001 (bukan miliknya) → not-found 
+ok:   overflow halaman: dewi not-found 375 375 <= 375
+FAIL: axe 0 pelanggaran: dewi t-001 not-found 375 document-title: html :: Fix any of the following: |   Document does not have a non-empty <title> element || html-has-lang: html :: Fix any of the following: |   The <html> element does not have a lang attribute || landmark-one-main: html :: Fix all of the following: |   Document does not have a main landmark || page-has-heading-one: html :: Fix all of the following: |   Page must have a level-one heading
+
+2 masalah dari 210 pemeriksaan.

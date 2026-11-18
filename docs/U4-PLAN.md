@@ -30,7 +30,8 @@ Rencana ini tidak mengubah business logic, role, API contract, atau scope MVP. B
 | U4-7 kelola anggota proyek + Admin penanggung jawab | **PASS WITH NOTES** (verifikasi final M7 2026-11-13) | `c7d6b8d`, `f4a95b6`, `4ea5127`, `0597723`, `b9c1abc`, `5670102` + commit M8, `U4-7-PROJECT-MEMBERS.md` (catatan: §17 baseline `logo.tsx` Owner, §18) |
 | Dashboard Access Correction | **PASS WITH NOTES** (2026-11-13; pekerjaan terpisah sebelum U4-8) | commit Dashboard Access Correction, `DASHBOARD-ACCESS-CORRECTION.md` (catatan: §7 baseline `logo.tsx`, timing `u4-components`) |
 | U4-8 daftar tugas `/tugas` | **PASS WITH NOTES** (2026-11-13) | commit U4-8, `U4-8-TASK-LIST.md` (catatan: baseline `logo.tsx`, §9–§10) |
-| U4-9 s.d. U4-12 | **NOT STARTED** | U4-9 dan U4-10 disetujui Owner, dikerjakan berurutan |
+| U4-9 detail tugas `/tugas/[taskId]`, ubah status, ganti penanggung jawab | **IMPLEMENTATION COMPLETED — AWAITING INDEPENDENT AUDIT** (2026-11-18; builder check Sonnet, belum audit Opus, **bukan PASS final**) | komit lokal (SHA di `U4-9-TASK-DETAIL.md` §25), `docs/u4-evidence/U4-9-TASK-DETAIL.md` (catatan: baseline `logo.tsx` login-touch 4/244, satu asersi build internal `check:u4-project-members` environment failure, pembaca layar dan native select di perangkat nyata belum diuji, otorisasi masih mock/klien) |
+| U4-10 s.d. U4-12 | **NOT STARTED** | U4-10 disetujui Owner, dikerjakan setelah U4-9 lolos audit dan disetujui |
 
 Commit `88b0bb7`, `951b9d7`, `709487b`, `e5b197e` adalah perbaikan responsif/aksesibilitas pada halaman placeholder. Bukan kemajuan U4-5 s.d. U4-12.
 
@@ -138,13 +139,15 @@ Commit `88b0bb7`, `951b9d7`, `709487b`, `e5b197e` adalah perbaikan responsif/aks
 
 ### U4-9 — Detail tugas `/tugas/[taskId]`, ubah status, tugaskan ulang
 
+**Status (2026-11-18): IMPLEMENTATION COMPLETED — AWAITING INDEPENDENT AUDIT.** Part 1 (detail read-only), Part 2 (ubah status), Part 3 (ganti penanggung jawab), Part 4 (regression) selesai sebagai builder check; evidence dan rincian di `docs/u4-evidence/U4-9-TASK-DETAIL.md`. Bukan PASS final: menunggu audit independen Claude Opus (setelah Part 5) dan persetujuan Owner.
+
 - **[D]** Mengganti `TaskDetailPlaceholder`. Status: `TODO`/`IN_PROGRESS`/`DONE`.
 - **[D]** Ubah status (`canChangeTaskStatus`): Owner/Admin principal; Anggota Tim hanya tugas miliknya (J5); Mandor tugas yang dipegang dirinya atau Anggota Tim di proyeknya, **bukan** tugas Mandor lain dan bukan tugas tanpa penanggung jawab (G1, fail-closed).
 - **[D]** Tugaskan ulang (`canReassignTask`, `getAssigneeCandidates`): Owner/Admin principal ke Mandor/Anggota anggota proyek; Mandor **hanya** tugas yang kini dipegang Anggota Tim, **hanya** ke Anggota Tim (G1); Anggota Tim tidak. Penanggung jawab harus anggota proyek (J6).
 - **[D]** Progres (%) **hanya ditampilkan** (J6); **tidak ada hapus tugas** (J6).
-- **[D]** Popup `<select>` native tidak teruji di headless: **cek manual di ponsel nyata sebelum U4-9 dianggap selesai** (`U4-2-COMPONENTS.md` batasan 1). Ini membutuhkan perangkat Owner; tidak dapat dibuktikan otomatis.
+- **[D]** Popup `<select>` native tidak teruji di headless: **cek manual di ponsel nyata sebelum U4-9 dianggap selesai** (`U4-2-COMPONENTS.md` batasan 1). Ini membutuhkan perangkat Owner; tidak dapat dibuktikan otomatis. **Status 2026-11-18: BELUM dilakukan** (native select di Android/iOS sungguhan dan pembaca layar fisik belum diuji).
 - **[R]** Edit field tugas (judul, deskripsi, tenggat, prioritas, tanggal mulai; `canEditTask`: Owner/Admin principal) ditempatkan di U4-9 atau U4-10; belum tertulis. Usul: bersama formnya di U4-10.
-- **[OPEN] Status vs progres:** progres hanya tampil (J6), sehingga mengubah status ke `DONE` tidak mengubah angka progres (bisa tampil "Selesai" dengan 60%). Apakah ini diterima, atau ada aturan hubungan status–progres? Tidak ada dasar dokumentasi.
+- **[D] Status vs progres (keputusan Owner, instruksi persetujuan U4-9 Part 2, bagian F "Aturan progres"; tanggal belum diverifikasi karena instruksi itu tidak ada di transkrip yang tersedia di repo; diterapkan di U4-9 Part 2):** progres hanya tampil (J6), sehingga mengubah status ke `DONE` tidak mengubah angka progres (bisa tampil "Selesai" dengan 60%); label "(data demo)" tetap tampil. Tidak ada aturan transisi status tambahan.
 - **Pengujian [R]:** matriks G1 (termasuk penolakan), reassign, kandidat, status per persona, 375 sentuh, axe 0.
 
 ### U4-10 — Buat tugas

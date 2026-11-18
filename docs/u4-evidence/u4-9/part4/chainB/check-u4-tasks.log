@@ -1,0 +1,86 @@
+
+> proyekin@0.1.0 check:u4-tasks
+> node scripts/check-u4-tasks.mjs ../docs/u4-evidence/u4-9/part4/chainB/u4-tasks
+
+ok:   A Owner: 6 tugas terurut terlambat → mendatang → selesai diharapkan ["t-002","t-003","t-005","t-006","t-004","t-001"], hasil ["t-002","t-003","t-005","t-006","t-004","t-001"]
+ok:   A Siti (Admin principal p-001, p-002): 6 tugas diharapkan ["t-002","t-003","t-005","t-006","t-004","t-001"], hasil ["t-002","t-003","t-005","t-006","t-004","t-001"]
+ok:   A Ahmad (Mandor p-001, p-002): 6 tugas (G5) diharapkan ["t-002","t-003","t-005","t-006","t-004","t-001"], hasil ["t-002","t-003","t-005","t-006","t-004","t-001"]
+ok:   A Eko (Mandor p-001, p-002): 6 tugas diharapkan ["t-002","t-003","t-005","t-006","t-004","t-001"], hasil ["t-002","t-003","t-005","t-006","t-004","t-001"]
+ok:   A Dewi (Anggota Tim): hanya tugas miliknya t-002, t-006 (J5) diharapkan ["t-002","t-006"], hasil ["t-002","t-006"]
+ok:   A Rina (Admin Kantor tanpa proyek): 0 tugas diharapkan [], hasil []
+ok:   A tanpa pengguna: 0 tugas diharapkan [], hasil []
+ok:   A Guest: 0 tugas diharapkan [], hasil []
+ok:   A jumlah lingkup sama dengan getVisibleTasks per persona diharapkan [6,6,6,2,6,0], hasil [6,6,6,2,6,0]
+ok:   A seed tetap 2 tugas terlambat dalam lingkup Owner (t-002, t-003) diharapkan ["t-002","t-003"], hasil ["t-002","t-003"]
+ok:   A opsi proyek Owner: 5 proyek diharapkan ["p-001","p-002","p-003","p-004","p-005"], hasil ["p-001","p-002","p-003","p-004","p-005"]
+ok:   A opsi proyek Siti: p-001, p-002 diharapkan ["p-001","p-002"], hasil ["p-001","p-002"]
+ok:   A opsi proyek Ahmad: p-001, p-002 diharapkan ["p-001","p-002"], hasil ["p-001","p-002"]
+ok:   A opsi proyek Dewi: hanya p-001 diharapkan ["p-001"], hasil ["p-001"]
+ok:   A opsi proyek Rina: kosong diharapkan [], hasil []
+ok:   A Owner ?proyek=p-001 diharapkan ["t-002","t-003","t-006","t-001"], hasil ["t-002","t-003","t-006","t-001"]
+ok:   A Owner ?proyek=p-002 diharapkan ["t-005","t-004"], hasil ["t-005","t-004"]
+ok:   A Owner ?status=TODO diharapkan ["t-003","t-005","t-006"], hasil ["t-003","t-005","t-006"]
+ok:   A Owner ?status=IN_PROGRESS diharapkan ["t-002","t-004"], hasil ["t-002","t-004"]
+ok:   A Owner ?status=DONE diharapkan ["t-001"], hasil ["t-001"]
+ok:   A Owner ?tenggat=OVERDUE diharapkan ["t-002","t-003"], hasil ["t-002","t-003"]
+ok:   A Owner ?tenggat=UPCOMING (tanggal naik) diharapkan ["t-005","t-006","t-004"], hasil ["t-005","t-006","t-004"]
+ok:   A Owner ?tenggat=DUE_TODAY (seed: tidak ada) diharapkan [], hasil []
+ok:   A Owner ?tenggat=NONE (seed: tidak ada) diharapkan [], hasil []
+ok:   A Owner ?proyek=p-001&status=TODO diharapkan ["t-003","t-006"], hasil ["t-003","t-006"]
+ok:   A Owner ?proyek=p-002&tenggat=OVERDUE: kosong karena filter, BUKAN tidak ditemukan diharapkan [[],false,true], hasil [[],false,true]
+ok:   A Owner ?proyek=p-003 (proyek dalam lingkup tanpa tugas): kosong, bukan tidak ditemukan diharapkan [[],false], hasil [[],false]
+ok:   A Dewi ?proyek=p-001&status=TODO diharapkan ["t-006"], hasil ["t-006"]
+ok:   A Dewi ?proyek=p-002: tidak ditemukan, 0 tugas diharapkan [true,[]], hasil [true,[]]
+ok:   A Dewi ?proyek=p-999: tidak ditemukan, 0 tugas diharapkan [true,[]], hasil [true,[]]
+ok:   A Siti ?proyek=p-003: tidak ditemukan, 0 tugas diharapkan [true,[]], hasil [true,[]]
+ok:   A Rina ?proyek=p-001: tidak ditemukan, 0 tugas diharapkan [true,[]], hasil [true,[]]
+ok:   A Ahmad ?proyek=p-004: tidak ditemukan, 0 tugas diharapkan [true,[]], hasil [true,[]]
+ok:   A proyek di luar lingkup dan proyek tidak ada menghasilkan keadaan identik (tidak mengungkap keberadaan) diharapkan {"filters":null,"projects":[{"id":"p-001","code":"PRJ-001","name":"Renovasi Gedung Kantor Batam","description":"Renovasi total gedung kantor lantai 1-3 termasuk perbaikan sistem kelistrikan, plumbing, dan finishing fasad.","status":"ON_PROGRESS","startDate":"2026-01-15","endDate":"2026-06-30","progress":45,"client":"PT. Properti Nusantara","location":"Balai Kota Batam, Kepulauan Riau","managerId":"u-002","adminId":"u-002"}],"scopeTotal":2,"tasks":[],"projectNotFound":true,"hasActiveFilters":true}, hasil {"filters":null,"projects":[{"id":"p-001","code":"PRJ-001","name":"Renovasi Gedung Kantor Batam","description":"Renovasi total gedung kantor lantai 1-3 termasuk perbaikan sistem kelistrikan, plumbing, dan finishing fasad.","status":"ON_PROGRESS","startDate":"2026-01-15","endDate":"2026-06-30","progress":45,"client":"PT. Properti Nusantara","location":"Balai Kota Batam, Kepulauan Riau","managerId":"u-002","adminId":"u-002"}],"scopeTotal":2,"tasks":[],"projectNotFound":true,"hasActiveFilters":true}
+ok:   A Dewi ?status=IN_PROGRESS tetap hanya tugas miliknya diharapkan ["t-002"], hasil ["t-002"]
+ok:   A ?status=xyz diabaikan (sama dengan tanpa filter) diharapkan ["t-002","t-003","t-005","t-006","t-004","t-001"], hasil ["t-002","t-003","t-005","t-006","t-004","t-001"]
+ok:   A ?tenggat=DONE diabaikan (Selesai adalah status, bukan opsi tenggat) diharapkan ["t-002","t-003","t-005","t-006","t-004","t-001"], hasil ["t-002","t-003","t-005","t-006","t-004","t-001"]
+ok:   A ?proyek= kosong diabaikan diharapkan [["t-002","t-003","t-005","t-006","t-004","t-001"],false], hasil [["t-002","t-003","t-005","t-006","t-004","t-001"],false]
+ok:   A parse: nilai valid diharapkan {"projectId":"p-001","status":"DONE","deadline":"OVERDUE"}, hasil {"projectId":"p-001","status":"DONE","deadline":"OVERDUE"}
+ok:   A query: dibangun dengan nama parameter proyek/status/tenggat diharapkan "?proyek=p-001&status=TODO", hasil "?proyek=p-001&status=TODO"
+ok:   A query: tanpa filter = string kosong diharapkan "", hasil ""
+ok:   A opsi status dan tenggat (urutan) diharapkan [["TODO","IN_PROGRESS","DONE"],["OVERDUE","DUE_TODAY","UPCOMING","NONE"]], hasil [["TODO","IN_PROGRESS","DONE"],["OVERDUE","DUE_TODAY","UPCOMING","NONE"]]
+ok:   A runtime Owner: hari ini setelah terlambat, tanpa tenggat sebelum selesai diharapkan ["t-002","t-003","t-007","t-005","t-006","t-004","t-008","t-001"], hasil ["t-002","t-003","t-007","t-005","t-006","t-004","t-008","t-001"]
+ok:   A runtime Siti: tugas p-003 (tanpa Admin principal) tidak terlihat diharapkan ["t-002","t-003","t-005","t-006","t-004","t-008","t-001"], hasil ["t-002","t-003","t-005","t-006","t-004","t-008","t-001"]
+ok:   A runtime Dewi: tugas tanpa tenggat miliknya terlihat diharapkan ["t-002","t-006","t-008"], hasil ["t-002","t-006","t-008"]
+ok:   A runtime Owner ?tenggat=DUE_TODAY diharapkan ["t-007"], hasil ["t-007"]
+ok:   A runtime Owner ?tenggat=NONE diharapkan ["t-008"], hasil ["t-008"]
+ok:   A urutan tidak mengubah data: status/progres tugas sama diharapkan [["t-001","DONE",100],["t-002","IN_PROGRESS",60],["t-003","TODO",0],["t-004","IN_PROGRESS",35],["t-005","TODO",0],["t-006","TODO",0],["t-007","TODO",0],["t-008","TODO",0]], hasil [["t-001","DONE",100],["t-002","IN_PROGRESS",60],["t-003","TODO",0],["t-004","IN_PROGRESS",35],["t-005","TODO",0],["t-006","TODO",0],["t-007","TODO",0],["t-008","TODO",0]]
+ok:   A sanitasi: proyek di luar lingkup dibuang, status dipertahankan diharapkan {"projectId":null,"status":"IN_PROGRESS","deadline":null}, hasil {"projectId":null,"status":"IN_PROGRESS","deadline":null}
+ok:   A sanitasi: proyek tidak ada dibuang diharapkan {"projectId":null,"status":null,"deadline":"OVERDUE"}, hasil {"projectId":null,"status":null,"deadline":"OVERDUE"}
+ok:   A sanitasi: proyek dalam lingkup dipertahankan diharapkan {"projectId":"p-001","status":null,"deadline":null}, hasil {"projectId":"p-001","status":null,"deadline":null}
+ok:   A Selesai + Tenggat dikenali (tidak pernah cocok) dan memang kosong diharapkan [true,false,[]], hasil [true,false,[]]
+ok:   A fungsi daftar murni: data masukan tidak berubah 
+ok:   A sumber: tugas/page.tsx tidak membaca MOCK_TASKS/MOCK_PROJECTS langsung 
+ok:   A sumber: task-list.tsx ada dan tidak membaca seed langsung 
+ok:   A sumber: task-list.tsx tidak memakai fungsi mutasi store (daftar hanya baca) 
+ok:   A sumber: task-list.tsx dan lib/task-list.ts tidak memuat label status/tenggat sendiri (satu sumber labels.ts) 
+ok:   A sumber: lingkup dari getVisibleTasks + getVisibleProjects di lib/task-list.ts 
+ok:   A sumber: teks 'Belum ditugaskan' tidak lagi didefinisikan lokal di project-detail.tsx 
+ok:   B HTML /tugas tanpa judul tugas (data dirender setelah sesi diketahui) 
+ok:   B HTML /tugas memuat teks memuat 'Memuat daftar tugas' 
+ok:   B budi 1280: deskripsi lingkup "6 tugas dalam lingkup akses Anda."
+ok:   B budi 1280: tabel terlihat, kartu tersembunyi [true,false]
+ok:   B budi 1280: baris ["t-002","t-003","t-005","t-006","t-004","t-001"] (urutan presentasi) ["t-002","t-003","t-005","t-006","t-004","t-001"]
+ok:   B budi 1280: opsi filter proyek hanya dalam lingkup (5 proyek + Semua) ["Semua proyek","PRJ-001 · Renovasi Gedung Kantor Batam","PRJ-002 · Pembangunan Gudang Logistik Tanjung Pinang","PRJ-003 · Pengerjaan Jalan Akses Pelabuhan","PRJ-004 · Pembangunan Pos Keamanan Batang Tembesi","PRJ-005 · Perbaikan Jembatan Kayu Angkut"]
+ok:   B budi 1280: catatan data demo + acuan tanggal tampil Data demo. Perubahan yang Anda buat hanya disimpan sementara di memori tab ini dan hilang saat halaman dimuat ulang. Tidak ada data yang dikirim atau disimpan ke server. Status tenggat dihitung terhadap tanggal acuan demo 21 Maret 2026, bukan tanggal hari ini.
+ok:   B budi 1280: jumlah 'Menampilkan 6 dari 6 tugas.' "Menampilkan 6 dari 6 tugas."
+ok:   B budi 1280: kolom tabel persis Kode, Judul, Proyek, Penanggung Jawab, Status, Prioritas, Tenggat (tanpa Progres) ["Kode","Judul","Proyek","Penanggung Jawab","Status","Prioritas","Tenggat"]
+ok:   B budi 1280: tabel bernama 'Tabel tugas' tanpa gulir horizontal {"label":"Tabel tugas","headers":["Kode","Judul","Proyek","Penanggung Jawab","Status","Prioritas","Tenggat"],"scroll":false}
+ok:   overflow halaman: budi /tugas 1280 1280 <= 1280
+ok:   axe 0 pelanggaran: budi /tugas 1280 
+file:///C:/proyekin_project/proyekin/scripts/lib/cdp.mjs:83
+    if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? "evaluate error");
+                                  ^
+
+Error: SecurityError: Failed to read the 'sessionStorage' property from 'Window': Access is denied for this document.
+    at evaluate (file:///C:/proyekin_project/proyekin/scripts/lib/cdp.mjs:83:35)
+    at async setSession (file:///C:/proyekin_project/proyekin/scripts/check-u4-tasks.mjs:233:3)
+    at async file:///C:/proyekin_project/proyekin/scripts/check-u4-tasks.mjs:288:3
+
+Node.js v24.18.0
+EXIT=1

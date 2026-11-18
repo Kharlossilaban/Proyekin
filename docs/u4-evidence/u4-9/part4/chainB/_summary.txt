@@ -1,0 +1,18 @@
+HEAD d8c51e3 | fingerprint awal b87392726b9c0de1
+warmup (persiapan lingkungan, bukan suite) => EXIT=0 | 16:53:13 pemanasan selesai dengan 13 rute gagal
+check-u4-access => EXIT=0
+check-u4-components => EXIT=1
+check-u4-projects => EXIT=0
+check-u4-project-detail => EXIT=1
+check-u4-project-crud => EXIT=0
+check-u4-project-members => EXIT=1
+check-dashboard-access => EXIT=0
+check-u4-tasks => EXIT=1
+check-responsive-lists => EXIT=1
+check-login-touch => EXIT=1
+check-browser => EXIT=1
+check-dynamic-routes => EXIT=2
+build-final => EXIT=0
+marker hook di bundel production: 0 berkas
+fingerprint akhir b87392726b9c0de1
+DONE

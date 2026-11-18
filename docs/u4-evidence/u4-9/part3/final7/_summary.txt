@@ -1,0 +1,10 @@
+lint => EXIT=0
+typecheck => EXIT=0
+check-tokens => EXIT=0
+check-contrast => EXIT=0
+check-u4-foundation => EXIT=0
+build => EXIT=1
+marker di bundel production: 0 berkas
+unit-assignee => EXIT=0 ok=54 FAIL=0
+unit-status => EXIT=0 ok=68 FAIL=0
+unit-detail => EXIT=0 ok=33 FAIL=0

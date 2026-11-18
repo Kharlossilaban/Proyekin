@@ -1,0 +1,21 @@
+
+> proyekin@0.1.0 check:u4-access
+> node scripts/check-u4-access.mjs ../docs/u4-evidence/u4-9/part1/regression/check-u4-access
+
+ok:   budi (Owner): login diarahkan ke /dashboard path /dashboard
+FAIL: budi (Owner): menu sidebar persis dan berurutan []
+FAIL: budi: halaman awal /dashboard adalah menu pertama 
+FAIL: budi: desktop tidak berubah (tautan 36px, Keluar 36px, tanpa tombol Buka navigasi) {"links":[],"logout":null,"burgerVisible":false}
+FAIL: axe 0 pelanggaran: budi /dashboard 1280 document-title: #__next_error__ :: Fix any of the following: |   Document does not have a non-empty <title> element || html-has-lang: #__next_error__ :: Fix any of the following: |   The <html> element does not have a lang attribute || landmark-one-main: #__next_error__ :: Fix all of the following: |   Document does not have a main landmark || region: h1 :: Fix any of the following: |   Some page content is not contained by landmarks; p :: Fix any of the following: |   Some page content is not contained by landmarks
+FAIL: budi: URL langsung /dashboard → allowed hasil timeout
+file:///C:/proyekin_project/proyekin/scripts/lib/cdp.mjs:83
+    if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? "evaluate error");
+                                  ^
+
+Error: SecurityError: Failed to read the 'sessionStorage' property from 'Window': Access is denied for this document.
+    at <anonymous>:1:137
+    at evaluate (file:///C:/proyekin_project/proyekin/scripts/lib/cdp.mjs:83:35)
+    at async file:///C:/proyekin_project/proyekin/scripts/check-u4-access.mjs:194:5
+
+Node.js v24.18.0
+EXIT=1

@@ -1,0 +1,6 @@
+DEV style-guide | portal dev: 1 | posisi: {"skipIndexInBody":1,"bodyOrder":"div a div script#_R_ script script script script next-route-announcer"}
+  1) axe awal: ["region: <a href=\"#main-content\" class=\"sr-only f"]
+  2) axe setelah <nextjs-portal> dihapus terus-menerus: []
+DEV akses-ditolak | portal dev: 1 | posisi: {"skipIndexInBody":1,"bodyOrder":"div a div script#_R_ script script script script next-route-announcer"}
+  1) axe awal: []
+  2) axe setelah <nextjs-portal> dihapus terus-menerus: []

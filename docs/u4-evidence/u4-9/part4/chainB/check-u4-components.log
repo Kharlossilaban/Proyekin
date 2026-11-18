@@ -1,0 +1,15 @@
+
+> proyekin@0.1.0 check:u4-components
+> node scripts/check-u4-components.mjs ../docs/u4-evidence/u4-9/part4/chainB/u4-components
+
+file:///C:/proyekin_project/proyekin/scripts/lib/cdp.mjs:33
+  throw new Error(`Timeout: ${label}`);
+        ^
+
+Error: Timeout: muat /style-guide
+    at waitFor (file:///C:/proyekin_project/proyekin/scripts/lib/cdp.mjs:33:9)
+    at async goto (file:///C:/proyekin_project/proyekin/scripts/check-u4-components.mjs:55:3)
+    at async file:///C:/proyekin_project/proyekin/scripts/check-u4-components.mjs:90:1
+
+Node.js v24.18.0
+EXIT=1

@@ -1,0 +1,9 @@
+S1 initial not-found (Owner, /tugas/t-999)
+  axe-predikat: {"isSkipLink":false,"target":"MAIN","firstAnchorIsSkip":false,"firstAnchorHref":"https://nextjs.org/docs/messages/version-staleness","hrefProp":"http://localhost:3558/tugas/t-999#main-content","locationHref":"http://localhost:3558/tugas/t-999","visibleToSR":true,"rect":[-1,-1,1,1]}
+  axe awal: [{"id":"region","nodes":["<a href=\"#main-content\" class=\"sr-only focus:not-sr-only focus:fixed f"]}]
+  posisi: {"portalParent":"SCRIPT","portalIndexInParent":0,"portalParentChildren":"nextjs-portal","skipParent":"BODY","skipIndexInParent":6,"shadowAnchorHrefs":["https://nextjs.org/docs/messages/version-staleness"],"lightDomFirstAnchor":"#main-content"}
+  INTERVENSI (portal dihapus terus-menerus): predikat={"portalsLeft":0,"firstAnchorHref":"#main-content","isSkipLink":false} axe=[{"id":"region","nodes":["<a href=\"#main-content\" class=\"sr-only focus:not-sr-only focus:fixed f"]}]
+S3 ditemukan (Owner, /tugas/t-002)
+  axe-predikat: {"isSkipLink":true,"target":"MAIN","firstAnchorIsSkip":true,"firstAnchorHref":"#main-content","hrefProp":"http://localhost:3558/tugas/t-002#main-content","locationHref":"http://localhost:3558/tugas/t-002","visibleToSR":true,"rect":[-1,-1,1,1]}
+  axe awal: []
+  posisi: {"portalParent":"SCRIPT","portalIndexInParent":0,"portalParentChildren":"nextjs-portal","skipParent":"BODY","skipIndexInParent":1,"shadowAnchorHrefs":["https://nextjs.org/docs/messages/version-staleness","https://nextjs.org/docs/messages/instant-shell-url-data","https://nextjs.org/docs/messages/blocking-prerender-runtime","https://nextjs.org/docs/messages/instant-shell-url-data#wrap-in-or-move-into-suspense","https://nextjs.org/docs/messages/instant-shell-url-data#allow-blocking-route"],"lightDomFirstAnchor":"#main-content"}

@@ -1,0 +1,5 @@
+check-u4-task-assignee => EXIT=0
+check-u4-task-detail => EXIT=1
+build => EXIT=1
+marker di bundel production: 0 berkas
+DONE

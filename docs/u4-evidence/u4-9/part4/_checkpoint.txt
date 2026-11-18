@@ -1,0 +1,14 @@
+Part 4 checkpoint 2026-11-17 23:42:50
+HEAD d8c51e3 | fingerprint kode b87392726b9c0de1
+ M ../CLAUDE.md
+ M package.json
+ M scripts/check-u4-access.mjs
+ M scripts/check-u4-foundation.mjs
+ M src/app/(app)/tugas/[taskId]/not-found.tsx
+ M src/app/(app)/tugas/[taskId]/page.tsx
+ M src/components/detail/detail-not-found.tsx
+ D src/components/detail/entity-detail-placeholders.tsx
+ M src/components/layout/logo.tsx
+ M src/lib/dev-test-hooks.ts
+ M src/lib/labels.ts
+ M src/lib/mock-store.ts

@@ -1,0 +1,26 @@
+HEAD d8c51e3 | fingerprint kode awal b87392726b9c0de1
+receipt awal: dev=0 build=0
+  pemancing dev #1: receipt dev=1 (17:20:52 pemanasan selesai dengan 13 rute gagal)
+check-u4-task-detail => EXIT=0 | ok=210 FAIL=0 | Semua 210 pemeriksaan lolos.
+  pemancing dev #2: receipt dev=1 (17:21:29 pemanasan selesai dengan 13 rute gagal)
+check-u4-task-status => EXIT=0 | ok=135 FAIL=0 | Semua 135 pemeriksaan lolos.
+  pemancing dev #3: receipt dev=1 (17:22:01 pemanasan selesai dengan 13 rute gagal)
+check-u4-components => EXIT=1 | ok=69 FAIL=3 | 3 masalah dari 72 pemeriksaan.
+  pemancing dev #4: receipt dev=1 (17:22:27 pemanasan selesai dengan 11 rute gagal)
+check-u4-project-detail => EXIT=1 | ok=643 FAIL=1 | 1 masalah dari 644 pemeriksaan.
+  pemancing dev #5: receipt dev=1 (17:24:00 pemanasan selesai dengan 14 rute gagal)
+check-u4-project-members => EXIT=1 | ok=113 FAIL=1 | 1 masalah dari 114 pemeriksaan.
+  pemancing dev #6: receipt dev=1 (17:25:29 pemanasan selesai dengan 12 rute gagal)
+check-u4-tasks => EXIT=0 | ok=173 FAIL=0 | Semua 173 pemeriksaan lolos.
+  pemancing dev #7: receipt dev=1 (17:26:04 pemanasan selesai dengan 13 rute gagal)
+check-login-touch => EXIT=1 | ok=240 FAIL=4 | 4 masalah dari 244 pemeriksaan.
+--- check:dynamic-routes (build U4_SPIKE=1 internal)
+  tanpa pemancing build #8: receipt sudah ada (build=1)
+check-dynamic-routes => EXIT=0 | ok=28 FAIL=0 | Semua pemeriksaan lolos.
+--- production build normal (terakhir, agar .next berakhir normal)
+  pemancing build #9: exit=1 receipt build=1
+build-final => EXIT=0 | ok=0 FAIL=0 | 
+marker hook di bundel production: 0 berkas
+fingerprint kode akhir b87392726b9c0de1
+receipt akhir: dev=0 build=0
+DONE

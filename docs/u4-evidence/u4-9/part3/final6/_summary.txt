@@ -1,0 +1,3 @@
+check-u4-task-assignee => EXIT=0
+check-u4-task-detail => EXIT=1
+DONE

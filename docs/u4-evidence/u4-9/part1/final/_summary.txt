@@ -1,0 +1,10 @@
+check-u4-task-detail => EXIT=1
+check-dynamic-routes => EXIT=2
+check-u4-project-detail => EXIT=1
+check-u4-access => EXIT=1
+lint => EXIT=0
+typecheck => EXIT=0
+check-tokens => EXIT=0
+check-contrast => EXIT=0
+check-u4-foundation => EXIT=0
+DONE

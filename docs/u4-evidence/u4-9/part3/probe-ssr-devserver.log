@@ -1,0 +1,67 @@
+▲ Next.js 16.4.2 (Turbopack)
+- Local:         http://localhost:3562
+- Network:       http://192.168.1.8:3562
+✓ Ready in 550ms
+✓ Running next.config.ts took 59ms
+- Cache Components enabled
+- Partial Prefetching enabled
+
+ GET /masuk 200 in 546ms (next.js: 208ms, application-code: 338ms)
+ GET /tugas/t-001 200 in 610ms (next.js: 15ms, generate-params: 458ms, application-code: 137ms)
+ GET /masuk 200 in 68ms (next.js: 2ms, application-code: 66ms)
+ GET /masuk 200 in 59ms (next.js: 1.8ms, application-code: 57ms)
+ GET /tugas/t-002 200 in 136ms (next.js: 5ms, generate-params: 33ms, application-code: 98ms)
+ GET /tugas/t-002 200 in 105ms (next.js: 1.4ms, generate-params: 24ms, application-code: 80ms)
+.js encountered URL data during prerendering or a navigation.
+
+`params` or `searchParams` accessed outside of `<Suspense>` may prevent the navigation from being instant, leading to a slower user experience.
+
+Ways to fix this:
+  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access
+  - [block] Set `export const instant = false` to allow a blocking route
+
+Learn more: https://nextjs.org/docs/messages/instant-shell-url-data
+    at TugasDetailPage (src\app\(app)\tugas\[taskId]\page.tsx:12:22)
+  10 |
+  11 | export default async function TugasDetailPage({ params }: { params: Promise<{ taskId: string }> }) {
+> 12 |   const { taskId } = await params;
+     |                      ^
+  13 |   return <TaskDetail taskId={taskId} />;
+  14 | }
+  15 |
+⚠ Your version of Next.js is affected by a known security vulnerability. This command is continuing after the upgrade reminder.
+Reference: https://registry.npmjs.org/-/npm/v1/security/advisories/bulk
+Error: Route "/tugas/[taskId]": Next.js encountered URL data during prerendering or a navigation.
+
+`params` or `searchParams` accessed outside of `<Suspense>` may prevent the navigation from being instant, leading to a slower user experience.
+
+Ways to fix this:
+  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access
+  - [block] Set `export const instant = false` to allow a blocking route
+
+Learn more: https://nextjs.org/docs/messages/instant-shell-url-data
+    at TugasDetailPage (src\app\(app)\tugas\[taskId]\page.tsx:12:22)
+  10 |
+  11 | export default async function TugasDetailPage({ params }: { params: Promise<{ taskId: string }> }) {
+> 12 |   const { taskId } = await params;
+     |                      ^
+  13 |   return <TaskDetail taskId={taskId} />;
+  14 | }
+  15 |
+Error: Route "/tugas/[taskId]": Next.js encountered URL data during prerendering or a navigation.
+
+`params` or `searchParams` accessed outside of `<Suspense>` may prevent the navigation from being instant, leading to a slower user experience.
+
+Ways to fix this:
+  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access
+  - [block] Set `export const instant = false` to allow a blocking route
+
+Learn more: https://nextjs.org/docs/messages/instant-shell-url-data
+    at TugasDetailPage (src\app\(app)\tugas\[taskId]\page.tsx:12:22)
+  10 |
+  11 | export default async function TugasDetailPage({ params }: { params: Promise<{ taskId: string }> }) {
+> 12 |   const { taskId } = await params;
+     |                      ^
+  13 |   return <TaskDetail taskId={taskId} />;
+  14 | }
+  15 |

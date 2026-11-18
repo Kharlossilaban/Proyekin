@@ -1,0 +1,4 @@
+check-u4-task-detail => attempt 1, EXIT=1
+check-dynamic-routes => attempt 2, EXIT=0
+check-u4-access => attempt 1, EXIT=0
+DONE

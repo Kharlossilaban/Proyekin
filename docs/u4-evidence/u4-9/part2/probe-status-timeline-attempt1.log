@@ -1,0 +1,3 @@
+/tugas/t-001 garis waktu (sejak dokumen siap): [{"ms":0,"found":false,"editor":false,"save":false},{"ms":100,"found":true,"editor":true,"save":true}]
+/tugas/t-005 garis waktu (sejak dokumen siap): [{"ms":0,"found":false,"editor":false,"save":false},{"ms":37,"found":true,"editor":true,"save":true}]
+PROBE GALAT: Timeout: muat /tugas/t-005

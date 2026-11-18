@@ -1,0 +1,11 @@
+lint => EXIT=0
+typecheck => EXIT=0
+check-tokens => EXIT=0
+check-contrast => EXIT=0
+check-u4-foundation => EXIT=0
+build => EXIT=1
+marker di bundel production: 0 berkas
+check-u4-task-assignee => EXIT=1
+check-u4-task-status => EXIT=0
+check-u4-task-detail => EXIT=1
+DONE

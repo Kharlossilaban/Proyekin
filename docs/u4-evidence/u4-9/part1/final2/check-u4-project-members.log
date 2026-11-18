@@ -1,0 +1,28 @@
+
+> proyekin@0.1.0 check:u4-project-members
+> node scripts/check-u4-project-members.mjs ../docs/u4-evidence/u4-9/part1/final2/u4-project-members
+
+ok:   A budi p-001: tim Admin lalu anggota (urutan tetap) ["u-002","u-003","u-004","u-005"]
+ok:   A budi p-001: tombol tim — Tambah anggota, Ganti/Cabut Admin Siti, Keluarkan dari proyek untuk tiap anggota ["Tambah anggota","Ganti Admin Siti Aminah","Cabut Admin Siti Aminah","Keluarkan dari proyek Ahmad Rizal","Keluarkan dari proyek Dewi Lestari","Keluarkan dari proyek Eko Prasetyo"]
+ok:   A budi p-001: kolom tabel Nama, Peran, Email, Aksi ["Nama","Peran","Email","Aksi"]
+ok:   A budi p-001: baris Admin berlatar Warm Highlight dan berteks 'Penanggung jawab' (tidak hanya warna) {"principal":"true","bg":"rgb(255, 243, 226)"}
+ok:   A budi p-001: tabel tim (4 kolom) muat tanpa gulir horizontal di 1280 {"scroll":974,"client":974}
+ok:   axe 0 pelanggaran: budi p-001 tim 1280 
+ok:   overflow halaman: budi p-001 tim 1280 1280 <= 1280
+ok:   A siti (Admin principal) p-001: hanya Tambah anggota; tanpa Ganti/Cabut/Keluarkan ["Tambah anggota"]
+ok:   A siti p-001: tanpa kolom Aksi (tabel sama seperti U4-5) ["Nama","Peran","Email"]
+ok:   A siti p-002: hanya Tambah anggota ["Tambah anggota"]
+ok:   A ahmad (Mandor) p-001: tab Tim tanpa tombol, tanpa kolom Aksi, tanpa email []
+ok:   A eko (Mandor) p-002: tab Tim tanpa tombol, tanpa kolom Aksi, tanpa email []
+ok:   A dewi (Anggota Tim) p-001: tanpa tab Tim dan tanpa panel tim 
+ok:   A rina (Admin Kantor tanpa proyek): /proyek/p-001 → /akses-ditolak 
+file:///C:/proyekin_project/proyekin/scripts/lib/cdp.mjs:33
+  throw new Error(`Timeout: ${label}`);
+        ^
+
+Error: Timeout: daftar rina
+    at waitFor (file:///C:/proyekin_project/proyekin/scripts/lib/cdp.mjs:33:9)
+    at async file:///C:/proyekin_project/proyekin/scripts/check-u4-project-members.mjs:231:3
+
+Node.js v24.18.0
+EXIT=1

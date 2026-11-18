@@ -1,0 +1,7 @@
+S1 initial not-found | posisi: {"skipIndexInBody":6,"bodyOrder":"script#_R_ script script script script div a aside div next-route-announcer"}
+  1) axe awal: ["region: <a href=\"#main-content\" class=\"sr-only f"]
+  2) axe setelah <nextjs-portal> dihapus terus-menerus (tanpa predikat sebelumnya): []
+  3) predikat axe setelah intervensi: {"portals":0,"firstAnchorHref":"#main-content","isSkipLink":true}
+S3 ditemukan | posisi: {"skipIndexInBody":1,"bodyOrder":"div a aside div script#_R_ script script script script next-route-announcer"}
+  1) axe awal: []
+  predikat axe: {"portals":1,"firstAnchorHref":"#main-content","isSkipLink":true}

@@ -1,0 +1,84 @@
+
+> proyekin@0.1.0 check:u4-task-status
+> node scripts/check-u4-task-status.mjs ../docs/u4-evidence/u4-9/part4/chainA/task-status
+
+ok:   A budi: boleh mengubah ["t-001","t-002","t-003","t-004","t-005","t-006"]; terlihat-tetapi-tidak-berwenang FORBIDDEN, di luar lingkup NOT_FOUND, tanpa mengubah data []
+ok:   A siti: boleh mengubah ["t-001","t-002","t-003","t-004","t-005","t-006"]; terlihat-tetapi-tidak-berwenang FORBIDDEN, di luar lingkup NOT_FOUND, tanpa mengubah data []
+ok:   A rina: boleh mengubah []; terlihat-tetapi-tidak-berwenang FORBIDDEN, di luar lingkup NOT_FOUND, tanpa mengubah data []
+ok:   A ahmad: boleh mengubah ["t-001","t-002","t-004","t-006"]; terlihat-tetapi-tidak-berwenang FORBIDDEN, di luar lingkup NOT_FOUND, tanpa mengubah data []
+ok:   A eko: boleh mengubah ["t-002","t-003","t-005","t-006"]; terlihat-tetapi-tidak-berwenang FORBIDDEN, di luar lingkup NOT_FOUND, tanpa mengubah data []
+ok:   A dewi: boleh mengubah ["t-002","t-006"]; terlihat-tetapi-tidak-berwenang FORBIDDEN, di luar lingkup NOT_FOUND, tanpa mengubah data []
+ok:   A Guest ditolak (FORBIDDEN) pada semua tugas, data tidak berubah diharapkan ["FORBIDDEN","FORBIDDEN","FORBIDDEN","FORBIDDEN","FORBIDDEN","FORBIDDEN"], hasil ["FORBIDDEN","FORBIDDEN","FORBIDDEN","FORBIDDEN","FORBIDDEN","FORBIDDEN"]
+ok:   A Guest tidak mengubah data (snapshot identik) 
+ok:   A aktor kosong (null/undefined) ditolak (FORBIDDEN) diharapkan ["FORBIDDEN","FORBIDDEN"], hasil ["FORBIDDEN","FORBIDDEN"]
+ok:   A aktor kosong tidak mengubah data (snapshot identik) 
+ok:   A Mandor (Ahmad) ditolak pada tugas runtime TANPA penanggung jawab (G1) diharapkan {"ok":false,"reason":"FORBIDDEN"}, hasil {"ok":false,"reason":"FORBIDDEN"}
+ok:   A Mandor (Ahmad) pada tugas di proyek bukan keanggotaannya (p-003): di luar lingkup → NOT_FOUND (sama dengan ID tidak ada) diharapkan {"ok":false,"reason":"NOT_FOUND"}, hasil {"ok":false,"reason":"NOT_FOUND"}
+ok:   A Owner boleh mengubah tugas tanpa penanggung jawab diharapkan true, hasil true
+ok:   A Admin Siti pada tugas di p-003 (tanpa Admin principal): di luar lingkup → NOT_FOUND diharapkan {"ok":false,"reason":"NOT_FOUND"}, hasil {"ok":false,"reason":"NOT_FOUND"}
+ok:   A semua transisi antar tiga status diizinkan (tanpa aturan transisi): 6 perpindahan berhasil diharapkan [true,true,true,true,true,true], hasil [true,true,true,true,true,true]
+ok:   A label status dari labels.ts diharapkan ["Belum Dimulai","Dalam Progres","Selesai"], hasil ["Belum Dimulai","Dalam Progres","Selesai"]
+ok:   A t-002 IN_PROGRESS→DONE: progres TETAP 60 (DONE tidak otomatis 100%) diharapkan ["DONE",60], hasil ["DONE",60]
+ok:   A t-001 DONE→TODO: progres TETAP 100 (TODO tidak otomatis 0%) diharapkan ["TODO",100], hasil ["TODO",100]
+ok:   A t-003 TODO→DONE: progres TETAP 0 diharapkan ["DONE",0], hasil ["DONE",0]
+ok:   A penanggung jawab (assigneeId dan assigneeName) tidak berubah diharapkan ["u-004","Dewi Lestari"], hasil ["u-004","Dewi Lestari"]
+ok:   A semua field selain status identik (t-002) diharapkan {"id":"t-002","code":"TSK-002","projectId":"p-001","title":"Pengecekan sistem kelistrikan lama","description":"Audit menyeluruh terhadap instalasi kelistrikan existing termasuk MCB, kabel, dan panel.","priority":"HIGH","assigneeId":"u-004","assigneeName":"Dewi Lestari","dueDate":"2026-02-28","startDate":"2026-02-10","progress":60}, hasil {"id":"t-002","code":"TSK-002","projectId":"p-001","title":"Pengecekan sistem kelistrikan lama","description":"Audit menyeluruh terhadap instalasi kelistrikan existing termasuk MCB, kabel, dan panel.","priority":"HIGH","assigneeId":"u-004","assigneeName":"Dewi Lestari","dueDate":"2026-02-28","startDate":"2026-02-10","progress":60}
+ok:   A tugas lain tidak tersentuh (objek yang sama): t-004, t-005, t-006 diharapkan [true,true,true], hasil [true,true,true]
+ok:   A proyek, anggota, dan pengguna tidak tersentuh diharapkan [true,true,true], hasil [true,true,true]
+ok:   A seed tidak dimutasi: MOCK_TASKS t-002/t-001/t-003 tetap IN_PROGRESS/DONE/TODO diharapkan ["IN_PROGRESS","DONE","TODO"], hasil ["IN_PROGRESS","DONE","TODO"]
+ok:   A array tugas baru dibuat (bukan dimutasi di tempat) diharapkan [true,"IN_PROGRESS"], hasil [true,"IN_PROGRESS"]
+ok:   A tugas tidak ada → NOT_FOUND, data tidak berubah diharapkan [{"ok":false,"reason":"NOT_FOUND"},true], hasil [{"ok":false,"reason":"NOT_FOUND"},true]
+ok:   A proyek Arsip (p-005): Owner ditolak ARCHIVED, data tidak berubah diharapkan [{"ok":false,"reason":"ARCHIVED"},true], hasil [{"ok":false,"reason":"ARCHIVED"},true]
+ok:   A sebelum Arsip: Owner, Siti, Ahmad, dewi berwenang atas t-002 diharapkan [true,true,true,true], hasil [true,true,true,true]
+ok:   A setelah p-001 menjadi Arsip: keempat pelaku ditolak ARCHIVED (diperiksa ulang di store), data tidak berubah diharapkan [["ARCHIVED","ARCHIVED","ARCHIVED","ARCHIVED"],true], hasil [["ARCHIVED","ARCHIVED","ARCHIVED","ARCHIVED"],true]
+ok:   A sebelum dicabut: Siti boleh mengubah t-004 diharapkan true, hasil true
+ok:   A Admin principal p-002 dicabut: tugas keluar dari lingkup Siti → NOT_FOUND (bukan membedakan keberadaan), data tidak berubah diharapkan [{"ok":false,"reason":"NOT_FOUND"},true,"IN_PROGRESS"], hasil [{"ok":false,"reason":"NOT_FOUND"},true,"IN_PROGRESS"]
+ok:   A p-002 diganti ke Rina: Siti ditolak (NOT_FOUND), Rina boleh diharapkan ["NOT_FOUND",true], hasil ["NOT_FOUND",true]
+ok:   A dua pengguna melihat TODO: A menyimpan IN_PROGRESS (berhasil), B menyimpan DONE → STALE diharapkan [true,{"ok":false,"reason":"STALE"}], hasil [true,{"ok":false,"reason":"STALE"}]
+ok:   A STALE tidak menimpa: status tetap IN_PROGRESS dan snapshot tidak berubah diharapkan ["IN_PROGRESS",true], hasil ["IN_PROGRESS",true]
+ok:   A setelah memakai status terbaru sebagai acuan, B berhasil diharapkan [true,"DONE"], hasil [true,"DONE"]
+ok:   A kirim ganda (acuan sama): yang pertama berhasil, yang kedua STALE, data tidak berubah lagi diharapkan [true,{"ok":false,"reason":"STALE"},true], hasil [true,{"ok":false,"reason":"STALE"},true]
+ok:   A status tujuan bukan enum → ERROR, data tidak berubah diharapkan [{"ok":false,"reason":"ERROR"},true], hasil [{"ok":false,"reason":"ERROR"},true]
+ok:   A status acuan bukan enum → ERROR, data tidak berubah diharapkan [{"ok":false,"reason":"ERROR"},true], hasil [{"ok":false,"reason":"ERROR"},true]
+ok:   A tidak ada yang berubah (tujuan = status sekarang) → ERROR, data tidak berubah diharapkan [{"ok":false,"reason":"ERROR"},true], hasil [{"ok":false,"reason":"ERROR"},true]
+ok:   A urutan alasan: pelaku di luar lingkup (Dewi, t-001) dengan acuan salah → NOT_FOUND (bukan STALE, tidak membocorkan status) diharapkan "NOT_FOUND", hasil "NOT_FOUND"
+ok:   A urutan alasan: Arsip lebih dulu daripada STALE diharapkan "ARCHIVED", hasil "ARCHIVED"
+ok:   A pelaku bisa melihat tetapi tidak berwenang (Ahmad, t-003) + acuan salah → FORBIDDEN (bukan STALE, status tidak bocor) diharapkan "FORBIDDEN", hasil "FORBIDDEN"
+ok:   A pelaku yang sama + status tujuan tidak valid → FORBIDDEN (bukan ERROR) diharapkan "FORBIDDEN", hasil "FORBIDDEN"
+ok:   A pelaku yang sama + tujuan sama dengan status sekarang → FORBIDDEN (bukan ERROR) diharapkan "FORBIDDEN", hasil "FORBIDDEN"
+ok:   A urutan alasan tidak mengubah data (snapshot identik) diharapkan true, hasil true
+ok:   A aktor palsu (id tidak ada di store, role OWNER) → FORBIDDEN, pada tugas ada maupun tidak ada diharapkan ["FORBIDDEN","FORBIDDEN"], hasil ["FORBIDDEN","FORBIDDEN"]
+ok:   A Guest tanpa akun di store → FORBIDDEN juga pada ID yang tidak ada (tidak membedakan keberadaan) diharapkan "FORBIDDEN", hasil "FORBIDDEN"
+ok:   A role yang dipalsukan di objek pemanggil tidak dipercaya: Dewi berkedok OWNER di luar lingkup pada t-001 (NOT_FOUND) tetapi tetap berwenang atas t-002 miliknya diharapkan ["NOT_FOUND",true], hasil ["NOT_FOUND",true]
+ok:   A tugas di luar lingkup dan ID tidak ada menghasilkan hasil IDENTIK (NOT_FOUND) untuk Dewi, Rina, dan Siti (tidak mengungkap keberadaan) diharapkan [true,true,true,true], hasil [true,true,true,true]
+ok:   A Guest/aktor tidak valid: hasil FORBIDDEN identik untuk tugas yang ada dan yang tidak ada diharapkan [{"ok":false,"reason":"FORBIDDEN"},{"ok":false,"reason":"FORBIDDEN"},{"ok":false,"reason":"FORBIDDEN"},{"ok":false,"reason":"FORBIDDEN"}], hasil [{"ok":false,"reason":"FORBIDDEN"},{"ok":false,"reason":"FORBIDDEN"},{"ok":false,"reason":"FORBIDDEN"},{"ok":false,"reason":"FORBIDDEN"}]
+ok:   A Arsip mendahului ERROR (tujuan tidak valid) untuk Owner, dan mendahului FORBIDDEN untuk pelaku yang hanya bisa melihat (Ahmad, t-003) diharapkan ["ARCHIVED","ARCHIVED",true], hasil ["ARCHIVED","ARCHIVED",true]
+ok:   A pesan sukses menyebut kode, status baru, dan (simulasi) diharapkan "Status TSK-003 diubah menjadi Selesai (simulasi).", hasil "Status TSK-003 diubah menjadi Selesai (simulasi)."
+ok:   A semua pesan penolakan menyebut 'Tidak ada data yang diubah' atau akibat data, Bahasa Indonesia, tanpa jargon ["Anda tidak lagi berhak mengubah status tugas ini. Tidak ada data yang diubah.","Proyek tugas ini sudah berstatus Arsip dan hanya dapat dibaca. Tidak ada data yang diubah.","Tugas ini tidak tersedia. Tidak ada data yang diubah.","Status tugas ini sudah berubah menjadi Dalam Progres sejak halaman dibuka. Periksa status terbaru, lalu pilih dan simpan ulang. Tidak ada data yang diubah.","Status belum tersimpan dan tetap Dalam Progres. Coba lagi. Tidak ada data yang diubah."]
+ok:   A pesan STALE menyebut status terbaru dan langkah berikutnya Status tugas ini sudah berubah menjadi Dalam Progres sejak halaman dibuka. Periksa status terbaru, lalu pilih dan simpan ulang. Tidak ada data yang diubah.
+ok:   A sumber: kontrol memakai canChangeTaskStatus (access.ts) dan changeTaskStatus (store); tanpa salinan aturan role 
+ok:   A sumber: Select hanya mengubah pilihan lokal lewat handleSelect (tanpa simpan otomatis); changeTaskStatus dipanggil tepat sekali, di handleSubmit 
+ok:   A sumber: tombol simpan eksplisit (type=submit) di dalam <form onSubmit>, pencegahan kirim ganda (busyRef + loading) 
+ok:   A sumber: memakai Select, Label, Button existing (tanpa <select>/<button> mentah) dan role="status" 
+ok:   A sumber: progres tidak diedit — tanpa input/slider/field progres di kontrol, dan tanpa penulisan progres di store 
+ok:   A sumber: label dari labels.ts (tanpa teks status/pesan literal di komponen) 
+ok:   A sumber: tanpa warna mentah di komponen 
+ok:   A sumber: store.changeTaskStatus memakai gerbang bersama (resolveTaskActor/findVisibleTask → canAccessSection + canViewTask) dan canChangeTaskStatus (access.ts), tanpa .role dan tanpa penyimpanan permanen atau jaringan 
+ok:   A sumber: store.changeTaskStatus hanya menulis field status ({ ...task, status: nextStatus }) dan tidak menyentuh store lain 
+ok:   A fungsi store lain tidak diubah: baris yang dihapus dari mock-store.ts hanya bagian import (selebihnya hanya penambahan) []
+ok:   A access.ts, model Task (types/index.ts), dan seed (mock.ts) tidak diubah sejak d8c51e3 (diff kosong) exit 0
+ok:   A hook uji development (yang sudah ada) hanya ditambah changeTaskStatus, tetap dijaga NODE_ENV development 
+ok:   A tidak ada route baru sejak d8c51e3 (tanpa route debug publik) 
+ok:   A tidak ada role/persona di luar lima role resmi ('Tukang', 'Project Manager') di komponen, label baru, dan skrip ini 
+file:///C:/proyekin_project/proyekin/scripts/lib/cdp.mjs:33
+  throw new Error(`Timeout: ${label}`);
+        ^
+
+Error: Timeout: muat /tugas/t-003
+    at waitFor (file:///C:/proyekin_project/proyekin/scripts/lib/cdp.mjs:33:9)
+    at async navigate (file:///C:/proyekin_project/proyekin/scripts/check-u4-task-status.mjs:354:3)
+    at async open (file:///C:/proyekin_project/proyekin/scripts/check-u4-task-status.mjs:386:3)
+    at async file:///C:/proyekin_project/proyekin/scripts/check-u4-task-status.mjs:461:45
+
+Node.js v24.18.0
+EXIT=1
