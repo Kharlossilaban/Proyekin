@@ -10,16 +10,26 @@
 // status, dan pengguna di U4-8..U4-11. Latensi simulasi dipasang oleh pemanggil (form), bukan store. Izin ROLE ada di `access.ts`
 // (representasi UI, bukan keamanan); store ini TIDAK memeriksa role. Store hanya menjaga integritas data lewat
 // helper `access.ts`: proyek Arsip tidak dapat diubah/dihapus dan proyek yang masih terkait tidak dapat dihapus.
+// PENGECUALIAN (U4-9 Part 2 dan 3, keputusan Owner): `changeTaskStatus` dan `reassignTask` menerima pelaku dan MEMERIKSA ULANG wewenang
+// saat mutasi diproses lewat helper access.ts (`canViewTask`, `canChangeTaskStatus`, `canReassignTask`, `getAssigneeCandidates`; satu-satunya
+// sumber aturan); penyembunyian tombol di UI tidak cukup. Tanpa kebocoran keberadaan tugas: ID tidak ada dan tugas di luar lingkup pelaku
+// menghasilkan hasil yang SAMA (`NOT_FOUND`); pelaku tanpa akun/Guest selalu `FORBIDDEN` tanpa membedakan keberadaan tugas.
 
 import { MOCK_PROJECT_MEMBERS, MOCK_PROJECTS, MOCK_TASKS, MOCK_USERS } from "@/data/mock";
 import {
+  canAccessSection,
+  canChangeTaskStatus,
+  canReassignTask,
+  canViewTask,
   countMemberTasks,
+  getAssigneeCandidates,
   getProjectDeleteBlockers,
   isEligibleAdminPrincipal,
   isEligibleProjectMember,
   isProjectReadOnly,
+  type Actor,
 } from "@/lib/access";
-import type { Project, ProjectMember, Task, User } from "@/types";
+import type { Project, ProjectMember, Task, TaskStatus, User } from "@/types";
 
 export interface MockStoreState {
   /** L1 — pengguna organisasi dan role global. */
@@ -184,4 +194,114 @@ export function createTask(input: NewTaskInput): Task {
   const task: Task = { ...input, id: `t-${pad(n)}`, code: `TSK-${pad(n)}` };
   commit({ ...state, tasks: [...state.tasks, task] });
   return task;
+}
+
+// ---------- U4-9 Part 2: ubah status tugas ----------
+
+/** Sebab penolakan ubah status. Penolakan TIDAK mengubah data apa pun. */
+export type TaskStatusFailure = "NOT_FOUND" | "FORBIDDEN" | "ARCHIVED" | "STALE" | "ERROR";
+
+export type TaskStatusResult = { ok: true; task: Task } | { ok: false; reason: TaskStatusFailure };
+
+const TASK_STATUSES: readonly TaskStatus[] = ["TODO", "IN_PROGRESS", "DONE"];
+
+const rejectTaskStatus = (reason: TaskStatusFailure): TaskStatusResult => ({ ok: false, reason });
+
+/**
+ * Gerbang bersama mutasi tugas (status dan penanggung jawab). Pelaku di-resolve dari state.users berdasarkan id: objek yang dikirim
+ * pemanggil (palsu atau role-nya sudah basi) tidak dipercaya. Pelaku kosong, tanpa akun, atau tanpa akses ke bagian Tugas (Guest)
+ * menghasilkan `null`, dan pemanggil SELALU menjawab `FORBIDDEN` tanpa menyentuh data tugas (tidak membedakan keberadaan tugas).
+ */
+function resolveTaskActor(caller: Actor): User | null {
+  const actor = caller ? state.users.find((u) => u.id === caller.id) : undefined;
+  return actor && canAccessSection(actor, "tugas") ? actor : null;
+}
+
+/** Tugas hanya bila ada DAN dalam lingkup pelaku. Tugas tidak ada dan tugas di luar lingkup sengaja tidak dapat dibedakan (`undefined`). */
+function findVisibleTask(actor: User, taskId: string): Task | undefined {
+  const task = state.tasks.find((t) => t.id === taskId);
+  return task && canViewTask(actor, task, state) ? task : undefined;
+}
+
+/**
+ * Mengubah HANYA field `status` sebuah tugas di memori (U4-9 Part 2). Progres, penanggung jawab, dan field lain TIDAK berubah
+ * (status tidak menurunkan progres). Semua pemeriksaan dilakukan ulang terhadap state store SAAT INI, bukan terhadap tampilan UI:
+ *   0. pelaku kosong, tidak ada di state.users, atau tanpa akses bagian Tugas (Guest, objek palsu) → FORBIDDEN (apa pun tugasnya)
+ *   1. tugas tidak ada ATAU di luar lingkup pelaku      → NOT_FOUND (hasil yang sama: keberadaan tugas tidak terungkap)
+ *   2. proyek tugas berstatus Arsip (hanya baca, G7)    → ARCHIVED
+ *   3. pelaku boleh melihat tetapi tidak boleh mengubah status → FORBIDDEN (`canChangeTaskStatus`, access.ts)
+ *   4. status tujuan/harapan bukan nilai enum, atau tidak ada yang berubah → ERROR
+ *   5. status sekarang ≠ `expectedStatus` (berubah sejak pelaku melihatnya) → STALE; data lama TIDAK ditimpa diam-diam
+ * Tidak ada aturan transisi: ketiga status boleh dipilih selama pelaku berwenang. Representasi UI di atas data mock, BUKAN otorisasi
+ * server (lihat access.ts).
+ */
+export function changeTaskStatus(
+  caller: Actor,
+  taskId: string,
+  nextStatus: TaskStatus,
+  expectedStatus: TaskStatus,
+): TaskStatusResult {
+  const actor = resolveTaskActor(caller);
+  if (!actor) return rejectTaskStatus("FORBIDDEN");
+  const task = findVisibleTask(actor, taskId);
+  if (!task) return rejectTaskStatus("NOT_FOUND");
+  const project = state.projects.find((p) => p.id === task.projectId);
+  if (project && isProjectReadOnly(project)) return rejectTaskStatus("ARCHIVED");
+  if (!canChangeTaskStatus(actor, task, state)) return rejectTaskStatus("FORBIDDEN");
+  if (!TASK_STATUSES.includes(nextStatus) || !TASK_STATUSES.includes(expectedStatus)) return rejectTaskStatus("ERROR");
+  if (task.status !== expectedStatus) return rejectTaskStatus("STALE");
+  if (nextStatus === task.status) return rejectTaskStatus("ERROR");
+  const next: Task = { ...task, status: nextStatus };
+  commit({ ...state, tasks: state.tasks.map((t) => (t.id === taskId ? next : t)) });
+  return { ok: true, task: next };
+}
+
+
+// ---------- U4-9 Part 3: ganti penanggung jawab tugas ----------
+
+/** Sebab penolakan ganti penanggung jawab. Penolakan TIDAK mengubah data apa pun (penanggung jawab lama dipertahankan). */
+export type TaskReassignFailure = "NOT_FOUND" | "FORBIDDEN" | "INVALID_ASSIGNEE" | "ARCHIVED" | "STALE" | "ERROR";
+
+export type TaskReassignResult = { ok: true; task: Task } | { ok: false; reason: TaskReassignFailure };
+
+const rejectReassign = (reason: TaskReassignFailure): TaskReassignResult => ({ ok: false, reason });
+
+/**
+ * Mengganti penanggung jawab sebuah tugas (U4-9 Part 3, L3: penugasan, BUKAN keanggotaan). Menulis HANYA `assigneeId` dan salinan
+ * lama `assigneeName` (diisi dari relasi User, bukan dari teks lama); status, progres, tanggal, keanggotaan, role global, dan tugas lain
+ * tidak tersentuh. Atomik: satu `commit` dengan tugas baru; bila validasi gagal state tidak diubah sama sekali. Semua pemeriksaan
+ * diulang terhadap state SAAT INI (bukan tampilan UI), dengan sumber aturan tunggal di access.ts:
+ *   0. pelaku kosong, tanpa akun, atau tanpa akses bagian Tugas (Guest) → FORBIDDEN (apa pun tugasnya)
+ *   1. tugas tidak ada ATAU di luar lingkup pelaku      → NOT_FOUND (hasil yang sama: keberadaan tugas tidak terungkap)
+ *   2. proyek tugas berstatus Arsip (G7)                → ARCHIVED
+ *   3. pelaku boleh melihat tetapi tidak berwenang      → FORBIDDEN (`canReassignTask`: mis. Anggota Tim, Mandor atas tugas Mandor lain)
+ *   4. penanggung jawab sekarang ≠ `expectedAssigneeId` → STALE (berubah lewat operasi lain; data tidak ditimpa diam-diam)
+ *   5. kandidat bukan salah satu `getAssigneeCandidates` (tidak dikenal, bukan Mandor/Anggota Tim, bukan anggota proyek ini,
+ *      keanggotaan dicabut, role berubah, atau Mandor memilih Mandor) → INVALID_ASSIGNEE
+ *   6. kandidat sama dengan penanggung jawab sekarang   → ERROR (tidak ada yang berubah)
+ * Representasi UI di atas data mock, BUKAN otorisasi server (lihat access.ts).
+ */
+export function reassignTask(
+  caller: Actor,
+  taskId: string,
+  newAssigneeId: string,
+  expectedAssigneeId: string | undefined,
+): TaskReassignResult {
+  const actor = resolveTaskActor(caller);
+  if (!actor) return rejectReassign("FORBIDDEN");
+  const task = findVisibleTask(actor, taskId);
+  if (!task) return rejectReassign("NOT_FOUND");
+  const project = state.projects.find((p) => p.id === task.projectId);
+  // Tidak terjangkau (canViewTask menolak tugas tanpa proyek); hanya penyempit tipe dan pengaman bila aturan akses berubah.
+  if (!project) return rejectReassign("NOT_FOUND");
+  if (isProjectReadOnly(project)) return rejectReassign("ARCHIVED");
+  if (!canReassignTask(actor, task, state)) return rejectReassign("FORBIDDEN");
+  if ((task.assigneeId || undefined) !== (expectedAssigneeId || undefined)) return rejectReassign("STALE");
+  // Kandidat harus string dan salah satu `getAssigneeCandidates` (satu-satunya sumber; tidak dikenal/null/bukan string = tidak sah).
+  const assignee = typeof newAssigneeId === "string" ? getAssigneeCandidates(actor, project, state, task).find((u) => u.id === newAssigneeId) : undefined;
+  if (!assignee) return rejectReassign("INVALID_ASSIGNEE");
+  if (assignee.id === task.assigneeId) return rejectReassign("ERROR");
+  const next: Task = { ...task, assigneeId: assignee.id, assigneeName: assignee.name };
+  commit({ ...state, tasks: state.tasks.map((t) => (t.id === taskId ? next : t)) });
+  return { ok: true, task: next };
 }

@@ -23,7 +23,10 @@
     "check:u4-project-crud": "node scripts/check-u4-project-crud.mjs",
     "check:u4-project-members": "node scripts/check-u4-project-members.mjs",
     "check:dashboard-access": "node scripts/check-dashboard-access.mjs",
-    "check:u4-tasks": "node scripts/check-u4-tasks.mjs"
+    "check:u4-tasks": "node scripts/check-u4-tasks.mjs",
+    "check:u4-task-detail": "node scripts/check-u4-task-detail.mjs",
+    "check:u4-task-status": "node scripts/check-u4-task-status.mjs",
+    "check:u4-task-assignee": "node scripts/check-u4-task-assignee.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

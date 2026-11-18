@@ -14,8 +14,10 @@
 
 import {
   addProjectMember,
+  changeTaskStatus,
   createTask,
   getMockStoreSnapshot,
+  reassignTask,
   removeProjectMember,
   resetMockStore,
   setProjectAdmin,
@@ -36,6 +38,8 @@ export function installDevTestHooks(): void {
     setProjectAdmin,
     updateProject,
     createTask,
+    changeTaskStatus,
+    reassignTask,
     snapshot: getMockStoreSnapshot,
     reset: resetMockStore,
   });

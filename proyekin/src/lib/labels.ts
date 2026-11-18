@@ -4,6 +4,7 @@
 import type { DeadlineState } from "@/lib/demo-date";
 import type { DenyReason, ProjectDeleteBlockerReason } from "@/lib/access";
 import type { DashboardScope } from "@/lib/dashboard-summary";
+import type { TaskReassignFailure, TaskStatusFailure } from "@/lib/mock-store";
 import type { ProjectStatus, Role, TaskPriority, TaskStatus } from "@/types";
 
 /** Sama dengan varian `Badge`. */
@@ -316,3 +317,117 @@ export const getTaskListEmptyText = (ownOnly: boolean): { title: string; descrip
   ownOnly
     ? { title: "Belum ada tugas untuk Anda", description: "Tugas muncul di sini setelah ditugaskan kepada Anda." }
     : { title: "Belum ada tugas dalam lingkup Anda", description: "Tugas muncul di sini setelah dibuat di proyek yang Anda tangani atau ikuti." };
+
+// ---------- U4-9: detail tugas /tugas/[taskId] (Part 1, hanya baca) ----------
+// Copy disusun dengan design:ux-copy. Label status/prioritas/tenggat tetap dari peta di atas (satu sumber).
+
+export const TASK_DETAIL_TEXT = {
+  backLink: "Daftar tugas",
+  statusSectionTitle: "Status dan progres",
+  infoSectionTitle: "Informasi tugas",
+  /** Penanda proyek Arsip di header (teks penjelasnya: DENY_REASON_LABELS.ARCHIVED). */
+  readOnlyBadge: "Hanya baca",
+  fieldStatus: "Status",
+  fieldPriority: "Prioritas",
+  fieldProject: "Proyek",
+  fieldAssignee: "Penanggung jawab",
+  fieldStartDate: "Tanggal mulai",
+  fieldDueDate: "Tenggat",
+  fieldDescription: "Deskripsi",
+  /** Judul field progres; "(data demo)" tampil permanen di sebelah angka (keputusan Owner). */
+  fieldProgress: `Progres ${TASK_PROGRESS_DEMO_LABEL}`,
+  progressNote: "Angka ini data demo dan tidak dihitung dari status tugas.",
+  emptyStartDate: "Belum ditentukan",
+  emptyDescription: "Tidak ada deskripsi.",
+  /** Sama untuk ID tidak dikenal dan tugas di luar lingkup (tidak mengungkap keberadaan tugas). */
+  notFoundTitle: "Tugas tidak ditemukan",
+  notFoundDescription:
+    "Tugas ini tidak ada, di luar lingkup akses Anda, atau data demo yang dibuat selama sesi ini hilang karena halaman dimuat ulang. Kembali ke daftar tugas untuk melihat tugas Anda.",
+  notFoundBack: "Kembali ke daftar tugas",
+} as const;
+
+// ---------- U4-9 Part 2: ubah status tugas ----------
+// Copy disusun dengan design:ux-copy. Nama status tetap dari TASK_STATUS_LABELS (satu sumber). Setiap pesan galat menyebut akibatnya
+// pada data ("Tidak ada data yang diubah.") dan langkah berikutnya; pesan sukses menyebut "(simulasi)" karena hanya di memori tab (J9).
+
+export const TASK_STATUS_EDIT_TEXT = {
+  fieldLabel: "Ubah status",
+  /** Selalu tampil di bawah kontrol: perubahan tidak tersimpan sebelum tombol dipilih. */
+  hint: "Perubahan baru disimpan setelah Anda memilih Simpan status.",
+  save: "Simpan status",
+  saving: "Menyimpan status",
+  /** Pengguna dengan akses lihat tetapi tanpa wewenang ubah (bukan proyek Arsip; penjelasan Arsip: DENY_REASON_LABELS.ARCHIVED). */
+  viewOnly: "Anda hanya dapat melihat status tugas ini.",
+} as const;
+
+/** Pesan sukses setelah status benar-benar tersimpan di store. */
+export const getTaskStatusSuccessText = (code: string, status: TaskStatus): string =>
+  `Status ${code} diubah menjadi ${TASK_STATUS_LABELS[status]} (simulasi).`;
+
+/** Alasan penolakan ubah status (lihat `changeTaskStatus` di mock-store.ts). `currentStatus` = status tugas SEKARANG di store. */
+export function getTaskStatusFailureText(reason: TaskStatusFailure, currentStatus?: TaskStatus): string {
+  const current = currentStatus ? TASK_STATUS_LABELS[currentStatus] : undefined;
+  switch (reason) {
+    case "FORBIDDEN":
+      return `Anda tidak lagi berhak mengubah status tugas ini. ${NO_CHANGE}`;
+    case "ARCHIVED":
+      return `Proyek tugas ini sudah berstatus Arsip dan hanya dapat dibaca. ${NO_CHANGE}`;
+    case "NOT_FOUND":
+      return `Tugas ini tidak tersedia. ${NO_CHANGE}`;
+    case "STALE":
+      return current
+        ? `Status tugas ini sudah berubah menjadi ${current} sejak halaman dibuka. Periksa status terbaru, lalu pilih dan simpan ulang. ${NO_CHANGE}`
+        : `Status tugas ini sudah berubah sejak halaman dibuka. Periksa status terbaru, lalu pilih dan simpan ulang. ${NO_CHANGE}`;
+    case "ERROR":
+      return current
+        ? `Status belum tersimpan dan tetap ${current}. Coba lagi. ${NO_CHANGE}`
+        : `Status belum tersimpan. Coba lagi. ${NO_CHANGE}`;
+  }
+}
+
+// ---------- U4-9 Part 3: ganti penanggung jawab tugas ----------
+// Copy disusun dengan design:ux-copy. Nama dari relasi User (bukan salinan teks lama). Pesan "tidak tersedia" SAMA untuk tugas yang tidak
+// ada dan yang di luar akses pengguna (tidak membocorkan keberadaan tugas). Setiap penolakan menyebut akibatnya pada data dan langkahnya.
+
+export const TASK_ASSIGNEE_EDIT_TEXT = {
+  fieldLabel: "Penanggung jawab baru",
+  placeholder: "Pilih penanggung jawab",
+  /** Selalu tampil di bawah kontrol: perubahan tidak tersimpan sebelum tombol dipilih. */
+  hint: "Perubahan baru disimpan setelah Anda memilih Simpan penanggung jawab. Hanya anggota proyek yang memenuhi syarat yang dapat dipilih.",
+  save: "Simpan penanggung jawab",
+  saving: "Menyimpan penanggung jawab",
+  /** Pengguna dengan akses lihat tetapi tanpa wewenang ganti (bukan proyek Arsip; penjelasan Arsip: DENY_REASON_LABELS.ARCHIVED). */
+  viewOnly: "Anda tidak dapat mengganti penanggung jawab tugas ini.",
+  /** Berwenang tetapi belum ada anggota proyek yang memenuhi syarat. */
+  noCandidates: "Belum ada Mandor atau Anggota Tim di tim proyek ini yang dapat dipilih. Tambahkan anggota ke tim proyek lebih dulu.",
+} as const;
+
+/** Pesan sukses setelah penanggung jawab benar-benar tersimpan di store. */
+export const getTaskAssigneeSuccessText = (code: string, name: string): string =>
+  `Penanggung jawab ${code} diganti menjadi ${name} (simulasi).`;
+
+export interface TaskAssigneeFailureContext {
+  /** Penanggung jawab tugas SEKARANG di store (kosong = belum ditugaskan). */
+  currentName?: string;
+  /** Kandidat yang dipilih pengguna. */
+  candidateName?: string;
+}
+
+/** Alasan penolakan ganti penanggung jawab (lihat `reassignTask` di mock-store.ts). */
+export function getTaskAssigneeFailureText(reason: TaskReassignFailure, ctx: TaskAssigneeFailureContext = {}): string {
+  const current = ctx.currentName ?? TASK_UNASSIGNED.toLowerCase();
+  switch (reason) {
+    case "FORBIDDEN":
+      return `Anda tidak lagi berhak mengganti penanggung jawab tugas ini. ${NO_CHANGE}`;
+    case "ARCHIVED":
+      return `Proyek tugas ini sudah berstatus Arsip dan hanya dapat dibaca. ${NO_CHANGE}`;
+    case "NOT_FOUND":
+      return `Tugas ini tidak tersedia. ${NO_CHANGE}`;
+    case "INVALID_ASSIGNEE":
+      return `${ctx.candidateName ?? "Pilihan ini"} tidak lagi dapat dipilih sebagai penanggung jawab karena keanggotaan proyek atau perannya berubah. Pilih penanggung jawab lain. ${NO_CHANGE}`;
+    case "STALE":
+      return `Penanggung jawab tugas ini sudah berubah menjadi ${current} sejak halaman dibuka. Periksa lagi, lalu pilih dan simpan ulang. ${NO_CHANGE}`;
+    case "ERROR":
+      return `Penanggung jawab belum tersimpan dan tetap ${current}. Coba lagi. ${NO_CHANGE}`;
+  }
+}

@@ -209,12 +209,14 @@ for (const p of PERSONAS) {
     results.matrix[p.key].projects[id] = got;
     rec(`${p.key}: detail /proyek/${id} → ${expected}`, got === expected && !leaked, `hasil ${got}${leaked ? ", konten sempat terlihat" : ""}`);
   }
+  // U4-9 (keputusan Owner): tugas di luar lingkup tampil "tidak ditemukan" yang sama dengan ID tidak dikenal (tidak mengungkap
+  // keberadaan tugas); Guest tetap dialihkan ke /akses-ditolak oleh guard bagian Tugas (diuji di bagian Guest).
   for (const id of [...ALL_T, "t-999"]) {
-    const expected = id === "t-999" ? "not-found" : p.tasks.includes(id) ? "allowed" : "denied";
-    await watch(expected === "denied" ? '[data-detail="found"]' : null, null);
+    const expected = p.tasks.includes(id) ? "allowed" : "not-found";
+    await watch(expected !== "allowed" ? '[data-detail="found"]' : null, null);
     await navigate(`/tugas/${id}`);
     const got = await outcome("detail");
-    const leaked = expected === "denied" ? await seenGuarded() : false;
+    const leaked = expected !== "allowed" ? await seenGuarded() : false;
     results.matrix[p.key].tasks[id] = got;
     rec(`${p.key}: detail /tugas/${id} → ${expected}`, got === expected && !leaked, `hasil ${got}${leaked ? ", konten sempat terlihat" : ""}`);
   }
@@ -245,11 +247,11 @@ async function clientDetail(personaKey, href, expected) {
   await outcome("section");
   await sleep(200);
   const mark = await setMark();
-  await watch(expected === "denied" ? '[data-detail="found"]' : null, null);
+  await watch(expected !== "allowed" ? '[data-detail="found"]' : null, null);
   await clickEl(`a[href="${href}"]`);
   await afterClick("/u4-spike");
   const got = await outcome("detail");
-  const leaked = expected === "denied" ? await seenGuarded() : false;
+  const leaked = expected !== "allowed" ? await seenGuarded() : false;
   rec(`${personaKey}: navigasi KLIEN ke ${href} → ${expected}`, got === expected && !leaked && (await markIs(mark)), `hasil ${got}${leaked ? ", konten sempat terlihat" : ""}`);
   await unwatch();
 }
@@ -257,7 +259,7 @@ await setSession("u-004");
 await clientDetail("dewi", "/proyek/p-001", "allowed");
 await clientDetail("dewi", "/proyek/p-002", "denied");
 await clientDetail("dewi", "/tugas/t-002", "allowed");
-await clientDetail("dewi", "/tugas/t-001", "denied");
+await clientDetail("dewi", "/tugas/t-001", "not-found"); // U4-9: di luar lingkup = tidak ditemukan
 await clientDetail("dewi", "/proyek/p-999", "not-found");
 await setSession("u-002");
 await clientDetail("siti", "/proyek/p-001", "allowed");
@@ -275,11 +277,11 @@ async function runtimeCase(personaKey, userId, createSel, expected, label) {
   await outcome("section");
   await sleep(200);
   const mark = await setMark();
-  await watch(expected === "denied" ? '[data-detail="found"]' : null, null);
+  await watch(expected !== "allowed" ? '[data-detail="found"]' : null, null);
   await clickEl(createSel);
   await afterClick("/u4-spike");
   const got = await outcome("detail");
-  const leaked = expected === "denied" ? await seenGuarded() : false;
+  const leaked = expected !== "allowed" ? await seenGuarded() : false;
   rec(`${personaKey}: ${label} → ${expected} (navigasi klien)`, got === expected && !leaked && (await markIs(mark)), `hasil ${got}${leaked ? ", konten sempat terlihat" : ""}`);
   await unwatch();
 }
@@ -289,7 +291,7 @@ await runtimeCase("siti", "u-002", '[data-spike-action="create-project-push"]', 
 await runtimeCase("siti", "u-002", '[data-spike-action="create-task-push"]', "allowed", "tugas runtime di p-001 (Admin principal p-001)");
 await runtimeCase("ahmad", "u-003", '[data-spike-action="create-project-push"]', "denied", "proyek runtime (bukan anggota) p-006");
 await runtimeCase("ahmad", "u-003", '[data-spike-action="create-task-push"]', "allowed", "tugas runtime di p-001 (anggota p-001, G5)");
-await runtimeCase("dewi", "u-004", '[data-spike-action="create-task-push"]', "denied", "tugas runtime tanpa penanggung jawab (bukan miliknya)");
+await runtimeCase("dewi", "u-004", '[data-spike-action="create-task-push"]', "not-found", "tugas runtime tanpa penanggung jawab (bukan miliknya; U4-9: tidak ditemukan)");
 // Audit G8: tugas runtime pada proyek yang Admin principal-nya bukan Siti (p-003 tanpa Admin; proyek runtime tanpa Admin).
 // Siti (Admin) harus ditolak; Owner tetap boleh; Mandor/Anggota ditolak karena bukan anggota proyek itu.
 for (const [sel, label] of [
@@ -297,9 +299,9 @@ for (const [sel, label] of [
   ['[data-spike-action="create-task-runtime-project-push"]', "tugas runtime di proyek runtime (tanpa Admin principal)"],
 ]) {
   await runtimeCase("budi", "u-001", sel, "allowed", label);
-  await runtimeCase("siti", "u-002", sel, "denied", label);
-  await runtimeCase("ahmad", "u-003", sel, "denied", label);
-  await runtimeCase("dewi", "u-004", sel, "denied", label);
+  await runtimeCase("siti", "u-002", sel, "not-found", label);
+  await runtimeCase("ahmad", "u-003", sel, "not-found", label);
+  await runtimeCase("dewi", "u-004", sel, "not-found", label);
 }
 // reload pada ID runtime → store reset → tidak dikenal
 await setSession("u-001");
