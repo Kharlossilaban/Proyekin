@@ -46,8 +46,19 @@ await waitFor(async () => (await fetch(`${BASE}/style-guide`)).ok, 120000, "dev 
 
 const axeSource = readFileSync(join(ROOT, "node_modules/axe-core/axe.min.js"), "utf8");
 const AXE_RUN = `(async () => {
-  const r = await axe.run({ exclude: [["nextjs-portal"]] }, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] } });
-  return r.violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.slice(0, 4).map((n) => n.target.join(" ") + " :: " + (n.failureSummary || "").split("\\n").slice(0, 2).join(" | ")) }));
+  // Dev tooling Next.js (<nextjs-portal>, hanya next dev) bukan bagian aplikasi, tetapi tautannya ikut dihitung aturan region/skip link axe
+  // (pengecualian konteks tidak memengaruhi pohon DOM penuh). Lepaskan dari DOM selama axe berjalan agar DOM APLIKASI yang dievaluasi.
+  // Di production tidak ada <nextjs-portal>, jadi perilaku identik. Skip link dan halaman aplikasi tidak disentuh.
+  const detachDevTooling = () => document.querySelectorAll("nextjs-portal").forEach((node) => node.remove());
+  detachDevTooling();
+  const devToolingObserver = new MutationObserver(detachDevTooling);
+  devToolingObserver.observe(document, { childList: true, subtree: true });
+  try {
+    const r = await axe.run({ exclude: [["nextjs-portal"]] }, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] } });
+    return r.violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.slice(0, 4).map((n) => n.target.join(" ") + " :: " + (n.failureSummary || "").split("\\n").slice(0, 2).join(" | ")) }));
+  } finally {
+    devToolingObserver.disconnect();
+  }
 })()`;
 
 async function goto(path) {
