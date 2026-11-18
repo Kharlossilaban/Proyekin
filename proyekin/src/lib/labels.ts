@@ -364,6 +364,32 @@ export const TASK_STATUS_EDIT_TEXT = {
 export const getTaskStatusSuccessText = (code: string, status: TaskStatus): string =>
   `Status ${code} diubah menjadi ${TASK_STATUS_LABELS[status]} (simulasi).`;
 
+/**
+ * Peringatan SEBELUM menyimpan: status berubah di tempat lain sejak form dibuka (belum ada percobaan simpan). Teksnya sengaja berbeda dari
+ * `getTaskStatusStaleText` (pesan SETELAH simpan ditolak) agar perubahan isi wilayah `role="status"` diumumkan pembaca layar.
+ */
+export const getTaskStatusDriftText = (currentStatus: TaskStatus): string =>
+  `Status tugas diubah di tempat lain menjadi ${TASK_STATUS_LABELS[currentStatus]} sejak halaman dibuka. Periksa status terbaru sebelum menyimpan.`;
+
+/** Nasib pilihan pengguna setelah penyimpanan ditolak STALE: dipertahankan untuk ditinjau, tidak berlaku lagi, atau sudah sama dengan hasil akhir. */
+export type StaleChoiceOutcome = "kept" | "discarded" | "same";
+
+/**
+ * Pesan SETELAH simpan ditolak karena status berubah sejak dilihat (STALE). Tidak ada data yang diubah dan acuan form sudah diperbarui.
+ * `currentStatus` hanya boleh diisi bila pelaku masih berhak melihat tugas itu (tanpa nilai: kalimat umum, tidak membocorkan data).
+ * `choice`: "kept" = pilihan pengguna dipertahankan untuk ditinjau (tekan Simpan lagi); "same" = pilihan sudah sama dengan status terbaru
+ * (tidak ada yang perlu disimpan); "discarded" = tidak ada pilihan yang dipertahankan.
+ */
+export const getTaskStatusStaleText = (currentStatus: TaskStatus | undefined, choice: StaleChoiceOutcome): string => {
+  const label = currentStatus ? TASK_STATUS_LABELS[currentStatus] : undefined;
+  const head = label ? `Status tugas telah berubah menjadi ${label}.` : "Status tugas telah berubah.";
+  if (choice === "kept") return `${head} Pilihan Anda belum disimpan. Periksa kembali, lalu tekan Simpan untuk menerapkan perubahan.`;
+  if (choice === "same" && label) return `Status tugas telah berubah menjadi ${label}, sama dengan pilihan Anda. Tidak ada yang perlu disimpan.`;
+  // Tanpa nilai terbaru (pelaku mungkin tidak lagi bisa mengubahnya): hanya menyatakan akibatnya, tanpa ajakan memilih lagi.
+  if (!label) return `${head} ${NO_CHANGE}`;
+  return `${head} ${NO_CHANGE} Pilih status bila Anda masih ingin mengubahnya.`;
+};
+
 /** Alasan penolakan ubah status (lihat `changeTaskStatus` di mock-store.ts). `currentStatus` = status tugas SEKARANG di store. */
 export function getTaskStatusFailureText(reason: TaskStatusFailure, currentStatus?: TaskStatus): string {
   const current = currentStatus ? TASK_STATUS_LABELS[currentStatus] : undefined;
@@ -375,9 +401,7 @@ export function getTaskStatusFailureText(reason: TaskStatusFailure, currentStatu
     case "NOT_FOUND":
       return `Tugas ini tidak tersedia. ${NO_CHANGE}`;
     case "STALE":
-      return current
-        ? `Status tugas ini sudah berubah menjadi ${current} sejak halaman dibuka. Periksa status terbaru, lalu pilih dan simpan ulang. ${NO_CHANGE}`
-        : `Status tugas ini sudah berubah sejak halaman dibuka. Periksa status terbaru, lalu pilih dan simpan ulang. ${NO_CHANGE}`;
+      return getTaskStatusStaleText(currentStatus, "discarded");
     case "ERROR":
       return current
         ? `Status belum tersimpan dan tetap ${current}. Coba lagi. ${NO_CHANGE}`
@@ -413,9 +437,44 @@ export interface TaskAssigneeFailureContext {
   candidateName?: string;
 }
 
+/** Frasa keadaan penanggung jawab terbaru: nama; `null` = tidak ada penanggung jawab; `undefined` = tidak diketahui (tanpa hak lihat). */
+const assigneeNow = (currentName: string | null | undefined): string | undefined =>
+  currentName ? `menjadi ${currentName}` : currentName === null ? "dan kini belum ditugaskan" : undefined;
+
+/**
+ * Peringatan SEBELUM menyimpan: penanggung jawab berubah di tempat lain sejak form dibuka (belum ada percobaan simpan). Berbeda dari
+ * `getTaskAssigneeStaleText` (pesan SETELAH simpan ditolak) agar perubahan isi wilayah `role="status"` diumumkan pembaca layar.
+ */
+export const getTaskAssigneeDriftText = (currentName: string | null | undefined): string => {
+  const now = assigneeNow(currentName);
+  return `Penanggung jawab tugas diubah di tempat lain${now ? ` ${now}` : ""} sejak halaman dibuka. Periksa penanggung jawab terbaru sebelum menyimpan.`;
+};
+
+/**
+ * Pesan SETELAH simpan ditolak karena penanggung jawab berubah sejak dilihat (STALE). Tidak ada data yang diubah dan acuan form sudah
+ * diperbarui. `currentName` hanya boleh diisi bila pelaku masih berhak melihat tugas itu (`undefined`: kalimat umum, tidak membocorkan
+ * data; `null`: tugas kini tanpa penanggung jawab). `choice`: lihat `StaleChoiceOutcome`. `candidateName`: pilihan pengguna yang tidak
+ * lagi sah (keanggotaan dicabut atau peran berubah), disebut bersama alasannya bila choice = "discarded".
+ */
+export const getTaskAssigneeStaleText = (
+  currentName: string | null | undefined,
+  choice: StaleChoiceOutcome,
+  candidateName?: string,
+): string => {
+  const now = assigneeNow(currentName);
+  const head = `Penanggung jawab tugas telah berubah${now ? ` ${now}` : ""}.`;
+  if (choice === "kept") return `${head} Pilihan Anda belum disimpan. Periksa kembali, lalu tekan Simpan untuk menerapkan perubahan.`;
+  if (choice === "same" && currentName) return `Penanggung jawab tugas telah berubah menjadi ${currentName}, sama dengan pilihan Anda. Tidak ada yang perlu disimpan.`;
+  // Tanpa nilai terbaru (pelaku mungkin tidak lagi bisa menggantinya): hanya menyatakan akibatnya, tanpa ajakan memilih lagi.
+  if (currentName === undefined) return `${head} ${NO_CHANGE}`;
+  if (candidateName) {
+    return `${head} ${candidateName} tidak lagi dapat dipilih karena keanggotaan proyek atau perannya berubah. ${NO_CHANGE} Pilih penanggung jawab lain bila Anda masih ingin menggantinya.`;
+  }
+  return `${head} ${NO_CHANGE} Pilih penanggung jawab bila Anda masih ingin menggantinya.`;
+};
+
 /** Alasan penolakan ganti penanggung jawab (lihat `reassignTask` di mock-store.ts). */
 export function getTaskAssigneeFailureText(reason: TaskReassignFailure, ctx: TaskAssigneeFailureContext = {}): string {
-  const current = ctx.currentName ?? TASK_UNASSIGNED.toLowerCase();
   switch (reason) {
     case "FORBIDDEN":
       return `Anda tidak lagi berhak mengganti penanggung jawab tugas ini. ${NO_CHANGE}`;
@@ -426,8 +485,11 @@ export function getTaskAssigneeFailureText(reason: TaskReassignFailure, ctx: Tas
     case "INVALID_ASSIGNEE":
       return `${ctx.candidateName ?? "Pilihan ini"} tidak lagi dapat dipilih sebagai penanggung jawab karena keanggotaan proyek atau perannya berubah. Pilih penanggung jawab lain. ${NO_CHANGE}`;
     case "STALE":
-      return `Penanggung jawab tugas ini sudah berubah menjadi ${current} sejak halaman dibuka. Periksa lagi, lalu pilih dan simpan ulang. ${NO_CHANGE}`;
+      return getTaskAssigneeStaleText(ctx.currentName, "discarded");
     case "ERROR":
-      return `Penanggung jawab belum tersimpan dan tetap ${current}. Coba lagi. ${NO_CHANGE}`;
+      // Tanpa nama (hak lihat hilang, atau memang belum ada penanggung jawab) tidak ada klaim tentang siapa yang "tetap" bertugas.
+      return ctx.currentName
+        ? `Penanggung jawab belum tersimpan dan tetap ${ctx.currentName}. Coba lagi. ${NO_CHANGE}`
+        : `Penanggung jawab belum tersimpan. Coba lagi. ${NO_CHANGE}`;
   }
 }

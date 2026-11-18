@@ -8,6 +8,9 @@
 // berasal dari `getAssigneeCandidates` (Mandor/Anggota Tim anggota proyek; Mandor hanya Anggota Tim). Setiap simpan diperiksa ULANG oleh
 // `reassignTask` di mock-store terhadap state terbaru (tombol yang tampil bukan jaminan). Nama diambil dari relasi User. Penanggung jawab
 // yang terlihat saat form dibuka dibekukan sebagai `expected`: bila sudah berubah, simpan ditolak (STALE) dan tidak menimpa diam-diam.
+// Setelah STALE, `expected` DIPERBARUI ke penanggung jawab terbaru (bukan dibiarkan basi), pilihan pengguna yang masih sah dipertahankan
+// untuk ditinjau, dan pesan penolakan berbeda dari peringatan awal supaya diumumkan pembaca layar; data baru hanya diterapkan lewat Simpan
+// berikutnya (tanpa simpan otomatis). Nama dan kandidat terbaru hanya dibaca bila pelaku masih berhak melihat tugas itu.
 // Pengguna tanpa wewenang hanya melihat nama saat ini (di kartu) dan satu kalimat penjelasan; proyek Arsip dijelaskan oleh catatan Arsip.
 // Representasi UI di atas data mock, BUKAN otorisasi server.
 
@@ -17,19 +20,27 @@ import { CircleCheck, TriangleAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FieldHint, Label } from "@/components/ui/field";
 import { Select } from "@/components/ui/select";
-import { canReassignTask, getAssigneeCandidates, isProjectReadOnly, type Actor } from "@/lib/access";
+import { canReassignTask, canViewTask, getAssigneeCandidates, isProjectReadOnly, type Actor } from "@/lib/access";
 import {
+  getTaskAssigneeDriftText,
   getTaskAssigneeFailureText,
+  getTaskAssigneeStaleText,
   getTaskAssigneeSuccessText,
   ROLE_LABELS,
   TASK_ASSIGNEE_EDIT_TEXT,
+  type StaleChoiceOutcome,
 } from "@/lib/labels";
 import { getMockStoreSnapshot, reassignTask, type MockStoreState, type TaskReassignResult } from "@/lib/mock-store";
 import { getUserName } from "@/lib/project-relations";
 import { simulateLatency } from "@/lib/simulate-latency";
 import type { Task } from "@/types";
 
-type Feedback = { kind: "success" | "error"; text: string };
+/** `staleFor`: penanggung jawab terbaru yang disebut pesan penolakan STALE; pesan itu gugur bila berubah lagi (tidak menyesatkan). */
+type Feedback = { kind: "success" | "error"; text: string; staleFor?: { id: string | undefined } };
+
+/** `null` = tugas tanpa penanggung jawab; `undefined` = ada penanggung jawab tetapi penggunanya tidak ditemukan (tidak diketahui, tanpa klaim). */
+const userNameOrNull = (users: Parameters<typeof getUserName>[0], id: string | undefined): string | null | undefined =>
+  id ? getUserName(users, id) : null;
 
 type TaskAssigneeFieldProps = {
   task: Task;
@@ -81,15 +92,36 @@ function TaskAssigneeField({ task, actor, data }: TaskAssigneeFieldProps) {
   // MENGALAHKAN pesan sukses lama (pesan sukses tidak boleh bertahan setelah datanya berubah di tempat lain).
   const drifted = (task.assigneeId || undefined) !== (expected || undefined);
   const driftNotice: Feedback | null =
-    drifted && canReassign
-      ? { kind: "error", text: getTaskAssigneeFailureText("STALE", { currentName: getUserName(data.users, task.assigneeId) }) }
-      : null;
-  const notice: Feedback | null = feedback?.kind === "error" ? feedback : (driftNotice ?? feedback);
+    drifted && canReassign ? { kind: "error", text: getTaskAssigneeDriftText(userNameOrNull(data.users, task.assigneeId)) } : null;
+  // Pesan penolakan STALE hanya berlaku selama penanggung jawab di store masih yang disebutnya; bila berubah lagi, peringatan awal yang tampil.
+  const liveFeedback: Feedback | null =
+    feedback?.staleFor && (feedback.staleFor.id || undefined) !== (task.assigneeId || undefined) ? null : feedback;
+  const notice: Feedback | null = liveFeedback?.kind === "error" ? liveFeedback : (driftNotice ?? liveFeedback);
 
-  // Pilihan diganti: pesan SUKSES sebelumnya tidak lagi berlaku untuk pilihan baru dan dihapus (pesan galat tetap sampai ada aksi baru).
+  // Pilihan diganti: pesan SUKSES dan pesan penolakan STALE sebelumnya tidak lagi berlaku untuk pilihan baru dan dihapus (galat lain tetap
+  // sampai ada aksi baru). Memilih ulang TIDAK menyamakan acuan: konfirmasi tetap lewat Simpan, dan bila penanggung jawab berubah sejak
+  // dilihat Simpan ditolak (STALE) lebih dulu, baru acuan diperbarui dan pilihan ditinjau ulang. (Tanpa pilihan nyata, form sudah mengikuti
+  // penanggung jawab terbaru lewat `value`.)
   function handleSelect(event: React.ChangeEvent<HTMLSelectElement>) {
     setSelected(event.target.value);
-    setFeedback((previous) => (previous?.kind === "success" ? null : previous));
+    setFeedback((previous) => (previous?.kind === "success" || previous?.staleFor ? null : previous));
+  }
+
+  // Penanggung jawab dan kandidat terbaru untuk teks pesan dan keputusan "pilihan dipertahankan": dibaca dari store HANYA bila pelaku masih
+  // berhak melihat tugas itu saat ini (tidak membocorkan nama baru kepada pelaku yang aksesnya sudah berubah). Tanpa hak lihat: `undefined`.
+  function readLatest(): { assigneeId: string | undefined; name: string | null | undefined; candidateIds: string[] } | undefined {
+    if (!actor) return undefined;
+    const snapshot = getMockStoreSnapshot();
+    const latest = snapshot.tasks.find((t) => t.id === task.id);
+    if (!latest || !canViewTask(actor, latest, snapshot)) return undefined;
+    const latestProject = snapshot.projects.find((p) => p.id === latest.projectId);
+    const latestCandidates =
+      latestProject && canReassignTask(actor, latest, snapshot) ? getAssigneeCandidates(actor, latestProject, snapshot, latest) : [];
+    return {
+      assigneeId: latest.assigneeId || undefined,
+      name: userNameOrNull(snapshot.users, latest.assigneeId),
+      candidateIds: latestCandidates.map((u) => u.id),
+    };
   }
 
   // Formulir dilepas karena wewenang/Arsip berubah saat menyimpan: fokus yang tadinya di tombol dipindah ke pesan agar tidak jatuh ke <body>.
@@ -131,13 +163,33 @@ function TaskAssigneeField({ task, actor, data }: TaskAssigneeFieldProps) {
       });
       return;
     }
-    const latest = snapshot.tasks.find((t) => t.id === task.id);
-    if (result.reason === "STALE") setExpected(latest?.assigneeId);
-    if (result.reason === "STALE" || result.reason === "INVALID_ASSIGNEE") setSelected(null);
+    if (result.reason === "STALE") {
+      // Penanggung jawab sudah berubah sejak dilihat: tidak ada data yang diubah. Acuan diperbarui ke penanggung jawab terbaru (agar Simpan
+      // berikutnya tidak ditolak lagi bila tidak ada perubahan baru; perubahan baru lagi tetap terdeteksi). Pilihan pengguna dipertahankan
+      // bila masih kandidat sah dan berbeda dari penanggung jawab terbaru; selain itu dikosongkan. Diterapkan hanya bila Simpan ditekan lagi.
+      // Tanpa hak lihat: kalimat umum tanpa nama dan tanpa ajakan Simpan.
+      const info = readLatest();
+      if (info) {
+        const choice: StaleChoiceOutcome =
+          target === info.assigneeId ? "same" : !info.candidateIds.includes(target) ? "discarded" : "kept";
+        setExpected(info.assigneeId);
+        setSelected(choice === "kept" ? target : null);
+        setFeedback({
+          kind: "error",
+          text: getTaskAssigneeStaleText(info.name, choice, choice === "discarded" ? getUserName(snapshot.users, target) : undefined),
+          staleFor: { id: info.assigneeId },
+        });
+        return;
+      }
+      setFeedback({ kind: "error", text: getTaskAssigneeStaleText(undefined, "discarded") });
+      return;
+    }
+    if (result.reason === "INVALID_ASSIGNEE") setSelected(null);
+    // Nama penanggung jawab terbaru hanya dipakai pesan ERROR dan hanya bila pelaku masih berhak melihat tugas itu.
     setFeedback({
       kind: "error",
       text: getTaskAssigneeFailureText(result.reason, {
-        currentName: getUserName(snapshot.users, latest?.assigneeId),
+        currentName: result.reason === "ERROR" ? (readLatest()?.name ?? undefined) : undefined,
         candidateName: getUserName(snapshot.users, target),
       }),
     });

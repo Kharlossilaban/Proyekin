@@ -1,0 +1,1003 @@
+{
+  "checks": [
+    {
+      "name": "A budi: boleh mengubah [\"t-001\",\"t-002\",\"t-003\",\"t-004\",\"t-005\",\"t-006\"]; terlihat-tetapi-tidak-berwenang FORBIDDEN, di luar lingkup NOT_FOUND, tanpa mengubah data",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "A siti: boleh mengubah [\"t-001\",\"t-002\",\"t-003\",\"t-004\",\"t-005\",\"t-006\"]; terlihat-tetapi-tidak-berwenang FORBIDDEN, di luar lingkup NOT_FOUND, tanpa mengubah data",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "A rina: boleh mengubah []; terlihat-tetapi-tidak-berwenang FORBIDDEN, di luar lingkup NOT_FOUND, tanpa mengubah data",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "A ahmad: boleh mengubah [\"t-001\",\"t-002\",\"t-004\",\"t-006\"]; terlihat-tetapi-tidak-berwenang FORBIDDEN, di luar lingkup NOT_FOUND, tanpa mengubah data",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "A eko: boleh mengubah [\"t-002\",\"t-003\",\"t-005\",\"t-006\"]; terlihat-tetapi-tidak-berwenang FORBIDDEN, di luar lingkup NOT_FOUND, tanpa mengubah data",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "A dewi: boleh mengubah [\"t-002\",\"t-006\"]; terlihat-tetapi-tidak-berwenang FORBIDDEN, di luar lingkup NOT_FOUND, tanpa mengubah data",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "A Guest ditolak (FORBIDDEN) pada semua tugas, data tidak berubah",
+      "ok": true,
+      "detail": "diharapkan [\"FORBIDDEN\",\"FORBIDDEN\",\"FORBIDDEN\",\"FORBIDDEN\",\"FORBIDDEN\",\"FORBIDDEN\"], hasil [\"FORBIDDEN\",\"FORBIDDEN\",\"FORBIDDEN\",\"FORBIDDEN\",\"FORBIDDEN\",\"FORBIDDEN\"]"
+    },
+    {
+      "name": "A Guest tidak mengubah data (snapshot identik)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A aktor kosong (null/undefined) ditolak (FORBIDDEN)",
+      "ok": true,
+      "detail": "diharapkan [\"FORBIDDEN\",\"FORBIDDEN\"], hasil [\"FORBIDDEN\",\"FORBIDDEN\"]"
+    },
+    {
+      "name": "A aktor kosong tidak mengubah data (snapshot identik)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A Mandor (Ahmad) ditolak pada tugas runtime TANPA penanggung jawab (G1)",
+      "ok": true,
+      "detail": "diharapkan {\"ok\":false,\"reason\":\"FORBIDDEN\"}, hasil {\"ok\":false,\"reason\":\"FORBIDDEN\"}"
+    },
+    {
+      "name": "A Mandor (Ahmad) pada tugas di proyek bukan keanggotaannya (p-003): di luar lingkup → NOT_FOUND (sama dengan ID tidak ada)",
+      "ok": true,
+      "detail": "diharapkan {\"ok\":false,\"reason\":\"NOT_FOUND\"}, hasil {\"ok\":false,\"reason\":\"NOT_FOUND\"}"
+    },
+    {
+      "name": "A Owner boleh mengubah tugas tanpa penanggung jawab",
+      "ok": true,
+      "detail": "diharapkan true, hasil true"
+    },
+    {
+      "name": "A Admin Siti pada tugas di p-003 (tanpa Admin principal): di luar lingkup → NOT_FOUND",
+      "ok": true,
+      "detail": "diharapkan {\"ok\":false,\"reason\":\"NOT_FOUND\"}, hasil {\"ok\":false,\"reason\":\"NOT_FOUND\"}"
+    },
+    {
+      "name": "A semua transisi antar tiga status diizinkan (tanpa aturan transisi): 6 perpindahan berhasil",
+      "ok": true,
+      "detail": "diharapkan [true,true,true,true,true,true], hasil [true,true,true,true,true,true]"
+    },
+    {
+      "name": "A label status dari labels.ts",
+      "ok": true,
+      "detail": "diharapkan [\"Belum Dimulai\",\"Dalam Progres\",\"Selesai\"], hasil [\"Belum Dimulai\",\"Dalam Progres\",\"Selesai\"]"
+    },
+    {
+      "name": "A t-002 IN_PROGRESS→DONE: progres TETAP 60 (DONE tidak otomatis 100%)",
+      "ok": true,
+      "detail": "diharapkan [\"DONE\",60], hasil [\"DONE\",60]"
+    },
+    {
+      "name": "A t-001 DONE→TODO: progres TETAP 100 (TODO tidak otomatis 0%)",
+      "ok": true,
+      "detail": "diharapkan [\"TODO\",100], hasil [\"TODO\",100]"
+    },
+    {
+      "name": "A t-003 TODO→DONE: progres TETAP 0",
+      "ok": true,
+      "detail": "diharapkan [\"DONE\",0], hasil [\"DONE\",0]"
+    },
+    {
+      "name": "A penanggung jawab (assigneeId dan assigneeName) tidak berubah",
+      "ok": true,
+      "detail": "diharapkan [\"u-004\",\"Dewi Lestari\"], hasil [\"u-004\",\"Dewi Lestari\"]"
+    },
+    {
+      "name": "A semua field selain status identik (t-002)",
+      "ok": true,
+      "detail": "diharapkan {\"id\":\"t-002\",\"code\":\"TSK-002\",\"projectId\":\"p-001\",\"title\":\"Pengecekan sistem kelistrikan lama\",\"description\":\"Audit menyeluruh terhadap instalasi kelistrikan existing termasuk MCB, kabel, dan panel.\",\"priority\":\"HIGH\",\"assigneeId\":\"u-004\",\"assigneeName\":\"Dewi Lestari\",\"dueDate\":\"2026-02-28\",\"startDate\":\"2026-02-10\",\"progress\":60}, hasil {\"id\":\"t-002\",\"code\":\"TSK-002\",\"projectId\":\"p-001\",\"title\":\"Pengecekan sistem kelistrikan lama\",\"description\":\"Audit menyeluruh terhadap instalasi kelistrikan existing termasuk MCB, kabel, dan panel.\",\"priority\":\"HIGH\",\"assigneeId\":\"u-004\",\"assigneeName\":\"Dewi Lestari\",\"dueDate\":\"2026-02-28\",\"startDate\":\"2026-02-10\",\"progress\":60}"
+    },
+    {
+      "name": "A tugas lain tidak tersentuh (objek yang sama): t-004, t-005, t-006",
+      "ok": true,
+      "detail": "diharapkan [true,true,true], hasil [true,true,true]"
+    },
+    {
+      "name": "A proyek, anggota, dan pengguna tidak tersentuh",
+      "ok": true,
+      "detail": "diharapkan [true,true,true], hasil [true,true,true]"
+    },
+    {
+      "name": "A seed tidak dimutasi: MOCK_TASKS t-002/t-001/t-003 tetap IN_PROGRESS/DONE/TODO",
+      "ok": true,
+      "detail": "diharapkan [\"IN_PROGRESS\",\"DONE\",\"TODO\"], hasil [\"IN_PROGRESS\",\"DONE\",\"TODO\"]"
+    },
+    {
+      "name": "A array tugas baru dibuat (bukan dimutasi di tempat)",
+      "ok": true,
+      "detail": "diharapkan [true,\"IN_PROGRESS\"], hasil [true,\"IN_PROGRESS\"]"
+    },
+    {
+      "name": "A tugas tidak ada → NOT_FOUND, data tidak berubah",
+      "ok": true,
+      "detail": "diharapkan [{\"ok\":false,\"reason\":\"NOT_FOUND\"},true], hasil [{\"ok\":false,\"reason\":\"NOT_FOUND\"},true]"
+    },
+    {
+      "name": "A proyek Arsip (p-005): Owner ditolak ARCHIVED, data tidak berubah",
+      "ok": true,
+      "detail": "diharapkan [{\"ok\":false,\"reason\":\"ARCHIVED\"},true], hasil [{\"ok\":false,\"reason\":\"ARCHIVED\"},true]"
+    },
+    {
+      "name": "A sebelum Arsip: Owner, Siti, Ahmad, dewi berwenang atas t-002",
+      "ok": true,
+      "detail": "diharapkan [true,true,true,true], hasil [true,true,true,true]"
+    },
+    {
+      "name": "A setelah p-001 menjadi Arsip: keempat pelaku ditolak ARCHIVED (diperiksa ulang di store), data tidak berubah",
+      "ok": true,
+      "detail": "diharapkan [[\"ARCHIVED\",\"ARCHIVED\",\"ARCHIVED\",\"ARCHIVED\"],true], hasil [[\"ARCHIVED\",\"ARCHIVED\",\"ARCHIVED\",\"ARCHIVED\"],true]"
+    },
+    {
+      "name": "A sebelum dicabut: Siti boleh mengubah t-004",
+      "ok": true,
+      "detail": "diharapkan true, hasil true"
+    },
+    {
+      "name": "A Admin principal p-002 dicabut: tugas keluar dari lingkup Siti → NOT_FOUND (bukan membedakan keberadaan), data tidak berubah",
+      "ok": true,
+      "detail": "diharapkan [{\"ok\":false,\"reason\":\"NOT_FOUND\"},true,\"IN_PROGRESS\"], hasil [{\"ok\":false,\"reason\":\"NOT_FOUND\"},true,\"IN_PROGRESS\"]"
+    },
+    {
+      "name": "A p-002 diganti ke Rina: Siti ditolak (NOT_FOUND), Rina boleh",
+      "ok": true,
+      "detail": "diharapkan [\"NOT_FOUND\",true], hasil [\"NOT_FOUND\",true]"
+    },
+    {
+      "name": "A dua pengguna melihat TODO: A menyimpan IN_PROGRESS (berhasil), B menyimpan DONE → STALE",
+      "ok": true,
+      "detail": "diharapkan [true,{\"ok\":false,\"reason\":\"STALE\"}], hasil [true,{\"ok\":false,\"reason\":\"STALE\"}]"
+    },
+    {
+      "name": "A STALE tidak menimpa: status tetap IN_PROGRESS dan snapshot tidak berubah",
+      "ok": true,
+      "detail": "diharapkan [\"IN_PROGRESS\",true], hasil [\"IN_PROGRESS\",true]"
+    },
+    {
+      "name": "A setelah memakai status terbaru sebagai acuan, B berhasil",
+      "ok": true,
+      "detail": "diharapkan [true,\"DONE\"], hasil [true,\"DONE\"]"
+    },
+    {
+      "name": "A kirim ganda (acuan sama): yang pertama berhasil, yang kedua STALE, data tidak berubah lagi",
+      "ok": true,
+      "detail": "diharapkan [true,{\"ok\":false,\"reason\":\"STALE\"},true], hasil [true,{\"ok\":false,\"reason\":\"STALE\"},true]"
+    },
+    {
+      "name": "A status tujuan bukan enum → ERROR, data tidak berubah",
+      "ok": true,
+      "detail": "diharapkan [{\"ok\":false,\"reason\":\"ERROR\"},true], hasil [{\"ok\":false,\"reason\":\"ERROR\"},true]"
+    },
+    {
+      "name": "A status acuan bukan enum → ERROR, data tidak berubah",
+      "ok": true,
+      "detail": "diharapkan [{\"ok\":false,\"reason\":\"ERROR\"},true], hasil [{\"ok\":false,\"reason\":\"ERROR\"},true]"
+    },
+    {
+      "name": "A tidak ada yang berubah (tujuan = status sekarang) → ERROR, data tidak berubah",
+      "ok": true,
+      "detail": "diharapkan [{\"ok\":false,\"reason\":\"ERROR\"},true], hasil [{\"ok\":false,\"reason\":\"ERROR\"},true]"
+    },
+    {
+      "name": "A urutan alasan: pelaku di luar lingkup (Dewi, t-001) dengan acuan salah → NOT_FOUND (bukan STALE, tidak membocorkan status)",
+      "ok": true,
+      "detail": "diharapkan \"NOT_FOUND\", hasil \"NOT_FOUND\""
+    },
+    {
+      "name": "A urutan alasan: Arsip lebih dulu daripada STALE",
+      "ok": true,
+      "detail": "diharapkan \"ARCHIVED\", hasil \"ARCHIVED\""
+    },
+    {
+      "name": "A pelaku bisa melihat tetapi tidak berwenang (Ahmad, t-003) + acuan salah → FORBIDDEN (bukan STALE, status tidak bocor)",
+      "ok": true,
+      "detail": "diharapkan \"FORBIDDEN\", hasil \"FORBIDDEN\""
+    },
+    {
+      "name": "A pelaku yang sama + status tujuan tidak valid → FORBIDDEN (bukan ERROR)",
+      "ok": true,
+      "detail": "diharapkan \"FORBIDDEN\", hasil \"FORBIDDEN\""
+    },
+    {
+      "name": "A pelaku yang sama + tujuan sama dengan status sekarang → FORBIDDEN (bukan ERROR)",
+      "ok": true,
+      "detail": "diharapkan \"FORBIDDEN\", hasil \"FORBIDDEN\""
+    },
+    {
+      "name": "A urutan alasan tidak mengubah data (snapshot identik)",
+      "ok": true,
+      "detail": "diharapkan true, hasil true"
+    },
+    {
+      "name": "A aktor palsu (id tidak ada di store, role OWNER) → FORBIDDEN, pada tugas ada maupun tidak ada",
+      "ok": true,
+      "detail": "diharapkan [\"FORBIDDEN\",\"FORBIDDEN\"], hasil [\"FORBIDDEN\",\"FORBIDDEN\"]"
+    },
+    {
+      "name": "A Guest tanpa akun di store → FORBIDDEN juga pada ID yang tidak ada (tidak membedakan keberadaan)",
+      "ok": true,
+      "detail": "diharapkan \"FORBIDDEN\", hasil \"FORBIDDEN\""
+    },
+    {
+      "name": "A role yang dipalsukan di objek pemanggil tidak dipercaya: Dewi berkedok OWNER di luar lingkup pada t-001 (NOT_FOUND) tetapi tetap berwenang atas t-002 miliknya",
+      "ok": true,
+      "detail": "diharapkan [\"NOT_FOUND\",true], hasil [\"NOT_FOUND\",true]"
+    },
+    {
+      "name": "A tugas di luar lingkup dan ID tidak ada menghasilkan hasil IDENTIK (NOT_FOUND) untuk Dewi, Rina, dan Siti (tidak mengungkap keberadaan)",
+      "ok": true,
+      "detail": "diharapkan [true,true,true,true], hasil [true,true,true,true]"
+    },
+    {
+      "name": "A Guest/aktor tidak valid: hasil FORBIDDEN identik untuk tugas yang ada dan yang tidak ada",
+      "ok": true,
+      "detail": "diharapkan [{\"ok\":false,\"reason\":\"FORBIDDEN\"},{\"ok\":false,\"reason\":\"FORBIDDEN\"},{\"ok\":false,\"reason\":\"FORBIDDEN\"},{\"ok\":false,\"reason\":\"FORBIDDEN\"}], hasil [{\"ok\":false,\"reason\":\"FORBIDDEN\"},{\"ok\":false,\"reason\":\"FORBIDDEN\"},{\"ok\":false,\"reason\":\"FORBIDDEN\"},{\"ok\":false,\"reason\":\"FORBIDDEN\"}]"
+    },
+    {
+      "name": "A Arsip mendahului ERROR (tujuan tidak valid) untuk Owner, dan mendahului FORBIDDEN untuk pelaku yang hanya bisa melihat (Ahmad, t-003)",
+      "ok": true,
+      "detail": "diharapkan [\"ARCHIVED\",\"ARCHIVED\",true], hasil [\"ARCHIVED\",\"ARCHIVED\",true]"
+    },
+    {
+      "name": "A pesan sukses menyebut kode, status baru, dan (simulasi)",
+      "ok": true,
+      "detail": "diharapkan \"Status TSK-003 diubah menjadi Selesai (simulasi).\", hasil \"Status TSK-003 diubah menjadi Selesai (simulasi).\""
+    },
+    {
+      "name": "A semua pesan penolakan (termasuk STALE) menyebut 'Tidak ada data yang diubah' atau akibat data, Bahasa Indonesia, tanpa jargon",
+      "ok": true,
+      "detail": "[\"Anda tidak lagi berhak mengubah status tugas ini. Tidak ada data yang diubah.\",\"Proyek tugas ini sudah berstatus Arsip dan hanya dapat dibaca. Tidak ada data yang diubah.\",\"Tugas ini tidak tersedia. Tidak ada data yang diubah.\",\"Status tugas telah berubah menjadi Dalam Progres. Tidak ada data yang diubah. Pilih status bila Anda masih ingin mengubahnya.\",\"Status belum tersimpan dan tetap Dalam Progres. Coba lagi. Tidak ada data yang diubah.\"]"
+    },
+    {
+      "name": "A pesan STALE (pilihan dipertahankan) menyebut status terbaru SECARA DINAMIS untuk tiap status, 'Pilihan Anda belum disimpan', dan langkah berikutnya (periksa kembali, tekan Simpan)",
+      "ok": true,
+      "detail": "[\"Status tugas telah berubah menjadi Belum Dimulai. Pilihan Anda belum disimpan. Periksa kembali, lalu tekan Simpan untuk menerapkan perubahan.\",\"Status tugas telah berubah menjadi Dalam Progres. Pilihan Anda belum disimpan. Periksa kembali, lalu tekan Simpan untuk menerapkan perubahan.\",\"Status tugas telah berubah menjadi Selesai. Pilihan Anda belum disimpan. Periksa kembali, lalu tekan Simpan untuk menerapkan perubahan.\"]"
+    },
+    {
+      "name": "A pesan STALE memakai contoh teks Owner persis untuk Selesai: 'Status tugas telah berubah menjadi Selesai. Pilihan Anda belum disimpan. Periksa kembali, lalu tekan Simpan untuk menerapkan perubahan.'",
+      "ok": true,
+      "detail": "Status tugas telah berubah menjadi Selesai. Pilihan Anda belum disimpan. Periksa kembali, lalu tekan Simpan untuk menerapkan perubahan."
+    },
+    {
+      "name": "A peringatan awal (drift) menyebut status terbaru dinamis dan BERBEDA dari pesan STALE untuk setiap status dan varian (isi wilayah role=status berubah, jadi diumumkan)",
+      "ok": true,
+      "detail": "[\"Status tugas diubah di tempat lain menjadi Belum Dimulai sejak halaman dibuka. Periksa status terbaru sebelum menyimpan.\",\"Status tugas diubah di tempat lain menjadi Dalam Progres sejak halaman dibuka. Periksa status terbaru sebelum menyimpan.\",\"Status tugas diubah di tempat lain menjadi Selesai sejak halaman dibuka. Periksa status terbaru sebelum menyimpan.\"]"
+    },
+    {
+      "name": "A varian 'sama' (pilihan sudah sama dengan status terbaru) menyebut nilai dinamis, tidak menyiratkan gagal, dan tidak menyuruh menekan Simpan",
+      "ok": true,
+      "detail": "[\"Status tugas telah berubah menjadi Belum Dimulai, sama dengan pilihan Anda. Tidak ada yang perlu disimpan.\",\"Status tugas telah berubah menjadi Dalam Progres, sama dengan pilihan Anda. Tidak ada yang perlu disimpan.\",\"Status tugas telah berubah menjadi Selesai, sama dengan pilihan Anda. Tidak ada yang perlu disimpan.\"]"
+    },
+    {
+      "name": "A varian 'tidak berlaku' (pilihan tidak dipertahankan) menyebut nilai dinamis, 'Tidak ada data yang diubah.', dan tidak menyuruh menekan Simpan atau menyatakan pilihan 'belum disimpan'",
+      "ok": true,
+      "detail": "[\"Status tugas telah berubah menjadi Belum Dimulai. Tidak ada data yang diubah. Pilih status bila Anda masih ingin mengubahnya.\",\"Status tugas telah berubah menjadi Dalam Progres. Tidak ada data yang diubah. Pilih status bila Anda masih ingin mengubahnya.\",\"Status tugas telah berubah menjadi Selesai. Tidak ada data yang diubah. Pilih status bila Anda masih ingin mengubahnya.\"]"
+    },
+    {
+      "name": "A getTaskStatusFailureText('STALE') memakai varian 'tidak berlaku' (tetap menyebut 'Tidak ada data yang diubah.', bukan lagi 'pilih dan simpan ulang')",
+      "ok": true,
+      "detail": "Status tugas telah berubah menjadi Dalam Progres. Tidak ada data yang diubah. Pilih status bila Anda masih ingin mengubahnya."
+    },
+    {
+      "name": "A STALE tanpa hak lihat (tanpa nilai) memakai kalimat umum untuk semua varian: tidak menyebut satu pun nama status (tidak membocorkan nilai baru)",
+      "ok": true,
+      "detail": "[\"Status tugas telah berubah. Pilihan Anda belum disimpan. Periksa kembali, lalu tekan Simpan untuk menerapkan perubahan.\",\"Status tugas telah berubah. Tidak ada data yang diubah. Pilih status bila Anda masih ingin mengubahnya.\",\"Status tugas telah berubah. Tidak ada data yang diubah. Pilih status bila Anda masih ingin mengubahnya.\"]"
+    },
+    {
+      "name": "A sumber: kontrol memakai canChangeTaskStatus (access.ts) dan changeTaskStatus (store); tanpa salinan aturan role",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A sumber: Select hanya mengubah pilihan lokal lewat handleSelect (tanpa simpan otomatis); changeTaskStatus dipanggil tepat sekali, di handleSubmit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A sumber: tombol simpan eksplisit (type=submit) di dalam <form onSubmit>, pencegahan kirim ganda (busyRef + loading)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A sumber: memakai Select, Label, Button existing (tanpa <select>/<button> mentah) dan role=\"status\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A sumber: progres tidak diedit — tanpa input/slider/field progres di kontrol, dan tanpa penulisan progres di store",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A sumber: label dari labels.ts (tanpa teks status/pesan literal di komponen)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A sumber (M1): setelah STALE acuan diperbarui (setExpected ke status terbaru), hasil pilihan dibedakan (choice kept/same/discarded), status terbaru dibaca hanya lewat canViewTask, peringatan awal memakai getTaskStatusDriftText, dan pesan penolakan STALE bukan lagi teks peringatan",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A sumber (M1): store hanya dibaca untuk status terbaru lewat readLatestStatus (satu pembacaan, dijaga canViewTask) dan hanya untuk STALE dan ERROR — bukan untuk FORBIDDEN/ARCHIVED/NOT_FOUND (tanpa nilai baru bagi pelaku yang aksesnya berubah)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A sumber (M1): memilih ulang TIDAK menyamakan acuan (handleSelect tanpa setExpected: tidak ada penimpaan tanpa penolakan STALE), pilihan yang tidak disentuh diselaraskan pasif (pristine), dan pesan STALE lama gugur bila nilai berubah lagi (staleFor) — tanpa simpan otomatis (changeTaskStatus tetap hanya di handleSubmit)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A sumber: tanpa warna mentah di komponen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A sumber: store.changeTaskStatus memakai gerbang bersama (resolveTaskActor/findVisibleTask → canAccessSection + canViewTask) dan canChangeTaskStatus (access.ts), tanpa .role dan tanpa penyimpanan permanen atau jaringan",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A sumber: store.changeTaskStatus hanya menulis field status ({ ...task, status: nextStatus }) dan tidak menyentuh store lain",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A fungsi store lain tidak diubah: baris yang dihapus dari mock-store.ts hanya bagian import (selebihnya hanya penambahan)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "A access.ts, model Task (types/index.ts), dan seed (mock.ts) tidak diubah sejak d8c51e3 (diff kosong)",
+      "ok": true,
+      "detail": "exit 0"
+    },
+    {
+      "name": "A hook uji development (yang sudah ada) hanya ditambah changeTaskStatus, tetap dijaga NODE_ENV development",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A tidak ada route baru sejak d8c51e3 (tanpa route debug publik)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A tidak ada role/persona di luar lima role resmi ('Tukang', 'Project Manager') di komponen, label baru, dan skrip ini",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi 1280: /tugas/t-003 ditemukan",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B hook uji development yang sudah ada menyediakan changeTaskStatus (hanya development)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi: kontrol ubah status tampil (label 'Ubah status', pilihan Belum Dimulai/Dalam Progres/Selesai, nilai awal = status sekarang)",
+      "ok": true,
+      "detail": "[{\"value\":\"TODO\",\"options\":[\"Belum Dimulai\",\"Dalam Progres\",\"Selesai\"],\"disabled\":false,\"label\":\"Ubah status\",\"describedBy\":true,\"font\":16,\"x\":301,\"y\":438,\"w\":288,\"h\":44,\"right\":589},\"Belum Dimulai\"]"
+    },
+    {
+      "name": "B budi: tombol 'Simpan status' (type submit) nonaktif selagi tidak ada perubahan; petunjuk 'baru disimpan setelah Simpan status' tampil",
+      "ok": true,
+      "detail": "[{\"text\":\"Simpan status\",\"disabled\":true,\"busy\":null,\"type\":\"submit\",\"x\":601,\"y\":438,\"w\":142,\"h\":44,\"right\":743},\"Perubahan baru disimpan setelah Anda memilih Simpan status.\"]"
+    },
+    {
+      "name": "B budi: wilayah feedback role=status ada (kosong) sebelum aksi",
+      "ok": true,
+      "detail": "{\"role\":\"status\",\"text\":\"\",\"kind\":null}"
+    },
+    {
+      "name": "B budi: progres hanya tampil (0% berlabel data demo), tanpa input/slider di kartu",
+      "ok": true,
+      "detail": "[\"0\",\"Progres TSK-003 (data demo)\",0]"
+    },
+    {
+      "name": "B budi: memilih 'Selesai' TIDAK menyimpan otomatis (badge tetap Belum Dimulai, store tetap TODO, tanpa pesan), tombol aktif",
+      "ok": true,
+      "detail": "[\"Belum Dimulai\",\"TODO\",false]"
+    },
+    {
+      "name": "B budi: saat menyimpan — tombol sibuk ('Menyimpan status', aria-busy) dan pilihan nonaktif; status belum berubah",
+      "ok": true,
+      "detail": "[{\"text\":\"Menyimpan status Sedang memproses\",\"disabled\":false,\"busy\":\"true\",\"type\":\"submit\",\"x\":601,\"y\":438,\"w\":196,\"h\":44,\"right\":797},true,\"Belum Dimulai\"]"
+    },
+    {
+      "name": "B budi: sukses — pesan role=status 'Status TSK-003 diubah menjadi Selesai (simulasi).', badge Selesai, store DONE",
+      "ok": true,
+      "detail": "[{\"role\":\"status\",\"text\":\"Status TSK-003 diubah menjadi Selesai (simulasi).\",\"kind\":\"success\"},\"Selesai\",\"DONE\"]"
+    },
+    {
+      "name": "B budi: progres TETAP 0% setelah DONE (tidak otomatis 100%); penanggung jawab tetap Eko Prasetyo; hanya status yang berubah di store",
+      "ok": true,
+      "detail": "[\"0\",\"Eko Prasetyo\",{\"id\":\"t-003\",\"code\":\"TSK-003\",\"projectId\":\"p-001\",\"title\":\"Pembersihan material sisa pembongkaran\",\"description\":\"Mengangkut dan membuang sisa material pembongkaran ke TPA resmi.\",\"status\":\"DONE\",\"priority\":\"MEDIUM\",\"assigneeId\":\"u-005\",\"assigneeName\":\"Eko Prasetyo\",\"dueDate\":\"2026-03-05\",\"startDate\":\"2026-03-02\",\"progress\":0}]"
+    },
+    {
+      "name": "B budi: setelah sukses pilihan = status baru, tombol kembali nonaktif, form dapat dipakai lagi (tidak terkunci)",
+      "ok": true,
+      "detail": "[{\"value\":\"DONE\",\"options\":[\"Belum Dimulai\",\"Dalam Progres\",\"Selesai\"],\"disabled\":false,\"label\":\"Ubah status\",\"describedBy\":true,\"font\":16,\"x\":301,\"y\":438,\"w\":288,\"h\":44,\"right\":589},{\"text\":\"Simpan status\",\"disabled\":true,\"busy\":null,\"type\":\"submit\",\"x\":601,\"y\":438,\"w\":142,\"h\":44,\"right\":743}]"
+    },
+    {
+      "name": "overflow halaman: budi t-003 sukses 1280",
+      "ok": true,
+      "detail": "1280 <= 1280"
+    },
+    {
+      "name": "axe 0 pelanggaran: budi t-003 sukses 1280",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi: memilih ulang menghapus pesan SUKSES sebelumnya (tidak menyesatkan); status tetap Selesai sampai disimpan",
+      "ok": true,
+      "detail": "[{\"role\":\"status\",\"text\":\"\",\"kind\":null},\"Selesai\",\"TODO\"]"
+    },
+    {
+      "name": "B budi: /tugas/t-001 (Selesai, 100%) ditemukan",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi: t-001 Selesai→Belum Dimulai: progres TETAP 100% (TODO tidak otomatis 0%)",
+      "ok": true,
+      "detail": "[\"Belum Dimulai\",\"100\",{\"id\":\"t-001\",\"code\":\"TSK-001\",\"projectId\":\"p-001\",\"title\":\"Pembongkaran dinding partisi lantai 1\",\"description\":\"Lakukan pembongkaran seluruh dinding partisi ruang meeting dan ruang kerja di lantai 1.\",\"status\":\"TODO\",\"priority\":\"HIGH\",\"assigneeId\":\"u-003\",\"assigneeName\":\"Ahmad Rizal\",\"dueDate\":\"2026-02-15\",\"startDate\":\"2026-02-01\",\"progress\":100}]"
+    },
+    {
+      "name": "B budi: /tugas/t-005 ditemukan (kirim ganda)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi: memilih 'Dalam Progres' pada t-005",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi: dokumen t-005 tidak dimuat ulang di tengah langkah",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi: kirim ganda (3 klik cepat) — hanya satu penyimpanan: pesan akhir tetap sukses (bukan STALE), status Dalam Progres",
+      "ok": true,
+      "detail": "[{\"role\":\"status\",\"text\":\"Status TSK-005 diubah menjadi Dalam Progres (simulasi).\",\"kind\":\"success\"},\"IN_PROGRESS\"]"
+    },
+    {
+      "name": "B budi: t-003 kembali ke seed (Belum Dimulai) di dokumen baru",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi: status berubah di luar form → badge Dalam Progres dan PERINGATAN AWAL tampil di wilayah status (teks 'diubah di tempat lain')",
+      "ok": true,
+      "detail": "[\"Dalam Progres\",{\"role\":\"status\",\"text\":\"Status tugas diubah di tempat lain menjadi Dalam Progres sejak halaman dibuka. Periksa status terbaru sebelum menyimpan.\",\"kind\":\"error\"}]"
+    },
+    {
+      "name": "B budi: pilihan lama yang belum disentuh diselaraskan pasif ke status terbaru (pilihan menampilkan Dalam Progres) dan tombol Simpan nonaktif — tidak ada Simpan yang mengembalikan perubahan pengguna lain, tanpa putaran penolakan sia-sia",
+      "ok": true,
+      "detail": "[\"IN_PROGRESS\",true]"
+    },
+    {
+      "name": "axe 0 pelanggaran: budi t-003 peringatan awal 1280",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi: memilih Selesai SETELAH melihat peringatan TIDAK menyamakan acuan dan TIDAK menyimpan otomatis: peringatan awal tetap tampil, store tetap Dalam Progres, tombol Simpan aktif",
+      "ok": true,
+      "detail": "[{\"role\":\"status\",\"text\":\"Status tugas diubah di tempat lain menjadi Dalam Progres sejak halaman dibuka. Periksa status terbaru sebelum menyimpan.\",\"kind\":\"error\"},\"IN_PROGRESS\",\"DONE\",false]"
+    },
+    {
+      "name": "B M1 percobaan pertama: simpan Selesai ditolak STALE tanpa mutasi — store tetap Dalam Progres (bukan Selesai), progres 0%, penanggung jawab tetap Eko",
+      "ok": true,
+      "detail": "{\"id\":\"t-003\",\"code\":\"TSK-003\",\"projectId\":\"p-001\",\"title\":\"Pembersihan material sisa pembongkaran\",\"description\":\"Mengangkut dan membuang sisa material pembongkaran ke TPA resmi.\",\"status\":\"IN_PROGRESS\",\"priority\":\"MEDIUM\",\"assigneeId\":\"u-005\",\"assigneeName\":\"Eko Prasetyo\",\"dueDate\":\"2026-03-05\",\"startDate\":\"2026-03-02\",\"progress\":0}"
+    },
+    {
+      "name": "B M1: UI memperoleh status aktual terbaru (badge Dalam Progres), pilihan pengguna (Selesai) DIPERTAHANKAN untuk ditinjau, tombol Simpan aktif — tidak ada simpan otomatis",
+      "ok": true,
+      "detail": "[\"Dalam Progres\",\"DONE\",false]"
+    },
+    {
+      "name": "B M1: pesan STALE memakai teks Owner dengan nilai dinamis dan menyatakan pilihan belum disimpan",
+      "ok": true,
+      "detail": "{\"role\":\"status\",\"text\":\"Status tugas telah berubah menjadi Dalam Progres. Pilihan Anda belum disimpan. Periksa kembali, lalu tekan Simpan untuk menerapkan perubahan.\",\"kind\":\"error\"}"
+    },
+    {
+      "name": "B M1 aksesibilitas: wilayah role=status tunggal tetap ada, teksnya BERUBAH dari peringatan awal ke pesan STALE (dua teks berbeda berurutan) sehingga diumumkan; tidak hanya warna (ikon dekoratif aria-hidden + teks)",
+      "ok": true,
+      "detail": "[{\"role\":\"status\",\"ariaLive\":null,\"count\":1,\"hasIcon\":true,\"iconHidden\":\"true\",\"kind\":\"error\"},[\"Status tugas diubah di tempat lain menjadi Dalam Progres sejak halaman dibuka. Periksa status terbaru sebelum menyimpan.\",\"Status tugas telah berubah menjadi Dalam Progres. Pilihan Anda belum disimpan. Periksa kembali, lalu tekan Simpan untuk menerapkan perubahan.\"]]"
+    },
+    {
+      "name": "B M1 aksesibilitas: fokus tidak hilang — tetap di tombol 'Simpan status' (tidak jatuh ke <body>)",
+      "ok": true,
+      "detail": "[\"save-task-status\",\"BUTTON\"]"
+    },
+    {
+      "name": "axe 0 pelanggaran: budi t-003 stale ditolak 1280",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B M1: setelah meninjau, Simpan berikutnya BERHASIL (acuan sudah diperbarui; tidak ditolak lagi): Selesai, store Selesai, progres tetap 0%",
+      "ok": true,
+      "detail": "[{\"role\":\"status\",\"text\":\"Status TSK-003 diubah menjadi Selesai (simulasi).\",\"kind\":\"success\"},\"DONE\",0]"
+    },
+    {
+      "name": "B M1 perubahan di tengah simpan: ditolak STALE tanpa mutasi (store tetap Dalam Progres, bukan Selesai), pilihan Selesai dipertahankan, pesan Owner dengan nilai dinamis, fokus tetap di tombol",
+      "ok": true,
+      "detail": "[\"IN_PROGRESS\",\"DONE\",\"Status tugas telah berubah menjadi Dalam Progres. Pilihan Anda belum disimpan. Periksa kembali, lalu tekan Simpan untuk menerapkan perubahan.\",\"save-task-status\"]"
+    },
+    {
+      "name": "B M1 aksesibilitas: urutan wilayah status [peringatan awal, pesan STALE] tanpa teks ganda (perubahan isi diumumkan)",
+      "ok": true,
+      "detail": "[\"Status tugas diubah di tempat lain menjadi Dalam Progres sejak halaman dibuka. Periksa status terbaru sebelum menyimpan.\",\"Status tugas telah berubah menjadi Dalam Progres. Pilihan Anda belum disimpan. Periksa kembali, lalu tekan Simpan untuk menerapkan perubahan.\"]"
+    },
+    {
+      "name": "B M1: simpan berikutnya berhasil (Selesai)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B M1: bila status berubah LAGI (Selesai → Belum Dimulai) STALE terdeteksi kembali: store tetap Belum Dimulai (tidak tertimpa), pilihan Dalam Progres dipertahankan, pesan memakai nilai terbaru",
+      "ok": true,
+      "detail": "[{\"role\":\"status\",\"text\":\"Status tugas telah berubah menjadi Belum Dimulai. Pilihan Anda belum disimpan. Periksa kembali, lalu tekan Simpan untuk menerapkan perubahan.\",\"kind\":\"error\"},\"IN_PROGRESS\",\"TODO\"]"
+    },
+    {
+      "name": "B M1: setelah ditinjau lagi, simpan berhasil (Dalam Progres) — perlindungan konkurensi berjalan di setiap putaran",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B M1: pengguna lain sudah menyimpan Selesai (sama dengan pilihan) → pesan 'Status tugas telah berubah menjadi Selesai, sama dengan pilihan Anda. Tidak ada yang perlu disimpan.'; tombol nonaktif; store Selesai tanpa penyimpanan ganda",
+      "ok": true,
+      "detail": "[\"Status tugas telah berubah menjadi Selesai, sama dengan pilihan Anda. Tidak ada yang perlu disimpan.\",\"DONE\",true,\"DONE\"]"
+    },
+    {
+      "name": "B M1: pesan STALE (Dalam Progres) tampil lebih dulu",
+      "ok": true,
+      "detail": "{\"role\":\"status\",\"text\":\"Status tugas telah berubah menjadi Dalam Progres. Pilihan Anda belum disimpan. Periksa kembali, lalu tekan Simpan untuk menerapkan perubahan.\",\"kind\":\"error\"}"
+    },
+    {
+      "name": "B M1: status berubah lagi (Belum Dimulai) → pesan STALE lama gugur (tidak menyebut Dalam Progres lagi), wilayah status kini memuat peringatan awal dengan nilai terbaru",
+      "ok": true,
+      "detail": "[{\"role\":\"status\",\"text\":\"Status tugas diubah di tempat lain menjadi Belum Dimulai sejak halaman dibuka. Periksa status terbaru sebelum menyimpan.\",\"kind\":\"error\"},\"Belum Dimulai\"]"
+    },
+    {
+      "name": "B budi: sukses menyimpan Dalam Progres pada t-005 (dokumen baru)",
+      "ok": true,
+      "detail": "{\"role\":\"status\",\"text\":\"Status TSK-005 diubah menjadi Dalam Progres (simulasi).\",\"kind\":\"success\"}"
+    },
+    {
+      "name": "B budi: setelah sukses, status diubah di tempat lain → peringatan STALE MENGGANTIKAN pesan sukses lama (tidak bertahan), badge Selesai",
+      "ok": true,
+      "detail": "[{\"role\":\"status\",\"text\":\"Status tugas diubah di tempat lain menjadi Selesai sejak halaman dibuka. Periksa status terbaru sebelum menyimpan.\",\"kind\":\"error\"},\"Selesai\"]"
+    },
+    {
+      "name": "B M1 otorisasi: Dewi kehilangan akses SAAT menyimpan di tengah perubahan status → halaman not-found dan status TIDAK diubah olehnya (store tetap Dalam Progres hasil pengguna lain, bukan Selesai)",
+      "ok": true,
+      "detail": "[\"not-found\",\"IN_PROGRESS\",\"u-003\"]"
+    },
+    {
+      "name": "B M1 tanpa kebocoran: halaman tidak menampilkan status terbaru, pesan STALE, nama penanggung jawab baru, atau judul tugas kepada Dewi",
+      "ok": true,
+      "detail": "\"Langsung ke konten\\nTugas\\nProyek\\nDokumen\\nD\\n\\nDewi Lestari\\n\\nAnggota Tim\\n\\nKeluar\\nTugas tidak ditemukan\\n\\nTugas ini tidak ada, di luar lingkup akses Anda, atau data demo yang dibuat selama sesi ini hilang karena halaman dimuat ulang. Kembali ke daftar tugas untuk melihat tugas Anda.\\n\\nKembali ke daftar tug\""
+    },
+    {
+      "name": "B siti 1280: Admin principal p-002 melihat kontrol pada t-004",
+      "ok": true,
+      "detail": "[\"IN_PROGRESS\",\"Dalam Progres\"]"
+    },
+    {
+      "name": "B siti: menyimpan t-004 → Selesai (sukses, progres tetap 35%)",
+      "ok": true,
+      "detail": "[{\"role\":\"status\",\"text\":\"Status TSK-004 diubah menjadi Selesai (simulasi).\",\"kind\":\"success\"},\"35\"]"
+    },
+    {
+      "name": "B ahmad (Mandor): tugas miliknya t-001 → kontrol tampil",
+      "ok": true,
+      "detail": "[\"select\",\"button\"]"
+    },
+    {
+      "name": "B ahmad: tugas Anggota Tim (t-002, Dewi) di proyek yang sama → kontrol tampil",
+      "ok": true,
+      "detail": "[\"IN_PROGRESS\",\"Dewi Lestari\"]"
+    },
+    {
+      "name": "B ahmad: menyimpan t-002 (milik Anggota Tim) → Selesai, progres tetap 60%, penanggung jawab tetap Dewi Lestari",
+      "ok": true,
+      "detail": "[{\"role\":\"status\",\"text\":\"Status TSK-002 diubah menjadi Selesai (simulasi).\",\"kind\":\"success\"},\"60\",\"Dewi Lestari\"]"
+    },
+    {
+      "name": "B ahmad: tugas Mandor lain (t-003, Eko) hanya dapat DILIHAT — tanpa select dan tombol simpan",
+      "ok": true,
+      "detail": "[null,null]"
+    },
+    {
+      "name": "B ahmad: t-003 menampilkan 'Anda hanya dapat melihat status tugas ini.' dan tidak ada kontrol apa pun (button/select/input)",
+      "ok": true,
+      "detail": "[\"Anda hanya dapat melihat status tugas ini.\",\"Belum Dimulai\",[]]"
+    },
+    {
+      "name": "axe 0 pelanggaran: ahmad t-003 read-only 1280",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B dewi (Anggota Tim): tugas miliknya t-002 → kontrol tampil",
+      "ok": true,
+      "detail": "[\"select\",\"button\"]"
+    },
+    {
+      "name": "B dewi: menyimpan t-002 → Belum Dimulai (sukses, progres tetap 60%)",
+      "ok": true,
+      "detail": "[{\"role\":\"status\",\"text\":\"Status TSK-002 diubah menjadi Belum Dimulai (simulasi).\",\"kind\":\"success\"},\"60\"]"
+    },
+    {
+      "name": "B dewi: tugas pengguna lain (t-001) tidak dapat dibuka (not-found), jadi tidak ada kontrol untuknya",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi: tugas runtime di proyek Arsip terbuka",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi: proyek Arsip — tanpa kontrol ubah (read-only), catatan Arsip tampil, status Dalam Progres tampil",
+      "ok": true,
+      "detail": "[false,[],\"Proyek berstatus Arsip bersifat hanya baca.\"]"
+    },
+    {
+      "name": "B budi: mutasi langsung ke store pada proyek Arsip ditolak (ARCHIVED) dan status tetap Dalam Progres (bukan hanya tombol disembunyikan)",
+      "ok": true,
+      "detail": "[{\"ok\":false,\"reason\":\"ARCHIVED\"},\"IN_PROGRESS\"]"
+    },
+    {
+      "name": "B siti: Admin principal p-002 dicabut tepat saat menyimpan → halaman beralih ke not-found (akses hilang) dan status t-004 TIDAK berubah (tetap Dalam Progres)",
+      "ok": true,
+      "detail": "[\"not-found\",\"IN_PROGRESS\"]"
+    },
+    {
+      "name": "B budi: proyek menjadi Arsip tepat saat menyimpan → ditolak dengan pesan Arsip, status t-003 TIDAK berubah (tetap Belum Dimulai)",
+      "ok": true,
+      "detail": "[{\"role\":\"status\",\"text\":\"Proyek tugas ini sudah berstatus Arsip dan hanya dapat dibaca. Tidak ada data yang diubah.\",\"kind\":\"error\"},\"TODO\"]"
+    },
+    {
+      "name": "B budi: setelah Arsip kontrol hilang (read-only) dan catatan Arsip tampil; pesan penolakan tetap terbaca",
+      "ok": true,
+      "detail": "[[],\"Proyek berstatus Arsip bersifat hanya baca.\"]"
+    },
+    {
+      "name": "B budi: formulir dilepas setelah ditolak → fokus dipindah ke wilayah pesan (tidak jatuh ke <body>)",
+      "ok": true,
+      "detail": "[\"task-status-feedback\",\"DIV\"]"
+    },
+    {
+      "name": "B keyboard: ArrowDown pada select memilih status berikutnya (Dalam Progres) tanpa menyimpan",
+      "ok": true,
+      "detail": "[\"IN_PROGRESS\",\"Belum Dimulai\",\"SELECT\"]"
+    },
+    {
+      "name": "B keyboard: Tab memindahkan fokus ke tombol 'Simpan status'",
+      "ok": true,
+      "detail": "\"save-task-status\""
+    },
+    {
+      "name": "B keyboard: Enter pada tombol menyimpan; pesan sukses tampil; fokus TETAP di tombol (tidak jatuh ke <body>)",
+      "ok": true,
+      "detail": "[\"Dalam Progres\",\"save-task-status\",\"BUTTON\"]"
+    },
+    {
+      "name": "B keyboard: formulir dikirim saat pilihan fokus → fokus pindah ke tombol (sibuk), tidak jatuh ke <body>",
+      "ok": true,
+      "detail": "[\"save-task-status\",\"BUTTON\",\"true\"]"
+    },
+    {
+      "name": "B keyboard: setelah selesai, fokus tetap di tombol 'Simpan status'",
+      "ok": true,
+      "detail": "[\"Dalam Progres\",\"save-task-status\"]"
+    },
+    {
+      "name": "B ahmad 768: kontrol tampil di dalam kartu, tanpa overflow",
+      "ok": true,
+      "detail": "[{\"value\":\"IN_PROGRESS\",\"options\":[\"Belum Dimulai\",\"Dalam Progres\",\"Selesai\"],\"disabled\":false,\"label\":\"Ubah status\",\"describedBy\":true,\"font\":16,\"x\":37,\"y\":485,\"w\":694,\"h\":44,\"right\":731},{\"text\":\"Simpan status\",\"disabled\":true,\"busy\":null,\"type\":\"submit\",\"x\":37,\"y\":541,\"w\":694,\"h\":44,\"right\":731}]"
+    },
+    {
+      "name": "overflow halaman: ahmad t-002 768",
+      "ok": true,
+      "detail": "768 <= 768"
+    },
+    {
+      "name": "axe 0 pelanggaran: ahmad t-002 768",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B dewi 375: emulasi sentuh aktif",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B dewi 375: pilihan dan tombol tertumpuk (tombol di bawah pilihan), tinggi >= 44px, font pilihan >= 16px, di dalam viewport",
+      "ok": true,
+      "detail": "[{\"value\":\"TODO\",\"options\":[\"Belum Dimulai\",\"Dalam Progres\",\"Selesai\"],\"disabled\":false,\"label\":\"Ubah status\",\"describedBy\":true,\"font\":16,\"x\":37,\"y\":625,\"w\":301,\"h\":44,\"right\":338},{\"text\":\"Simpan status\",\"disabled\":true,\"busy\":null,\"type\":\"submit\",\"x\":37,\"y\":681,\"w\":301,\"h\":44,\"right\":338}]"
+    },
+    {
+      "name": "overflow halaman: dewi t-006 375",
+      "ok": true,
+      "detail": "375 <= 375"
+    },
+    {
+      "name": "axe 0 pelanggaran: dewi t-006 375",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B dewi 375: ketuk 'Simpan status' menyimpan (sukses 'Status TSK-006 diubah menjadi Selesai (simulasi).'), progres tetap 0%",
+      "ok": true,
+      "detail": "[{\"role\":\"status\",\"text\":\"Status TSK-006 diubah menjadi Selesai (simulasi).\",\"kind\":\"success\"},\"0\"]"
+    },
+    {
+      "name": "axe 0 pelanggaran: dewi t-006 sukses 375",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B ahmad 375: tugas Mandor lain (t-005) read-only — kalimat penjelasan tampil, tanpa kontrol",
+      "ok": true,
+      "detail": "[\"Anda hanya dapat melihat status tugas ini.\",[]]"
+    },
+    {
+      "name": "overflow halaman: ahmad t-005 read-only 375",
+      "ok": true,
+      "detail": "375 <= 375"
+    },
+    {
+      "name": "axe 0 pelanggaran: ahmad t-005 read-only 375",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B budi: /tugas/t-003 ditemukan (galat tak terduga)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B galat tak terduga: pesan galat tampil (role=status) — 'Status belum tersimpan dan tetap Belum Dimulai. Coba lagi. Tidak ada data yang diubah.'",
+      "ok": true,
+      "detail": "{\"role\":\"status\",\"text\":\"Status belum tersimpan dan tetap Belum Dimulai. Coba lagi. Tidak ada data yang diubah.\",\"kind\":\"error\"}"
+    },
+    {
+      "name": "B galat tak terduga: status sebelumnya tidak berubah (store tetap TODO, badge Belum Dimulai)",
+      "ok": true,
+      "detail": "[\"TODO\",\"Belum Dimulai\"]"
+    },
+    {
+      "name": "B galat tak terduga: loading SELALU dilepas — tombol tidak sibuk (tanpa aria-busy), tidak macet nonaktif (pilihan Selesai ≠ Belum Dimulai), pilihan tidak terkunci",
+      "ok": true,
+      "detail": "[{\"text\":\"Simpan status\",\"disabled\":false,\"busy\":null,\"type\":\"submit\",\"x\":37,\"y\":713,\"w\":301,\"h\":44,\"right\":338},{\"value\":\"DONE\",\"options\":[\"Belum Dimulai\",\"Dalam Progres\",\"Selesai\"],\"disabled\":false,\"label\":\"Ubah status\",\"describedBy\":true,\"font\":16,\"x\":37,\"y\":657,\"w\":301,\"h\":44,\"right\":338}]"
+    },
+    {
+      "name": "B galat tak terduga: setelah galat, simpan berikutnya berhasil (tidak macet): Selesai, store DONE",
+      "ok": true,
+      "detail": "[{\"role\":\"status\",\"text\":\"Status TSK-003 diubah menjadi Selesai (simulasi).\",\"kind\":\"success\"},\"Selesai\",\"DONE\"]"
+    }
+  ],
+  "measurements": {
+    "budi t-003 awal": {
+      "id": "t-003",
+      "hasEditor": true,
+      "select": {
+        "value": "TODO",
+        "options": [
+          "Belum Dimulai",
+          "Dalam Progres",
+          "Selesai"
+        ],
+        "disabled": false,
+        "label": "Ubah status",
+        "describedBy": true,
+        "font": 16,
+        "x": 301,
+        "y": 438,
+        "w": 288,
+        "h": 44,
+        "right": 589
+      },
+      "button": {
+        "text": "Simpan status",
+        "disabled": true,
+        "busy": null,
+        "type": "submit",
+        "x": 601,
+        "y": 438,
+        "w": 142,
+        "h": 44,
+        "right": 743
+      },
+      "feedback": {
+        "role": "status",
+        "text": "",
+        "kind": null
+      },
+      "hint": "Perubahan baru disimpan setelah Anda memilih Simpan status.",
+      "viewOnly": null,
+      "status": "Belum Dimulai",
+      "progress": "0",
+      "progressLabel": "Progres TSK-003 (data demo)",
+      "assignee": "Eko Prasetyo",
+      "controls": [
+        "select",
+        "button",
+        "select",
+        "button"
+      ],
+      "progressInputs": 0,
+      "archivedNote": null,
+      "activeAction": null,
+      "activeSlot": null,
+      "activeTag": "BODY"
+    },
+    "budi t-003 sukses": {
+      "id": "t-003",
+      "hasEditor": true,
+      "select": {
+        "value": "DONE",
+        "options": [
+          "Belum Dimulai",
+          "Dalam Progres",
+          "Selesai"
+        ],
+        "disabled": false,
+        "label": "Ubah status",
+        "describedBy": true,
+        "font": 16,
+        "x": 301,
+        "y": 438,
+        "w": 288,
+        "h": 44,
+        "right": 589
+      },
+      "button": {
+        "text": "Simpan status",
+        "disabled": true,
+        "busy": null,
+        "type": "submit",
+        "x": 601,
+        "y": 438,
+        "w": 142,
+        "h": 44,
+        "right": 743
+      },
+      "feedback": {
+        "role": "status",
+        "text": "Status TSK-003 diubah menjadi Selesai (simulasi).",
+        "kind": "success"
+      },
+      "hint": "Perubahan baru disimpan setelah Anda memilih Simpan status.",
+      "viewOnly": null,
+      "status": "Selesai",
+      "progress": "0",
+      "progressLabel": "Progres TSK-003 (data demo)",
+      "assignee": "Eko Prasetyo",
+      "controls": [
+        "select",
+        "button",
+        "select",
+        "button"
+      ],
+      "progressInputs": 0,
+      "archivedNote": null,
+      "activeAction": null,
+      "activeSlot": null,
+      "activeTag": "BODY"
+    },
+    "axe budi t-003 sukses 1280": [],
+    "axe budi t-003 peringatan awal 1280": [],
+    "axe budi t-003 stale ditolak 1280": [],
+    "ahmad t-003 read-only": {
+      "id": "t-003",
+      "hasEditor": true,
+      "select": null,
+      "button": null,
+      "feedback": {
+        "role": "status",
+        "text": "",
+        "kind": null
+      },
+      "hint": null,
+      "viewOnly": "Anda hanya dapat melihat status tugas ini.",
+      "status": "Belum Dimulai",
+      "progress": "0",
+      "progressLabel": "Progres TSK-003 (data demo)",
+      "assignee": "Eko Prasetyo",
+      "controls": [],
+      "progressInputs": 0,
+      "archivedNote": null,
+      "activeAction": null,
+      "activeSlot": null,
+      "activeTag": "BODY"
+    },
+    "axe ahmad t-003 read-only 1280": [],
+    "axe ahmad t-002 768": [],
+    "dewi t-006 375": {
+      "id": "t-006",
+      "hasEditor": true,
+      "select": {
+        "value": "TODO",
+        "options": [
+          "Belum Dimulai",
+          "Dalam Progres",
+          "Selesai"
+        ],
+        "disabled": false,
+        "label": "Ubah status",
+        "describedBy": true,
+        "font": 16,
+        "x": 37,
+        "y": 625,
+        "w": 301,
+        "h": 44,
+        "right": 338
+      },
+      "button": {
+        "text": "Simpan status",
+        "disabled": true,
+        "busy": null,
+        "type": "submit",
+        "x": 37,
+        "y": 681,
+        "w": 301,
+        "h": 44,
+        "right": 338
+      },
+      "feedback": {
+        "role": "status",
+        "text": "",
+        "kind": null
+      },
+      "hint": "Perubahan baru disimpan setelah Anda memilih Simpan status.",
+      "viewOnly": null,
+      "status": "Belum Dimulai",
+      "progress": "0",
+      "progressLabel": "Progres TSK-006 (data demo)",
+      "assignee": "Dewi Lestari",
+      "controls": [
+        "select",
+        "button"
+      ],
+      "progressInputs": 0,
+      "archivedNote": null,
+      "activeAction": null,
+      "activeSlot": null,
+      "activeTag": "BODY"
+    },
+    "axe dewi t-006 375": [],
+    "axe dewi t-006 sukses 375": [],
+    "axe ahmad t-005 read-only 375": []
+  },
+  "failures": []
+}

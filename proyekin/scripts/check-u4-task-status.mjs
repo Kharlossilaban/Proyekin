@@ -256,8 +256,22 @@ const strip = (t) => Object.fromEntries(Object.entries(t).filter(([key]) => key 
 {
   eq("pesan sukses menyebut kode, status baru, dan (simulasi)", labels.getTaskStatusSuccessText("TSK-003", "DONE"), "Status TSK-003 diubah menjadi Selesai (simulasi).");
   const texts = ["FORBIDDEN", "ARCHIVED", "NOT_FOUND", "STALE", "ERROR"].map((r) => labels.getTaskStatusFailureText(r, "IN_PROGRESS"));
-  rec("A semua pesan penolakan menyebut 'Tidak ada data yang diubah' atau akibat data, Bahasa Indonesia, tanpa jargon", texts.every((t) => t.includes("Tidak ada data yang diubah.")), q(texts));
-  rec("A pesan STALE menyebut status terbaru dan langkah berikutnya", texts[3].includes("Dalam Progres") && texts[3].includes("pilih dan simpan ulang"), texts[3]);
+  rec("A semua pesan penolakan (termasuk STALE) menyebut 'Tidak ada data yang diubah' atau akibat data, Bahasa Indonesia, tanpa jargon", texts.every((t) => t.includes("Tidak ada data yang diubah.")), q(texts));
+  // M1 (audit Opus): pesan STALE (setelah simpan ditolak) memakai teks Owner dan nilai dinamis; peringatan awal (sebelum simpan) berbeda.
+  const STATUSES = ["TODO", "IN_PROGRESS", "DONE"];
+  const LBL = labels.TASK_STATUS_LABELS;
+  const staleKeep = STATUSES.map((s) => labels.getTaskStatusStaleText(s, "kept"));
+  const staleSame = STATUSES.map((s) => labels.getTaskStatusStaleText(s, "same"));
+  const staleDiscard = STATUSES.map((s) => labels.getTaskStatusStaleText(s, "discarded"));
+  const drift = STATUSES.map((s) => labels.getTaskStatusDriftText(s));
+  rec("A pesan STALE (pilihan dipertahankan) menyebut status terbaru SECARA DINAMIS untuk tiap status, 'Pilihan Anda belum disimpan', dan langkah berikutnya (periksa kembali, tekan Simpan)", STATUSES.every((s, i) => staleKeep[i].includes(LBL[s])) && staleKeep.every((t) => t.includes("Pilihan Anda belum disimpan.") && t.includes("Periksa kembali, lalu tekan Simpan untuk menerapkan perubahan.")) && new Set(staleKeep).size === 3, q(staleKeep));
+  rec("A pesan STALE memakai contoh teks Owner persis untuk Selesai: 'Status tugas telah berubah menjadi Selesai. Pilihan Anda belum disimpan. Periksa kembali, lalu tekan Simpan untuk menerapkan perubahan.'", staleKeep[2] === "Status tugas telah berubah menjadi Selesai. Pilihan Anda belum disimpan. Periksa kembali, lalu tekan Simpan untuk menerapkan perubahan.", staleKeep[2]);
+  rec("A peringatan awal (drift) menyebut status terbaru dinamis dan BERBEDA dari pesan STALE untuk setiap status dan varian (isi wilayah role=status berubah, jadi diumumkan)", STATUSES.every((s, i) => drift[i].includes(LBL[s]) && ![staleKeep[i], staleSame[i], staleDiscard[i]].includes(drift[i]) && !drift[i].includes("Pilihan Anda belum disimpan")), q(drift));
+  rec("A varian 'sama' (pilihan sudah sama dengan status terbaru) menyebut nilai dinamis, tidak menyiratkan gagal, dan tidak menyuruh menekan Simpan", STATUSES.every((s, i) => staleSame[i].includes(`menjadi ${LBL[s]}, sama dengan pilihan Anda. Tidak ada yang perlu disimpan.`) && !staleSame[i].includes("tekan Simpan") && !staleSame[i].includes("belum disimpan")), q(staleSame));
+  rec("A varian 'tidak berlaku' (pilihan tidak dipertahankan) menyebut nilai dinamis, 'Tidak ada data yang diubah.', dan tidak menyuruh menekan Simpan atau menyatakan pilihan 'belum disimpan'", STATUSES.every((s, i) => staleDiscard[i].includes(LBL[s]) && staleDiscard[i].includes("Tidak ada data yang diubah.") && !staleDiscard[i].includes("tekan Simpan") && !staleDiscard[i].includes("Pilihan Anda belum disimpan")), q(staleDiscard));
+  rec("A getTaskStatusFailureText('STALE') memakai varian 'tidak berlaku' (tetap menyebut 'Tidak ada data yang diubah.', bukan lagi 'pilih dan simpan ulang')", texts[3] === labels.getTaskStatusStaleText("IN_PROGRESS", "discarded") && !texts[3].includes("pilih dan simpan ulang"), texts[3]);
+  const noValue = ["kept", "same", "discarded"].map((c) => labels.getTaskStatusStaleText(undefined, c));
+  rec("A STALE tanpa hak lihat (tanpa nilai) memakai kalimat umum untuk semua varian: tidak menyebut satu pun nama status (tidak membocorkan nilai baru)", noValue.every((t) => !STATUSES.some((s) => t.includes(LBL[s]))) && noValue[0].includes("Pilihan Anda belum disimpan.") && noValue[2].includes("Tidak ada data yang diubah.") && !noValue[1].includes("Pilih ") && !noValue[2].includes("Pilih "), q(noValue));
   const read = (rel) => {
     try {
       return readFileSync(join(ROOT, "src", rel), "utf8");
@@ -279,6 +293,9 @@ const strip = (t) => Object.fromEntries(Object.entries(t).filter(([key]) => key 
   rec("A sumber: memakai Select, Label, Button existing (tanpa <select>/<button> mentah) dan role=\"status\"", /<Select\b/.test(field) && /<Button\b/.test(field) && /<Label\b/.test(field) && !/<select|<button/.test(field) && /role="status"/.test(field));
   rec("A sumber: progres tidak diedit — tanpa input/slider/field progres di kontrol, dan tanpa penulisan progres di store", !/type="range"|Slider|name="progres|progress/i.test(field) && !/progress/i.test(fn));
   rec("A sumber: label dari labels.ts (tanpa teks status/pesan literal di komponen)", !/"(Belum Dimulai|Dalam Progres|Selesai)"/.test(field) && /TASK_STATUS_LABELS/.test(field) && /TASK_STATUS_EDIT_TEXT/.test(field));
+  rec("A sumber (M1): setelah STALE acuan diperbarui (setExpected ke status terbaru), hasil pilihan dibedakan (choice kept/same/discarded), status terbaru dibaca hanya lewat canViewTask, peringatan awal memakai getTaskStatusDriftText, dan pesan penolakan STALE bukan lagi teks peringatan", /readLatestStatus\(\)/.test(field) && /canViewTask\(actor, latest, snapshot\)/.test(field) && /setExpected\(latest\)/.test(field) && /StaleChoiceOutcome/.test(field) && /"same" : "kept"/.test(field) && /getTaskStatusDriftText\(/.test(field) && /getTaskStatusStaleText\(/.test(field) && !/getTaskStatusFailureText\("STALE"/.test(field));
+  rec("A sumber (M1): store hanya dibaca untuk status terbaru lewat readLatestStatus (satu pembacaan, dijaga canViewTask) dan hanya untuk STALE dan ERROR — bukan untuk FORBIDDEN/ARCHIVED/NOT_FOUND (tanpa nilai baru bagi pelaku yang aksesnya berubah)", (field.match(/getMockStoreSnapshot\(/g) || []).length === 1 && /result\.reason === "ERROR" \? readLatestStatus\(\) : undefined/.test(field));
+  rec("A sumber (M1): memilih ulang TIDAK menyamakan acuan (handleSelect tanpa setExpected: tidak ada penimpaan tanpa penolakan STALE), pilihan yang belum dipilih pengguna diselaraskan pasif (penanda touched eksplisit, bukan kesamaan nilai), dan pesan STALE lama gugur bila nilai berubah lagi (staleFor) — tanpa simpan otomatis (changeTaskStatus tetap hanya di handleSubmit)", !/setExpected\(/.test(selectFn) && /const \[touched, setTouched\] = React\.useState\(false\)/.test(field) && /setTouched\(true\)/.test(selectFn) && /const aligned = drifted && !touched/.test(field) && /aligned \? task\.status : selected/.test(field) && /staleFor/.test(field) && (field.match(/changeTaskStatus\(/g) || []).length === 1);
   rec("A sumber: tanpa warna mentah di komponen", !/#[0-9a-fA-F]{3,8}\b|\b(?:bg|text|border)-(?:red|green|blue|orange|amber|gray|slate|zinc|white|black)(?:-\d{2,3})?\b/.test(field));
   rec("A sumber: store.changeTaskStatus memakai gerbang bersama (resolveTaskActor/findVisibleTask → canAccessSection + canViewTask) dan canChangeTaskStatus (access.ts), tanpa .role dan tanpa penyimpanan permanen atau jaringan", /resolveTaskActor\(/.test(fn) && /findVisibleTask\(/.test(fn) && /canViewTask/.test(gate) && /canAccessSection/.test(gate) && /canChangeTaskStatus/.test(fn) && !/\.role\b/.test(strip2(storeSrc)) && !/localStorage|sessionStorage|indexedDB|fetch\(/.test(strip2(storeSrc)));
   rec("A sumber: store.changeTaskStatus hanya menulis field status ({ ...task, status: nextStatus }) dan tidak menyentuh store lain", /\{ \.\.\.task, status: nextStatus \}/.test(fn) && !/assignee|dueDate|startDate|priority|title|description|code/.test(fn.replace(/getTaskStatus\w*/g, "")));
@@ -521,27 +538,147 @@ rec("B hook uji development yang sudah ada menyediakan changeTaskStatus (hanya d
   rec("B budi: kirim ganda (3 klik cepat) — hanya satu penyimpanan: pesan akhir tetap sukses (bukan STALE), status Dalam Progres", !!d && after?.feedback?.kind === "success" && after.feedback.text === "Status TSK-005 diubah menjadi Dalam Progres (simulasi)." && stored?.status === "IN_PROGRESS", q([after?.feedback, stored?.status]));
 }
 
-// B3. STALE: status berubah di store saat form terbuka.
+// M1 (audit Opus): alat uji untuk wilayah status. LIVE_LOG mencatat urutan teks wilayah role="status" (pengganti pengumuman pembaca layar:
+// isi wilayah live yang BERUBAH itulah yang diumumkan); regionInfo memeriksa role, ikon (bukan hanya warna), dan teks.
+// saveThen: klik Simpan lalu jalankan perubahan "pengguna lain" pada tick yang SAMA, sebelum jeda simpan (300ms) selesai (tanpa bergantung waktu).
+const LIVE_LOG_ON = `(() => {
+  const el = document.querySelector('[data-slot="task-status-feedback"]');
+  window.__live = [];
+  const push = () => { const t = el.innerText.replace(/\\s+/g, " ").trim(); if (t && window.__live[window.__live.length - 1] !== t) window.__live.push(t); };
+  push();
+  window.__liveObs?.disconnect();
+  window.__liveObs = new MutationObserver(push);
+  window.__liveObs.observe(el, { childList: true, subtree: true, characterData: true });
+  return true;
+})()`;
+const liveLog = () => evaluate(`window.__live ?? []`);
+const focusSave = () => evaluate(`document.querySelector('[data-action="save-task-status"]').focus()`);
+const saveThen = (js) => evaluate(`(() => { document.querySelector('[data-action="save-task-status"]').click(); ${js}; return true; })()`);
+const regionInfo = () => evaluate(`(() => {
+  const el = document.querySelector('[data-slot="task-status-feedback"]');
+  const p = el?.querySelector("[data-feedback]");
+  const svg = p?.querySelector("svg");
+  return { role: el?.getAttribute("role"), ariaLive: el?.getAttribute("aria-live"), count: document.querySelectorAll('[data-slot="task-status-feedback"]').length, hasIcon: !!svg, iconHidden: svg?.getAttribute("aria-hidden") ?? null, kind: p?.getAttribute("data-feedback") ?? null };
+})()`);
+const WARN_IP = "Status tugas diubah di tempat lain menjadi Dalam Progres sejak halaman dibuka. Periksa status terbaru sebelum menyimpan.";
+const STALE_IP = "Status tugas telah berubah menjadi Dalam Progres. Pilihan Anda belum disimpan. Periksa kembali, lalu tekan Simpan untuk menerapkan perubahan.";
+
+// B3. STALE: status berubah di store saat form terbuka — peringatan awal; pilihan yang tidak disentuh diselaraskan pasif; pilihan baru
+// TIDAK menyamakan acuan, jadi simpan pertama ditolak (STALE) tanpa mengubah data, lalu pesan berbeda, pilihan dipertahankan, simpan kedua berhasil.
 {
   await open("/tugas/t-003"); // dokumen baru: store kembali ke seed (TODO)
   await hookReady();
   rec("B budi: t-003 kembali ke seed (Belum Dimulai) di dokumen baru", (await read())?.status === "Belum Dimulai");
+  await waitEditor();
+  await evaluate(LIVE_LOG_ON);
   await evaluate(`window.__PROYEKIN_TEST__.changeTaskStatus(${OWNER}, "t-003", "IN_PROGRESS", "TODO")`);
-  let d = await waitFeedback("sudah berubah menjadi Dalam Progres");
-  rec("B budi: status berubah di luar form → badge Dalam Progres dan peringatan STALE tampil di wilayah status (pilihan pengguna tidak ditimpa diam-diam)", d?.status === "Dalam Progres" && d.feedback.kind === "error" && d.feedback.text === "Status tugas ini sudah berubah menjadi Dalam Progres sejak halaman dibuka. Periksa status terbaru, lalu pilih dan simpan ulang. Tidak ada data yang diubah." && d.select.value === "TODO", q([d?.status, d?.feedback, d?.select?.value]));
-  await setSelect("IN_PROGRESS");
-  await sleep(150);
+  let d = await waitFeedback("diubah di tempat lain menjadi Dalam Progres");
+  rec("B budi: status berubah di luar form → badge Dalam Progres dan PERINGATAN AWAL tampil di wilayah status (teks 'diubah di tempat lain')", d?.status === "Dalam Progres" && d.feedback.kind === "error" && d.feedback.text === WARN_IP, q([d?.status, d?.feedback]));
+  rec("B budi: pilihan lama yang belum disentuh diselaraskan pasif ke status terbaru (pilihan menampilkan Dalam Progres) dan tombol Simpan nonaktif — tidak ada Simpan yang mengembalikan perubahan pengguna lain, tanpa putaran penolakan sia-sia", d?.select?.value === "IN_PROGRESS" && d.button.disabled === true, q([d?.select?.value, d?.button?.disabled]));
+  await checkAxe("budi t-003 peringatan awal 1280");
+  await setSelect("DONE");
+  await sleep(250);
   d = await read();
-  rec("B budi: memilih status yang kini sama dengan status terbaru (Dalam Progres) → tombol Simpan nonaktif (tidak ada yang disimpan; tidak buntu)", d?.select?.value === "IN_PROGRESS" && d.button.disabled === true, q([d?.select?.value, d?.button?.disabled]));
+  const storedA = await storeTask("t-003");
+  rec("B budi: memilih Selesai SETELAH melihat peringatan TIDAK menyamakan acuan dan TIDAK menyimpan otomatis: peringatan awal tetap tampil, store tetap Dalam Progres, tombol Simpan aktif", d?.feedback?.text === WARN_IP && storedA?.status === "IN_PROGRESS" && d.select.value === "DONE" && d.button.disabled === false, q([d?.feedback, storedA?.status, d?.select?.value, d?.button?.disabled]));
+  await focusSave();
+  await evaluate(`document.querySelector('[data-action="save-task-status"]').click()`);
+  d = await waitFeedback("Pilihan Anda belum disimpan");
+  const stored = await storeTask("t-003");
+  const log = await liveLog();
+  const region = await regionInfo();
+  rec("B M1 percobaan pertama: simpan Selesai ditolak STALE tanpa mutasi — store tetap Dalam Progres (bukan Selesai), progres 0%, penanggung jawab tetap Eko", stored?.status === "IN_PROGRESS" && stored.progress === 0 && stored.assigneeId === "u-005", q(stored));
+  rec("B M1: UI memperoleh status aktual terbaru (badge Dalam Progres), pilihan pengguna (Selesai) DIPERTAHANKAN untuk ditinjau, tombol Simpan aktif — tidak ada simpan otomatis", d?.status === "Dalam Progres" && d.select.value === "DONE" && d.button.disabled === false && stored?.status === "IN_PROGRESS", q([d?.status, d?.select?.value, d?.button?.disabled]));
+  rec("B M1: pesan STALE memakai teks Owner dengan nilai dinamis dan menyatakan pilihan belum disimpan", d?.feedback?.kind === "error" && d.feedback.role === "status" && d.feedback.text === STALE_IP, q(d?.feedback));
+  rec("B M1 aksesibilitas: wilayah role=status tunggal tetap ada, teksnya BERUBAH dari peringatan awal ke pesan STALE (dua teks berbeda berurutan) sehingga diumumkan; tidak hanya warna (ikon dekoratif aria-hidden + teks)", region.role === "status" && region.count === 1 && region.ariaLive !== "off" && region.hasIcon && region.iconHidden === "true" && region.kind === "error" && log.length >= 2 && log[0] === WARN_IP && log[log.length - 1] === STALE_IP && new Set(log).size === log.length, q([region, log]));
+  rec("B M1 aksesibilitas: fokus tidak hilang — tetap di tombol 'Simpan status' (tidak jatuh ke <body>)", d?.activeAction === "save-task-status", q([d?.activeAction, d?.activeTag]));
+  await checkAxe("budi t-003 stale ditolak 1280");
+  await shot("budi-t-003-stale-1280");
+  await clickSave();
+  d = await waitFeedback("diubah menjadi Selesai");
+  const stored2 = await storeTask("t-003");
+  rec("B M1: setelah meninjau, Simpan berikutnya BERHASIL (acuan sudah diperbarui; tidak ditolak lagi): Selesai, store Selesai, progres tetap 0%", d?.feedback?.kind === "success" && stored2?.status === "DONE" && stored2.progress === 0, q([d?.feedback, stored2?.status, stored2?.progress]));
+}
+
+// B3c. M1: status berubah di TENGAH penyimpanan (tanpa peringatan sebelumnya) → ditolak STALE tanpa mengubah data; acuan diperbarui, pilihan
+// dipertahankan, pesan berbeda dan diumumkan; simpan berikutnya berhasil; perubahan baru lagi → STALE terdeteksi lagi.
+{
+  await open("/tugas/t-003");
+  await hookReady();
+  await waitEditor();
+  await evaluate(LIVE_LOG_ON);
   await setSelect("DONE");
   await sleep(200);
-  await clickSave();
-  await waitFor(async () => ((await read())?.select?.value === "IN_PROGRESS" ? true : null), 8000, "form disinkronkan").catch(() => null);
-  d = await read();
+  await focusSave();
+  await saveThen(`window.__PROYEKIN_TEST__.changeTaskStatus(${OWNER}, "t-003", "IN_PROGRESS", "TODO")`);
+  let d = await waitFeedback("Pilihan Anda belum disimpan");
   const stored = await storeTask("t-003");
-  rec("B budi: simpan DONE dengan acuan lama ditolak (STALE): store tetap Dalam Progres (tidak tertimpa), form disinkronkan ke status terbaru, pesan jelas", stored?.status === "IN_PROGRESS" && d?.select?.value === "IN_PROGRESS" && d.feedback?.kind === "error" && d.feedback.text.includes("Tidak ada data yang diubah."), q([stored?.status, d?.select?.value, d?.feedback]));
-  await checkAxe("budi t-003 stale 1280");
-  await shot("budi-t-003-stale-1280");
+  const log = await liveLog();
+  rec("B M1 perubahan di tengah simpan: ditolak STALE tanpa mutasi (store tetap Dalam Progres, bukan Selesai), pilihan Selesai dipertahankan, pesan Owner dengan nilai dinamis, fokus tetap di tombol", stored?.status === "IN_PROGRESS" && d?.select?.value === "DONE" && d.feedback.text === STALE_IP && d.activeAction === "save-task-status", q([stored?.status, d?.select?.value, d?.feedback?.text, d?.activeAction]));
+  rec("B M1 aksesibilitas: urutan wilayah status [peringatan awal, pesan STALE] tanpa teks ganda (perubahan isi diumumkan)", log.length >= 2 && log[0] === WARN_IP && log[log.length - 1] === STALE_IP && new Set(log).size === log.length, q(log));
+  await clickSave();
+  d = await waitFeedback("diubah menjadi Selesai");
+  rec("B M1: simpan berikutnya berhasil (Selesai)", d?.feedback?.kind === "success" && (await storeTask("t-003"))?.status === "DONE");
+  await setSelect("IN_PROGRESS");
+  await sleep(200);
+  await saveThen(`window.__PROYEKIN_TEST__.changeTaskStatus(${OWNER}, "t-003", "TODO", "DONE")`);
+  d = await waitFeedback("telah berubah menjadi Belum Dimulai");
+  const stored3 = await storeTask("t-003");
+  rec("B M1: bila status berubah LAGI (Selesai → Belum Dimulai) STALE terdeteksi kembali: store tetap Belum Dimulai (tidak tertimpa), pilihan Dalam Progres dipertahankan, pesan memakai nilai terbaru", d?.feedback?.kind === "error" && d.feedback.text === "Status tugas telah berubah menjadi Belum Dimulai. Pilihan Anda belum disimpan. Periksa kembali, lalu tekan Simpan untuk menerapkan perubahan." && stored3?.status === "TODO" && d.select.value === "IN_PROGRESS", q([d?.feedback, d?.select?.value, stored3?.status]));
+  await clickSave();
+  d = await waitFeedback("diubah menjadi Dalam Progres");
+  rec("B M1: setelah ditinjau lagi, simpan berhasil (Dalam Progres) — perlindungan konkurensi berjalan di setiap putaran", d?.feedback?.kind === "success" && (await storeTask("t-003"))?.status === "IN_PROGRESS");
+}
+
+// B3d. M1: hasil akhir sudah sama dengan pilihan pengguna (pengguna lain menyimpan nilai yang sama) → pesan 'sama', tanpa penyimpanan ganda.
+{
+  await open("/tugas/t-003");
+  await hookReady();
+  await waitEditor();
+  await setSelect("DONE");
+  await sleep(200);
+  await saveThen(`window.__PROYEKIN_TEST__.changeTaskStatus(${OWNER}, "t-003", "DONE", "TODO")`);
+  const d = await waitFeedback("sama dengan pilihan Anda");
+  const stored = await storeTask("t-003");
+  rec("B M1: pengguna lain sudah menyimpan Selesai (sama dengan pilihan) → pesan 'Status tugas telah berubah menjadi Selesai, sama dengan pilihan Anda. Tidak ada yang perlu disimpan.'; tombol nonaktif; store Selesai tanpa penyimpanan ganda", d?.feedback?.text === "Status tugas telah berubah menjadi Selesai, sama dengan pilihan Anda. Tidak ada yang perlu disimpan." && d.select.value === "DONE" && d.button.disabled === true && stored?.status === "DONE", q([d?.feedback?.text, d?.select?.value, d?.button?.disabled, stored?.status]));
+}
+
+// B3h. M1: pengguna yang SENGAJA memilih nilai lama untuk mengembalikan perubahan pengguna lain tidak dipaksa kembali ke status terbaru;
+// simpannya tetap ditolak STALE lebih dulu (ditinjau), baru berhasil pada simpan berikutnya.
+{
+  await open("/tugas/t-003");
+  await hookReady();
+  await waitEditor();
+  await evaluate(`window.__PROYEKIN_TEST__.changeTaskStatus(${OWNER}, "t-003", "IN_PROGRESS", "TODO")`);
+  let d = await waitFeedback("diubah di tempat lain menjadi Dalam Progres");
+  rec("B M1: sebelum memilih apa pun, pilihan diselaraskan pasif ke Dalam Progres dan tombol Simpan nonaktif", d?.select?.value === "IN_PROGRESS" && d.button.disabled === true, q([d?.select?.value, d?.button?.disabled]));
+  await setSelect("TODO");
+  await sleep(250);
+  d = await read();
+  const storedA = await storeTask("t-003");
+  rec("B M1: pengguna SENGAJA memilih nilai lama (Belum Dimulai) → pilihan tidak dipaksa kembali ke status terbaru (tetap Belum Dimulai), tombol Simpan aktif, belum ada penyimpanan (store tetap Dalam Progres)", d?.select?.value === "TODO" && d.button.disabled === false && storedA?.status === "IN_PROGRESS", q([d?.select?.value, d?.button?.disabled, storedA?.status]));
+  await clickSave();
+  d = await waitFeedback("Pilihan Anda belum disimpan");
+  const stored = await storeTask("t-003");
+  rec("B M1: simpan pengembalian ke nilai lama ditolak STALE lebih dulu tanpa mutasi (store tetap Dalam Progres), pilihan Belum Dimulai dipertahankan untuk ditinjau, pesan memakai nilai terbaru", stored?.status === "IN_PROGRESS" && d?.select?.value === "TODO" && d.feedback.text === STALE_IP, q([stored?.status, d?.select?.value, d?.feedback?.text]));
+  await clickSave();
+  d = await waitFeedback("diubah menjadi Belum Dimulai");
+  rec("B M1: setelah ditinjau, pengembalian ke Belum Dimulai tersimpan (acuan sudah diperbarui)", d?.feedback?.kind === "success" && (await storeTask("t-003"))?.status === "TODO", q(d?.feedback));
+}
+
+// B3g. M1: pesan STALE lama GUGUR bila status berubah lagi sesudahnya (tidak menyesatkan); peringatan awal dengan nilai terbaru tampil.
+{
+  await open("/tugas/t-003");
+  await hookReady();
+  await waitEditor();
+  await setSelect("DONE");
+  await sleep(200);
+  await saveThen(`window.__PROYEKIN_TEST__.changeTaskStatus(${OWNER}, "t-003", "IN_PROGRESS", "TODO")`);
+  let d = await waitFeedback("Pilihan Anda belum disimpan");
+  rec("B M1: pesan STALE (Dalam Progres) tampil lebih dulu", d?.feedback?.text === STALE_IP, q(d?.feedback));
+  await evaluate(`window.__PROYEKIN_TEST__.changeTaskStatus(${OWNER}, "t-003", "TODO", "IN_PROGRESS")`);
+  d = await waitFeedback("diubah di tempat lain menjadi Belum Dimulai");
+  rec("B M1: status berubah lagi (Belum Dimulai) → pesan STALE lama gugur (tidak menyebut Dalam Progres lagi), wilayah status kini memuat peringatan awal dengan nilai terbaru", d?.feedback?.kind === "error" && !d.feedback.text.includes("Pilihan Anda belum disimpan") && !d.feedback.text.includes("Dalam Progres") && d.status === "Belum Dimulai", q([d?.feedback, d?.status]));
 }
 
 // B3b. Pesan sukses lama tidak boleh menutupi perubahan dari operasi lain.
@@ -554,8 +691,26 @@ rec("B hook uji development yang sudah ada menyediakan changeTaskStatus (hanya d
   let d = await waitFeedback("diubah menjadi Dalam Progres");
   rec("B budi: sukses menyimpan Dalam Progres pada t-005 (dokumen baru)", d?.feedback?.kind === "success", q(d?.feedback));
   await evaluate(`window.__PROYEKIN_TEST__.changeTaskStatus(${OWNER}, "t-005", "DONE", "IN_PROGRESS")`);
-  d = await waitFeedback("sudah berubah menjadi Selesai");
-  rec("B budi: setelah sukses, status diubah di tempat lain → peringatan STALE MENGGANTIKAN pesan sukses lama (tidak bertahan), badge Selesai", d?.feedback?.kind === "error" && d.feedback.text.startsWith("Status tugas ini sudah berubah menjadi Selesai") && d.status === "Selesai", q([d?.feedback, d?.status]));
+  d = await waitFeedback("diubah di tempat lain menjadi Selesai");
+  rec("B budi: setelah sukses, status diubah di tempat lain → peringatan STALE MENGGANTIKAN pesan sukses lama (tidak bertahan), badge Selesai", d?.feedback?.kind === "error" && d.feedback.text.startsWith("Status tugas diubah di tempat lain menjadi Selesai") && d.status === "Selesai", q([d?.feedback, d?.status]));
+}
+
+// B3e. M1: otorisasi tetap diperiksa ulang dan tidak ada nilai baru bocor ke pelaku yang aksesnya hilang saat status berubah di tengah simpan.
+{
+  await setSession(U.dewi);
+  await open("/tugas/t-006");
+  await hookReady();
+  await waitEditor();
+  await setSelect("DONE");
+  await sleep(200);
+  // Pada tick yang sama dengan klik Simpan: status berubah DAN tugas dialihkan ke Mandor (Dewi kehilangan akses).
+  await saveThen(`(() => { const h = window.__PROYEKIN_TEST__; h.changeTaskStatus(${OWNER}, "t-006", "IN_PROGRESS", "TODO"); h.reassignTask(${OWNER}, "t-006", "u-003", "u-004"); })()`);
+  const got = await waitFor(() => evaluate(`[...document.querySelectorAll('[data-detail="not-found"]')].some((e) => e.checkVisibility()) ? "not-found" : null`), 10000, "not-found setelah akses hilang").catch(() => "timeout");
+  await sleep(700);
+  const stored = await storeTask("t-006");
+  const body = await evaluate(`document.body.innerText`);
+  rec("B M1 otorisasi: Dewi kehilangan akses SAAT menyimpan di tengah perubahan status → halaman not-found dan status TIDAK diubah olehnya (store tetap Dalam Progres hasil pengguna lain, bukan Selesai)", got === "not-found" && stored?.status === "IN_PROGRESS" && stored.assigneeId === "u-003", q([got, stored?.status, stored?.assigneeId]));
+  rec("B M1 tanpa kebocoran: halaman tidak menampilkan status terbaru, pesan STALE, nama penanggung jawab baru, atau judul tugas kepada Dewi", !/Dalam Progres|Pilihan Anda belum disimpan|telah berubah|diubah di tempat lain|Ahmad Rizal|Pemasangan keramik/.test(body), q(body.slice(0, 300)));
 }
 
 // B4. Siti (Admin principal), Ahmad (Mandor), Dewi (Anggota Tim).
