@@ -108,7 +108,7 @@ Teks Bahasa Indonesia konsisten dengan `labels.ts` (Penanggung jawab, Arsip, Ang
 3. `notFoundDescription` memuat "di luar lingkup akses Anda"; "lingkup" cenderung istilah teknis, alternatif: "tidak termasuk tugas yang dapat Anda akses".
 4. Petunjuk penugasan memakai "anggota proyek yang memenuhi syarat" tanpa menyebut syaratnya; pesan `ERROR` hanya "Coba lagi." tanpa langkah bila berulang.
 5. Dokumen ini dan TD memakai istilah teknis campuran Inggris/Indonesia (fail-closed, receipt, advisory, oracle) — wajar untuk pembaca teknis, tetapi bukan teks UI.
-Tidak ada teks "Tukang" atau role tambahan di teks UI; kata itu hanya muncul di regex penjaga negatif di tiga skrip uji (`check-u4-task-detail/status/assignee.mjs`), mengikuti preseden skrip uji lain.
+Tidak ada role atau persona di luar lima role resmi (Owner, Admin Kantor, Mandor, Anggota Tim, Guest) di teks UI; istilah role terlarang hanya muncul sebagai pola penjaga negatif di tiga skrip uji (`check-u4-task-detail/status/assignee.mjs`), mengikuti preseden skrip uji lain.
 
 ## 23. Temuan code-review
 **Hasil code-review Part 5** (skill `code-review` dipanggil, level medium, baca-saja, tanpa `--fix`/`--comment`). Sidik jari 22 berkas kode U4-9 sebelum dan sesudah review sama (`8c4afe9805a2c55e`), jadi review tidak mengubah berkas. Delapan temuan baru, **tidak ada yang diterapkan** (Owner: laporkan dulu sebelum mengubah source). Saya belum mereproduksi satu pun; status tiap temuan adalah penilaian saya, bukan verifikasi:
@@ -160,7 +160,7 @@ Tidak ada push; remote tetap `5636bf1`.
 3. Apakah perubahan ekspektasi `denied → not-found` di `check-u4-access.mjs` dan matriks Part 2 adalah penyesuaian sah atau pelemahan.
 4. Bandingkan diff empat skrip axe dengan HEAD; nilai batasan di bagian 25.
 5. Tiga temuan minor code-review (bagian 23) dan temuan UX copy (bagian 22).
-6. Konfirmasi tidak ada `Tukang`/role tambahan, tidak ada hex di komponen (`check:tokens`), dan `access.ts` tidak berubah.
+6. Konfirmasi tidak ada role atau persona di luar lima role resmi, tidak ada hex di komponen (`check:tokens`), dan `access.ts` tidak berubah.
 7. Verifikasi 27 screenshot representatif dan klaim visual (bagian 21).
 8. Tinjau keputusan belum selesai: `check:u4-project-members` 1 asersi dan `check:login-touch` baseline; apakah dapat diterima sebagai PASS WITH NOTES.
 9. Setelah audit: `verification-before-completion`, lalu serahkan ke Owner. Push hanya lewat `.\push-proyekin-v3.ps1` oleh Owner.

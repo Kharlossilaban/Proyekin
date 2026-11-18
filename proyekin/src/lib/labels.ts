@@ -319,7 +319,7 @@ export const getTaskListEmptyText = (ownOnly: boolean): { title: string; descrip
     : { title: "Belum ada tugas dalam lingkup Anda", description: "Tugas muncul di sini setelah dibuat di proyek yang Anda tangani atau ikuti." };
 
 // ---------- U4-9: detail tugas /tugas/[taskId] (Part 1, hanya baca) ----------
-// Copy disusun dengan design:ux-copy. Label status/prioritas/tenggat tetap dari peta di atas (satu sumber).
+// Teks UI detail tugas (U4-9). Label status/prioritas/tenggat tetap dari peta di atas (satu sumber).
 
 export const TASK_DETAIL_TEXT = {
   backLink: "Daftar tugas",
@@ -347,7 +347,7 @@ export const TASK_DETAIL_TEXT = {
 } as const;
 
 // ---------- U4-9 Part 2: ubah status tugas ----------
-// Copy disusun dengan design:ux-copy. Nama status tetap dari TASK_STATUS_LABELS (satu sumber). Setiap pesan galat menyebut akibatnya
+// Teks UI ubah status tugas (U4-9). Nama status tetap dari TASK_STATUS_LABELS (satu sumber). Setiap pesan galat menyebut akibatnya
 // pada data ("Tidak ada data yang diubah.") dan langkah berikutnya; pesan sukses menyebut "(simulasi)" karena hanya di memori tab (J9).
 
 export const TASK_STATUS_EDIT_TEXT = {
@@ -386,7 +386,7 @@ export function getTaskStatusFailureText(reason: TaskStatusFailure, currentStatu
 }
 
 // ---------- U4-9 Part 3: ganti penanggung jawab tugas ----------
-// Copy disusun dengan design:ux-copy. Nama dari relasi User (bukan salinan teks lama). Pesan "tidak tersedia" SAMA untuk tugas yang tidak
+// Teks UI ganti penanggung jawab tugas (U4-9). Nama dari relasi User (bukan salinan teks lama). Pesan "tidak tersedia" SAMA untuk tugas yang tidak
 // ada dan yang di luar akses pengguna (tidak membocorkan keberadaan tugas). Setiap penolakan menyebut akibatnya pada data dan langkahnya.
 
 export const TASK_ASSIGNEE_EDIT_TEXT = {
