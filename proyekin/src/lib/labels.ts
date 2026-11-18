@@ -237,7 +237,7 @@ export const getReportStatusLabel = (key: string): string => lookup(REPORT_STATU
 export const getDocumentStatusLabel = (key: string): string => lookup(DOCUMENT_STATUS_LABELS, key);
 
 // ---------- Dashboard (Dashboard Access Correction, 2026-11-13) ----------
-// Copy disusun dengan design:ux-copy. Istilah status memakai label resmi di atas agar konsisten dengan halaman lain.
+// Istilah status memakai label resmi di atas agar konsisten dengan halaman lain.
 
 export const DASHBOARD_TEXT = {
   loading: "Memuat ringkasan dashboard",
@@ -275,7 +275,7 @@ export function getDashboardEmptyText(scope: DashboardScope): { title: string; d
 }
 
 // ---------- U4-8: daftar tugas /tugas ----------
-// Copy disusun dengan design:ux-copy. Label status/prioritas/tenggat tetap dari peta di atas (satu sumber).
+// Label status/prioritas/tenggat tetap dari peta di atas (satu sumber).
 
 /** Tugas tanpa penanggung jawab (dipakai daftar tugas dan detail proyek). */
 export const TASK_UNASSIGNED = "Belum ditugaskan";

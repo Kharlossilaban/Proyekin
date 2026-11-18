@@ -68,7 +68,7 @@ Commit `88b0bb7`, `951b9d7`, `709487b`, `e5b197e` adalah perbaikan responsif/aks
 
 **Catatan G6:** definisi G6 tidak ditemukan di `docs/` maupun komentar kode (G1–G5 dan G7–G10 ada). **[OPEN]** pemilik mengonfirmasi isinya.
 
-**Platform [D]:** Mandor **mobile-first (375px)**; Owner/Admin desktop-first (1280px); Anggota Tim responsif, terutama alur tugas di 375px. Lima role resmi saja; **tidak ada Tukang**; tidak ada Vendor.
+**Platform [D]:** Mandor **mobile-first (375px)**; Owner/Admin desktop-first (1280px); Anggota Tim responsif, terutama alur tugas di 375px. Lima role resmi saja; **tidak ada role atau persona di luar lima role resmi PROYEKIN**; tidak ada Vendor.
 
 **Batas teknis [D]:** UI di atas mock; **bukan** otorisasi/keamanan (penegakan di backend, U3-B1/B2); tidak ada klaim production-ready; tanpa dependency/backend baru; aturan role **hanya** di `src/lib/access.ts` (jangan menyalin ke komponen); warna hanya dari token; teks Bahasa Indonesia dengan istilah dari `labels.ts`.
 
@@ -163,7 +163,7 @@ Commit `88b0bb7`, `951b9d7`, `709487b`, `e5b197e` adalah perbaikan responsif/aks
 - **[D]** Lihat daftar: Owner dan Admin Kantor saja; Mandor (G2) dan Anggota Tim (J5) tidak (`canViewOrgUsers`; sudah ditegakkan sebagai akses menu di U4-3).
 - **[D]** Tambah pengguna: Owner → Admin/Mandor/Anggota Tim; Admin → Mandor/Anggota Tim (`getAddableOrgRoles`, J4). Tanpa registrasi publik untuk role selain Owner (U3-1) dan **tanpa alur undangan** (U3-6; undangan = kelas C).
 - **[D]** Ubah role global dan hapus akun: **Owner saja**; akun Owner dilindungi (G4); diblokir selama akun masih Admin principal, anggota proyek, atau memegang tugas (G3) via `decideChangeOrgUserRole`/`decideDeleteOrgUser`. Admin tidak mengubah role global atau mengelola akun (J4; CLAUDE.md §7C).
-- **[D]** Lima role resmi saja; **tidak ada Tukang**, tidak ada role baru (mis. Project Manager).
+- **[D]** Lima role resmi saja. **Tidak ada role atau persona di luar lima role resmi PROYEKIN.**
 - **[R]** Halaman `/anggota` membaca `MOCK_USERS` statis sekarang; U4-11 harus membaca `users` dari store. Konsekuensi: `auth-mock.ts` (`MOCK_USERS.find`, baris 54 dan 63) tidak mengenal pengguna baru. Perlu ditentukan apakah pengguna yang ditambahkan di demo dapat login (lihat U4-O8).
 - **[OPEN] Pilihan role tujuan saat mengubah role global:** rencana belum menyebutnya; asumsi sementara = daftar `ORG_ROLE_OPTIONS.OWNER` (`U4-1-FOUNDATION.md:113`). Bila berbeda, **minta keputusan Owner sebelum U4-11**.
 - **Pengujian [R]:** matriks per role dan blokir G3/G4, tiap `DenyReason`, ConfirmDialog (akibat disebut), 375/768/1280, axe 0.
