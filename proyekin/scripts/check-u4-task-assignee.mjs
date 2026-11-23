@@ -267,6 +267,8 @@ const REASSIGN = (who, id, to, expected) => store.reassignTask(typeof who === "s
   rec("A semua pesan penolakan menyebut 'Tidak ada data yang diubah.', Bahasa Indonesia", texts.every((t) => t.includes("Tidak ada data yang diubah.")), q(texts));
   rec("A pesan NOT_FOUND tidak mengungkap sebab (tidak menyebut 'akses', 'lingkup', 'ditolak', atau kode tugas) dan SAMA untuk ID tidak ada dan di luar akses", !/akses|lingkup|ditolak|TSK-|berhak/i.test(texts[2]) && texts[2] === "Tugas ini tidak tersedia. Tidak ada data yang diubah.", texts[2]);
   rec("A pesan INVALID_ASSIGNEE menyebut kandidat dan alasan umum", texts[3].includes("Fajar Nugroho") && texts[3].includes("keanggotaan proyek atau perannya berubah"), texts[3]);
+  const invalidChoice = labels.getTaskAssigneeInvalidChoiceText("Fajar Nugroho");
+  rec("A (R1) teks pilihan tidak sah menyebut nama, sebab, 'tidak berlaku', ajakan memilih yang sah atau mengosongkan pilihan, 'Tidak ada data yang diubah.', dan TIDAK menyuruh menekan Simpan atau menyatakan 'belum disimpan'", invalidChoice.includes("Fajar Nugroho") && invalidChoice.includes("keanggotaan proyek atau perannya berubah") && invalidChoice.includes("Pilihan tersebut tidak berlaku") && invalidChoice.includes("Pilih penanggung jawab lain yang sah atau kosongkan pilihan.") && invalidChoice.includes("Tidak ada data yang diubah.") && !/tekan Simpan|belum disimpan/.test(invalidChoice) && labels.getTaskAssigneeInvalidChoiceText().startsWith("Pilihan ini tidak lagi"), invalidChoice);
   // M1 (audit Opus): pesan STALE (setelah simpan ditolak) memakai teks Owner dan nama dinamis; peringatan awal (sebelum simpan) berbeda.
   const NAMES = ["Ahmad Rizal", "Dewi Lestari", "Eko Prasetyo"];
   const staleKeep = NAMES.map((n) => labels.getTaskAssigneeStaleText(n, "kept"));
@@ -304,6 +306,7 @@ const REASSIGN = (who, id, to, expected) => store.reassignTask(typeof who === "s
   rec("A sumber: nama kandidat dari relasi User (getUserName), tidak dari salinan lama Task.assigneeName", /getUserName\(/.test(field) && !/assigneeName/.test(field));
   rec("A sumber (M1): setelah STALE acuan diperbarui (setExpected ke penanggung jawab terbaru), hasil pilihan dibedakan (choice same/discarded/kept; dipertahankan hanya bila masih kandidat sah via candidateIds), data terbaru dibaca hanya lewat readLatest yang dijaga canViewTask, peringatan awal memakai getTaskAssigneeDriftText, dan pesan penolakan STALE bukan lagi teks peringatan", /readLatest\(\)/.test(field) && /canViewTask\(actor, latest, snapshot\)/.test(field) && /setExpected\(info\.assigneeId\)/.test(field) && /StaleChoiceOutcome/.test(field) && /"same"[\s\S]*"discarded"[\s\S]*"kept"/.test(field) && /candidateIds\.includes\(target\)/.test(field) && /getTaskAssigneeDriftText\(/.test(field) && /getTaskAssigneeStaleText\(/.test(field) && !/getTaskAssigneeFailureText\("STALE"/.test(field));
   rec("A sumber (M1): nama penanggung jawab terbaru dari store hanya dipakai untuk STALE dan ERROR lewat readLatest (dijaga canViewTask) — bukan untuk FORBIDDEN/ARCHIVED/NOT_FOUND/INVALID_ASSIGNEE (tanpa nilai baru bagi pelaku yang aksesnya berubah)", /result\.reason === "ERROR" \? \(readLatest\(\)\?\.name \?\? undefined\) : undefined/.test(field) && (field.match(/readLatest\(\)/g) || []).length === 3);
+  rec("A sumber (R1/R2): notice pilihan tidak sah MENGGANTI pesan lama tanpa syarat (setFeedback(invalidNotice), bukan mempertahankan galat sebelumnya) dan memakai getTaskAssigneeInvalidChoiceText", /setFeedback\(invalidNotice\)/.test(field) && !/previous\?\.kind === "error" \? previous : invalidNotice/.test(field) && /getTaskAssigneeInvalidChoiceText\(/.test(field));
   rec("A sumber (M1): memilih ulang TIDAK menyamakan acuan (handleSelect tanpa setExpected: tidak ada penimpaan tanpa penolakan STALE) dan pesan STALE lama gugur bila nilai berubah lagi (staleFor) — tanpa simpan otomatis (reassignTask tetap hanya di handleSubmit)", !/setExpected\(/.test(selectFn) && /staleFor/.test(field) && (field.match(/reassignTask\(/g) || []).length === 1);
   rec("A sumber (M1): 'belum ditugaskan' (null) diturunkan dari !assigneeId, bukan dari hasil pencarian nama (relasi User yang hilang = tidak diketahui, tanpa klaim palsu)", /id \? getUserName\(users, id\) : null/.test(field) && !/getUserName\([^)]*\) \?\? null/.test(field));
   rec("A sumber: Select hanya mengubah pilihan lokal lewat handleSelect (tanpa simpan otomatis); reassignTask dipanggil tepat sekali, di handleSubmit, di dalam try/finally", /onChange=\{handleSelect\}/.test(field) && /setSelected\(/.test(selectFn) && !/reassignTask\(/.test(selectFn) && (field.match(/reassignTask\(/g) || []).length === 1 && field.indexOf("reassignTask(") > field.indexOf("async function handleSubmit") && /try \{[\s\S]*reassignTask\([\s\S]*\} catch[\s\S]*\} finally/.test(field));
@@ -475,6 +478,7 @@ const clickSave = async () => {
 };
 const waitFeedback = (includes) => waitFor(async () => { const d = await read(); return d?.feedback?.text?.includes(includes) ? d : null; }, 8000, `pesan '${includes}'`).catch(() => null);
 // Fixture browser: Anggota Tim kedua (Fajar) ditambahkan di dokumen ini lewat hook yang sudah ada (data pengguna seed dimutasi hanya di memori tab).
+const INVALID_CHOICE_TEXT = "Fajar Nugroho tidak lagi dapat dipilih sebagai penanggung jawab karena keanggotaan proyek atau perannya berubah. Pilihan tersebut tidak berlaku. Pilih penanggung jawab lain yang sah atau kosongkan pilihan. Tidak ada data yang diubah.";
 const ADD_FAJAR = `(() => { const h = window.__PROYEKIN_TEST__; h.snapshot().users.push({ id: "u-007", name: "Fajar Nugroho", email: "fajar@proyekin.id", role: "ANGGOTA" }); return !!h.addProjectMember("p-001", "u-007"); })()`;
 const OWNER = q(user(U.budi));
 // Galat tak terduga di store (tanpa mengubah kode produksi): pembacaan array tugas MILIK STORE yang berikutnya melempar sekali lalu pemasangan
@@ -828,7 +832,7 @@ const STALE_DEWI = "Penanggung jawab tugas telah berubah menjadi Dewi Lestari. P
   await evaluate(`window.__PROYEKIN_TEST__.addProjectMember("p-001", "u-007")`);
   const revived = await waitFor(async () => { const r = await read(); return r?.select?.options.length === 5 ? r : null; }, 8000, "Fajar ditambahkan lagi").catch(() => null);
   rec("B budi: Fajar ditambahkan lagi ke tim → muncul kembali di pilihan, tetapi pilihan lama TIDAK hidup kembali (tetap Eko, tombol nonaktif)", !!revived && revived.select.options.some((o) => /Fajar/.test(o)) && revived.select.value === "u-005" && revived.button.disabled === true, q([revived?.select?.value, revived?.button?.disabled]));
-  rec("B budi: keanggotaan Fajar dicabut saat form terbuka → Fajar hilang dari pilihan, pilihan kembali ke penanggung jawab sekarang (Eko), peringatan menyebut nama dan alasan, tombol nonaktif", !d?.select?.options.some((o) => /Fajar/.test(o)) && d?.select?.value === "u-005" && d.feedback.text === "Fajar Nugroho tidak lagi dapat dipilih sebagai penanggung jawab karena keanggotaan proyek atau perannya berubah. Pilih penanggung jawab lain. Tidak ada data yang diubah." && d.button.disabled, q([d?.select, d?.feedback, d?.button?.disabled]));
+  rec("B budi: keanggotaan Fajar dicabut saat form terbuka → Fajar hilang dari pilihan, pilihan kembali ke penanggung jawab sekarang (Eko), peringatan menyebut nama dan alasan, tombol nonaktif", !d?.select?.options.some((o) => /Fajar/.test(o)) && d?.select?.value === "u-005" && d.feedback.text === INVALID_CHOICE_TEXT && d.button.disabled, q([d?.select, d?.feedback, d?.button?.disabled]));
 }
 {
   await open("/tugas/t-003");
@@ -842,6 +846,44 @@ const STALE_DEWI = "Penanggung jawab tugas telah berubah menjadi Dewi Lestari. P
   const d = await waitFeedback("tidak lagi dapat dipilih");
   const stored = await storeTask("t-003");
   rec("B budi: keanggotaan dicabut TEPAT saat menyimpan → ditolak (INVALID_ASSIGNEE), penanggung jawab lama (Eko) dipertahankan di store dan di kartu, pilihan kembali ke penanggung jawab sekarang", stored?.assigneeId === "u-005" && d?.assignee === "Eko Prasetyo" && d.select.value === "u-005" && d.feedback.kind === "error", q([stored?.assigneeId, d?.assignee, d?.select?.value, d?.feedback]));
+}
+
+// B8b. R1/R2: pesan lama (STALE "tekan Simpan" / galat simpan INVALID_ASSIGNEE) tidak boleh menutupi pesan "pilihan tidak sah" terbaru.
+{
+  await open("/tugas/t-003");
+  await hookReady();
+  await evaluate(ADD_FAJAR);
+  await waitFor(async () => ((await read())?.select?.options.length === 5 ? true : null), 8000, "Fajar muncul").catch(() => null);
+  await waitEditor();
+  await setSelect("u-007");
+  await sleep(200);
+  await saveThen(`window.__PROYEKIN_TEST__.reassignTask(${OWNER}, "t-003", "u-004", "u-005")`);
+  const kept = await waitFeedback("Pilihan Anda belum disimpan");
+  rec("B R1 prasyarat: STALE dengan pilihan Fajar dipertahankan menampilkan 'tekan Simpan' dan Simpan aktif", kept?.select?.value === "u-007" && kept.feedback.text.includes("tekan Simpan") && kept.button.disabled === false, q([kept?.select?.value, kept?.feedback?.text, kept?.button?.disabled]));
+  await evaluate(`window.__PROYEKIN_TEST__.removeProjectMember("p-001", "u-007")`);
+  const d = await waitFeedback("kosongkan pilihan");
+  const stored = await storeTask("t-003");
+  rec("B R1: keanggotaan pilihan dicabut SETELAH STALE 'dipertahankan' → pesan diganti: pilihan tidak berlaku, pilih yang sah atau kosongkan; TIDAK menyiratkan Simpan menyelesaikan; Simpan tetap nonaktif; store tidak berubah (Dewi)", d?.feedback?.text === INVALID_CHOICE_TEXT && !d.feedback.text.includes("tekan Simpan") && !d.feedback.text.includes("belum disimpan") && d.button.disabled === true && d.select.value === "u-004" && !d.select.options.some((o) => /Fajar/.test(o)) && stored?.assigneeId === "u-004", q([d?.feedback, d?.button?.disabled, d?.select?.value, stored?.assigneeId]));
+}
+{
+  await open("/tugas/t-003");
+  await hookReady();
+  await evaluate(ADD_FAJAR);
+  await waitFor(async () => ((await read())?.select?.options.length === 5 ? true : null), 8000, "Fajar muncul").catch(() => null);
+  await setSelect("u-007");
+  await sleep(200);
+  await clickSave();
+  await evaluate(`window.__PROYEKIN_TEST__.removeProjectMember("p-001", "u-007")`);
+  const older = await waitFeedback("tidak lagi dapat dipilih");
+  rec("B R2 prasyarat: galat simpan INVALID_ASSIGNEE lebih lama tampil (bukan teks 'kosongkan pilihan')", older?.feedback?.kind === "error" && !older.feedback.text.includes("kosongkan pilihan"), q(older?.feedback));
+  await evaluate(`window.__PROYEKIN_TEST__.addProjectMember("p-001", "u-007")`);
+  await waitFor(async () => ((await read())?.select?.options.length === 5 ? true : null), 8000, "Fajar ditambahkan lagi").catch(() => null);
+  await setSelect("u-007");
+  await sleep(200);
+  await evaluate(`window.__PROYEKIN_TEST__.removeProjectMember("p-001", "u-007")`);
+  const d = await waitFeedback("kosongkan pilihan");
+  const stored = await storeTask("t-003");
+  rec("B R2: galat INVALID_ASSIGNEE yang lebih lama TIDAK menutupi peringatan terbaru (pilihan baru dicabut lagi) → teks terbaru tampil, Simpan nonaktif, penanggung jawab tidak berubah (Eko)", d?.feedback?.text === INVALID_CHOICE_TEXT && d.button.disabled === true && d.select.value === "u-005" && stored?.assigneeId === "u-005", q([d?.feedback, d?.button?.disabled, d?.select?.value, stored?.assigneeId]));
 }
 
 // B9. Wewenang hilang saat menyimpan; Arsip saat menyimpan; galat tak terduga.

@@ -473,6 +473,13 @@ export const getTaskAssigneeStaleText = (
   return `${head} ${NO_CHANGE} Pilih penanggung jawab bila Anda masih ingin menggantinya.`;
 };
 
+/**
+ * Pesan LANGSUNG saat pilihan pengguna berhenti sah karena keanggotaan proyek atau perannya berubah (belum ada percobaan simpan).
+ * Tidak menyuruh menekan Simpan: pilihan itu sudah tidak berlaku dan Simpan baru aktif setelah ada pilihan sah yang berbeda.
+ */
+export const getTaskAssigneeInvalidChoiceText = (candidateName?: string): string =>
+  `${candidateName ?? "Pilihan ini"} tidak lagi dapat dipilih sebagai penanggung jawab karena keanggotaan proyek atau perannya berubah. Pilihan tersebut tidak berlaku. Pilih penanggung jawab lain yang sah atau kosongkan pilihan. ${NO_CHANGE}`;
+
 /** Alasan penolakan ganti penanggung jawab (lihat `reassignTask` di mock-store.ts). */
 export function getTaskAssigneeFailureText(reason: TaskReassignFailure, ctx: TaskAssigneeFailureContext = {}): string {
   switch (reason) {

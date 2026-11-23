@@ -24,6 +24,7 @@ import { canReassignTask, canViewTask, getAssigneeCandidates, isProjectReadOnly,
 import {
   getTaskAssigneeDriftText,
   getTaskAssigneeFailureText,
+  getTaskAssigneeInvalidChoiceText,
   getTaskAssigneeStaleText,
   getTaskAssigneeSuccessText,
   ROLE_LABELS,
@@ -80,12 +81,13 @@ function TaskAssigneeField({ task, actor, data }: TaskAssigneeFieldProps) {
   // ditambahkan lagi kelak, pilihan tidak "hidup kembali" tanpa disadari. Penyesuaian state saat render (pola resmi React) yang berhenti sendiri.
   if (staleSelection) {
     setSelected(null);
-    // Tidak menimpa galat yang sudah tampil (mis. penolakan hasil simpan); hanya mengisi bila belum ada galat.
+    // Menggantikan pesan apa pun yang lebih lama (galat simpan, STALE "tekan Simpan"): kondisi terbaru yang harus dibaca pengguna, dan
+    // pilihan ini sudah dibuang sehingga Simpan tetap nonaktif. (Selama menyimpan `staleSelection` salah, jadi hasil simpan tidak tertimpa.)
     const invalidNotice: Feedback = {
       kind: "error",
-      text: getTaskAssigneeFailureText("INVALID_ASSIGNEE", { candidateName: getUserName(data.users, selected as string) }),
+      text: getTaskAssigneeInvalidChoiceText(getUserName(data.users, selected as string)),
     };
-    setFeedback((previous) => (previous?.kind === "error" ? previous : invalidNotice));
+    setFeedback(invalidNotice);
   }
 
   // Penanggung jawab berubah lewat operasi lain sejak form ini terakhir disinkronkan: tampilkan sebabnya sekarang. Galat dan peringatan
