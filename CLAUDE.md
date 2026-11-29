@@ -184,6 +184,77 @@ Tujuan: hasil pengujian selalu dibaca dari output dan exit code aktual, tanpa pe
 11. Laporkan **terpisah**: pemeriksaan yang *selesai (lulus)*, yang *gagal* (dengan penyebab), dan yang *belum selesai atau belum dijalankan*. Tidak boleh ada klaim PASS selama masih ada pemeriksaan wajib yang belum selesai.
 12. Jangan mengubah kode, commit, atau memulai tahap berikutnya selama masih ada pengujian wajib yang belum selesai. Panggil `verification-before-completion` setelah membaca hasil aktual dan sebelum klaim selesai (§8).
 
+## 10. Workflow Commit PASS dan Push dengan Pilihan Akun (2026-11-06)
+
+Push ke GitHub hanya lewat skrip milik Owner `C:\proyekin_project\push-proyekin-v3.ps1`. Skrip tersimpan di workspace lama yang dilindungi, bukan di repository kerja, dan tidak di-commit. Skrip memakai repositori di direktori kerja, sehingga harus diluncurkan dengan working directory root clone yang akan di-push, yaitu `C:\proyekin-prod`. Skrip ini memilih akun GitHub CLI, memeriksa izin push, menjalankan dry-run, meminta konfirmasi, lalu memverifikasi SHA remote. Aturan ini melengkapi §6 (Git) dan §9 (pengujian); tidak ada aturan sebelumnya yang dilonggarkan.
+
+**A. Sebelum commit**
+1. Selesaikan implementasi dan **semua pengujian wajib** lebih dulu (§9). Baca output dan exit code aktual.
+2. Jangan mengklaim PASS bila ada pengujian wajib yang gagal atau belum selesai. Dalam keadaan itu jangan membuat commit PASS dan jangan menjalankan skrip push.
+
+**B. Commit PASS**
+3. Stage hanya dengan **daftar path file eksplisit** (`git add -- <path> <path> ...`). **Dilarang** `git add .`, `git add -A`, `git add --all`, atau `git commit -a`.
+4. Jangan men-stage file milik Owner tanpa persetujuan, misalnya perubahan Owner yang belum di-commit, aset desain Owner, dokumen Owner yang tidak terkait, dan skrip push itu sendiri. Periksa `git status` dan `git diff --cached --stat` sebelum commit.
+
+**C. Push**
+5. Setelah commit PASS dibuat, jalankan dulu gerbang pre-push `npm run check:git-safety:push` dari `C:\proyekin-prod\proyekin` (§11.F). Skrip push **hanya boleh diluncurkan bila gerbang itu exit 0**. Setelah itu **langsung jalankan** skrip di **foreground**, tanpa argumen tambahan, dengan working directory root clone:
+
+   ```powershell
+   Set-Location C:\proyekin-prod
+   & C:\proyekin_project\push-proyekin-v3.ps1
+   ```
+
+   Ini otorisasi tetap dari Owner untuk *meluncurkan* skrip. Keputusan push tetap di tangan Owner.
+6. Jangan menjalankan `git push` secara langsung dan jangan melewati, meniru, atau mengubah skrip push. Untuk `--dry-run`, skrip yang menjalankannya.
+7. Pertahankan prompt interaktif skrip, yaitu pemilihan akun (`Enter account number`) dan konfirmasi (`type PUSH`). Claude **tidak boleh** mengetik atau mengirim `PUSH`, nomor akun, atau jawaban lain atas nama Owner. Claude juga tidak boleh menyalurkannya lewat pipe, stdin, here-string, atau variabel lingkungan. **Owner sendiri** yang memilih akun dan mengonfirmasi.
+8. Bila tool shell Claude tidak dapat menampilkan prompt kepada Owner, jangan mencari jalan pintas. Contohnya PowerShell tool berjalan `-NonInteractive` dengan stdin kosong, sehingga `Read-Host` gagal dan skrip berhenti tanpa push. Laporkan bahwa skrip berhenti sebelum push, lalu minta Owner menjalankannya sendiri di terminal PowerShell miliknya dengan perintah yang sama (`Set-Location C:\proyekin-prod`, lalu `& C:\proyekin_project\push-proyekin-v3.ps1`).
+9. Bila akun yang dipilih gagal pemeriksaan izin atau verifikasi, laporkan pesan skrip apa adanya. Jangan diam-diam beralih ke akun lain dan jangan menjalankan ulang skrip dengan pilihan lain tanpa instruksi Owner.
+10. Push hanya branch `feat/u4-core-ui`. Dilarang force push, merge ke `main`, atau push ke branch lain secara otomatis. Bila skrip melaporkan branch tertinggal atau bercabang (diverged), berhenti dan laporkan.
+11. Bila skrip melaporkan remote sudah sama dengan HEAD lokal, laporkan bahwa **push tidak diperlukan**.
+
+**D. Setelah push**
+12. Setelah push berhasil, verifikasi sendiri: `git rev-parse HEAD` dan `git ls-remote origin refs/heads/feat/u4-core-ui`, lalu bandingkan SHA-nya. Laporkan kedua SHA dan hasil perbandingannya.
+13. Bila Owner membatalkan atau skrip berhenti, laporkan bahwa push **tidak** dilakukan beserta alasannya. Commit lokal tetap ada dan tidak boleh di-reset atau diubah.
+
+## 11. Git & GitHub Safety Rules PROYEKIN (2026-11-23)
+
+Melengkapi §6 (Git) dan §10 (push); tidak ada aturan sebelumnya yang dilonggarkan. Latar: insiden 40 PNG yang tersebar di tiga commit lama yang belum di-push, sementara commit terbaru bersih. Detail alat: `proyekin/scripts/test-runner/README.md`.
+
+**A. Workspace dan branch**
+1. Verifikasi root repo (`git rev-parse --show-toplevel`) sebelum setiap operasi Git dan branch aktif sebelum commit. Jangan mengasumsikan branch atau workspace.
+2. Branch fitur normal: `feat/u4-core-ui`. Jangan merge ke `main` secara otomatis.
+3. Worktree lain (mis. workspace asli `C:\proyekin_project`) dapat berisi perubahan dan file untracked milik Owner: jangan ubah file yang belum di-commit di worktree lain.
+4. Jangan menghapus atau mengganti nama branch backup maupun worktree tanpa persetujuan Owner.
+
+**B. Staging**
+5. Stage hanya path yang disetujui secara eksplisit (`git add -- <path> ...`). Dilarang `git add .`, `git add -A`, `git add --all`, dan `git commit -a`/`-am`.
+6. Sebelum setiap commit periksa `git diff --cached --name-status`, `git diff --cached --stat`, dan `git diff --cached --check`. Perubahan yang tidak terkait atau milik Owner tetap unstaged.
+
+**C. Gambar dan screenshot**
+7. Ekstensi terlarang untuk commit baru (tanpa membedakan huruf besar/kecil): `.png`, `.jpg`, `.jpeg`, `.gif`, `.webp`, `.bmp`.
+8. Screenshot browser dan screenshot tes tetap lokal; aset Figma tetap lokal. Jangan commit gambar hanya karena ada di repositori. Jangan pernah menghapus gambar lokal agar `git status` bersih.
+9. Pengecualian hanya dengan persetujuan Owner untuk path file yang spesifik.
+10. SVG dinilai sesuai konteks; SVG sumber tidak otomatis dianggap screenshot.
+11. Bukti non-gambar yang disetujui (Markdown, log teks, hasil JSON) boleh di-commit bila relevan dengan tugas.
+
+**D. File Owner yang dilindungi**
+12. Lindungi modifikasi Owner: `CLAUDE.md`, implementasi logo (`proyekin/src/components/layout/logo.tsx`), aset Figma, PDF dan dokumen Owner, riwayat prompt, file untracked, dan skrip yang sudah ada (termasuk skrip push). Tanpa persetujuan eksplisit Owner dilarang operasi destruktif: `git reset --hard`, `git clean`, `git stash`, checkout/restore yang menimpa file, menghapus file, atau mengubah riwayat.
+
+**E. Gerbang pre-commit**
+13. Sebelum commit jalankan `npm run check:git-safety:staged` (dari `proyekin/`). Exit 1 (DIBLOKIR: gambar terlarang di staging area) atau 2 (ERROR: status Git tidak pasti) berarti **STOP**, jangan commit.
+14. Jangan otomatis menghapus, unstage, atau memulihkan file yang di-stage tanpa melaporkannya; keputusannya milik Owner.
+
+**F. Gerbang pre-push**
+15. Sebelum meluncurkan skrip push (§10.C.5) jalankan `npm run check:git-safety:push`. Checker membaca SHA branch remote aktual, memastikan remote adalah leluhur HEAD lokal, lalu memeriksa **setiap** commit dalam rentang keluar, bukan hanya commit terakhir. Gambar terlarang di commit mana pun dalam rentang memblokir push. Checker fail closed bila dasar remote tidak dapat dipastikan atau riwayat tertinggal/bercabang.
+16. Exit bukan 0 berarti skrip push **tidak boleh** diluncurkan; laporkan hasilnya ke Owner. `npm run test:proyekin -- --changed --pre-push` (atau `--full --pre-push`) menjalankan tes beserta kedua gerbang dalam satu laporan.
+
+**G. Push** (ringkasan §10, tetap berlaku penuh)
+17. Jangan pernah menjalankan `git push` secara langsung; push hanya lewat skrip resmi `push-proyekin-v3.ps1`. File skrip berada di `C:\proyekin_project\`; skrip memakai repositori di direktori kerja, jadi jalankan dari root workspace yang akan di-push. Skrip tidak boleh diubah.
+18. Tanpa force push. Owner memilih akun GitHub, meninjau daftar commit dan dry-run, dan hanya Owner yang mengetik `PUSH`. Setelah push, verifikasi SHA remote (§10.D).
+
+**H. Galat dan status tidak pasti**
+19. Bila status Git tidak pasti: berhenti, pertahankan semua file dan riwayat, laporkan branch, commit, path, dan pesan galat, lalu rekomendasikan pemulihan non-destruktif. Jangan pernah melakukan pemulihan destruktif otomatis.
+
 ## Prinsip Utama
 
 - Figma memberikan inspirasi desain.
