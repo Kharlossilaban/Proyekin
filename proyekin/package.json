@@ -26,7 +26,9 @@
     "check:u4-tasks": "node scripts/check-u4-tasks.mjs",
     "check:u4-task-detail": "node scripts/check-u4-task-detail.mjs",
     "check:u4-task-status": "node scripts/check-u4-task-status.mjs",
-    "check:u4-task-assignee": "node scripts/check-u4-task-assignee.mjs"
+    "check:u4-task-assignee": "node scripts/check-u4-task-assignee.mjs",
+    "check:git-safety:staged": "node scripts/test-runner/git-safety.mjs staged",
+    "check:git-safety:push": "node scripts/test-runner/git-safety.mjs push --expect-branch feat/u4-core-ui"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
