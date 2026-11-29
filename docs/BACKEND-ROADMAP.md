@@ -1,5 +1,7 @@
 # PROYEKIN — Rencana Non-UI (Draf untuk Persetujuan)
 
+> **SUPERSEDED (M0, 2026-11-29) — dokumen historis.** Stack dan model data di bawah (Prisma, NextAuth + Passport JWT, monorepo Turborepo, User dengan role tunggal, entitas `Document`, Anggota Tim, satu workspace) telah digantikan keputusan Owner: OA-01 (dua platform), OA-05 (multi-company), OA-15 (empat persona), OA-20 (Mandor hanya melapor), OA-21 dan S-2a/S-2b (akun dan email), OA-25 (PostgreSQL, SQL migrations, Kysely) dan OA-26 (Better Auth pada NestJS Express), keduanya bersyarat spike S1–S5. Struktur repository tunduk OD-17. Lihat `docs/architecture/PROYEKIN-OWNER-DECISION-REGISTER.md` dan `docs/architecture/PROYEKIN-ERD-v1.md`. Jangan memakai dokumen ini sebagai dasar implementasi.
+
 Status: **draf, belum disetujui.** Dasar: stack yang direkomendasikan di `docs/deep-research-report.md` (NestJS, PostgreSQL, Prisma, NextAuth + JWT, S3/MinIO). Keputusan arsitektur besar tetap butuh persetujuan pemilik sebelum dikerjakan. Tidak ada bagian di sini yang sudah diimplementasikan.
 
 ## 1. Backend (NestJS)

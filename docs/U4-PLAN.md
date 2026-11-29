@@ -3,6 +3,7 @@
 Dibuat: 2026-10-28 · Branch: `feat/u4-core-ui` · Status dokumen: **REFERENSI IMPLEMENTASI; tidak ada langkah di sini yang sudah dimulai.**
 Revisi: 2026-10-28 — dua keputusan FINAL Owner dicatat (§2 "Keputusan final Owner 2026-10-28"): **F1** Dokumen tetap ada dengan scope visual sempit; **F2** anggaran dihapus total dari produk. U4-O1 ditutup. Audit dampak anggaran di §6.
 Revisi 2 (2026-10-28): Owner memerintahkan pembersihan menyeluruh **sekarang**, bukan bertahap. Pembersihan **sudah dieksekusi** dan terverifikasi; §6 kini mencatat hasil (bukan lagi rencana T1–T4). Evidence: `docs/u4-evidence/budget-cleanup/`.
+Revisi M0 (2026-11-29): aturan J1, J2, J4, J5, J6 serta G1, G3, G5, G9 diselaraskan dengan keputusan Owner (§2; Register Konflik Pengganti R1 E2). Persona resmi kini empat: Owner, Admin Kantor, Mandor, Guest (OA-15). **§3 adalah catatan implementasi mock U4.** Ketentuan Anggota Tim dan hak Mandor atas status atau penugasan tugas di dalamnya **SUPERSEDED**: hanya riwayat perilaku kode mock, bukan aturan aktif. Urutan diputuskan OD-26 (R-B; `docs/architecture/PROYEKIN-OD26-DECISION-RECORD.md`): U4-11 → W1/M4; U4-12 inti → W2a/M5; dashboard dan perapian uji → W2b/M12a.
 
 ## 0. Cara membaca dokumen ini
 
@@ -30,32 +31,37 @@ Rencana ini tidak mengubah business logic, role, API contract, atau scope MVP. B
 | U4-7 kelola anggota proyek + Admin penanggung jawab | **PASS WITH NOTES** (verifikasi final M7 2026-11-13) | `c7d6b8d`, `f4a95b6`, `4ea5127`, `0597723`, `b9c1abc`, `5670102` + commit M8, `U4-7-PROJECT-MEMBERS.md` (catatan: §17 baseline `logo.tsx` Owner, §18) |
 | Dashboard Access Correction | **PASS WITH NOTES** (2026-11-13; pekerjaan terpisah sebelum U4-8) | commit Dashboard Access Correction, `DASHBOARD-ACCESS-CORRECTION.md` (catatan: §7 baseline `logo.tsx`, timing `u4-components`) |
 | U4-8 daftar tugas `/tugas` | **PASS WITH NOTES** (2026-11-13) | commit U4-8, `U4-8-TASK-LIST.md` (catatan: baseline `logo.tsx`, §9–§10) |
-| U4-9 detail tugas `/tugas/[taskId]`, ubah status, ganti penanggung jawab | **IMPLEMENTATION COMPLETED — AWAITING INDEPENDENT AUDIT** (2026-11-18; builder check Sonnet, belum audit Opus, **bukan PASS final**) | komit lokal (SHA di `U4-9-TASK-DETAIL.md` §25), `docs/u4-evidence/U4-9-TASK-DETAIL.md` (catatan: baseline `logo.tsx` login-touch 4/244, satu asersi build internal `check:u4-project-members` environment failure, pembaca layar dan native select di perangkat nyata belum diuji, otorisasi masih mock/klien) |
-| U4-10 s.d. U4-12 | **NOT STARTED** | U4-10 disetujui Owner, dikerjakan setelah U4-9 lolos audit dan disetujui |
+| U4-9 detail tugas `/tugas/[taskId]`, ubah status, ganti penanggung jawab | **IMPLEMENTATION COMPLETED — AWAITING INDEPENDENT AUDIT** (2026-11-18; builder check Sonnet, belum audit Opus, **bukan PASS final**) | komit lokal (SHA di `U4-9-TASK-DETAIL.md` §25), `docs/u4-evidence/U4-9-TASK-DETAIL.md` (catatan: baseline `logo.tsx` login-touch 4/244, satu asersi build internal `check:u4-project-members` environment failure, pembaca layar dan native select di perangkat nyata belum diuji, otorisasi masih mock/klien). **HOLD (Owner 2026-11-29):** belum diterima atau ditutup; bukti dan konflik status direkonsiliasi lebih dulu; bukan PASS |
+| U4-10 buat dan ubah tugas | **HOLD (Owner 2026-11-29)** | Pekerjaan berada di luar baseline ini (workspace lama, belum di-commit). Belum diterima atau ditutup; evidence, audit 2026-11-27, F-1, daftar path, test runner, dan risiko file tumpang tindih direkonsiliasi lebih dulu |
+| U4-11 s.d. U4-12 | **DIPINDAHKAN (OD-26, R-B)** | U4-11 → W1/M4; U4-12 inti → W2a/M5; dashboard dan perapian uji → W2b/M12a. Tidak dikerjakan lagi di atas mock |
 
 Commit `88b0bb7`, `951b9d7`, `709487b`, `e5b197e` adalah perbaikan responsif/aksesibilitas pada halaman placeholder. Bukan kemajuan U4-5 s.d. U4-12.
 
 ## 2. Aturan yang berlaku untuk semua langkah
 
-**Urutan:** U4-5 → U4-6 → U4-7 → U4-8 → U4-9 → U4-10 → U4-11 → U4-12 **[D: keputusan pemilik 2026-10-28]**. U5 baru dikerjakan setelah U4 selesai. Implementasi dilepas **per langkah** dan hanya setelah persetujuan eksplisit **[D: PROJECT-SUMMARY, Fase U4]**.
+**Urutan:** U4-5 → U4-6 → U4-7 → U4-8 → U4-9 → U4-10 → U4-11 → U4-12 **[D: keputusan pemilik 2026-10-28]**. U5 baru dikerjakan setelah U4 selesai. Implementasi dilepas **per langkah** dan hanya setelah persetujuan eksplisit **[D: PROJECT-SUMMARY, Fase U4]**. **[DIGANTI OD-26 (R-B; `docs/architecture/PROYEKIN-OD26-DECISION-RECORD.md`): U4-11, U4-12, U5, dan U6 dipindahkan ke milestone produksi. Tidak ada fitur web mock baru setelah keputusan U4-10.]**
 
 **Keputusan pemilik yang membatasi semua langkah [D: PROJECT-SUMMARY, "Keputusan pemilik U4 (2026-10-25)"]:**
 
 | Kode | Isi ringkas |
 |---|---|
-| J1 | Tim Mandor = Anggota Tim di proyek tempat Mandor ditugaskan. Hak **penugasan tugas** ≠ hak **menambah/mengeluarkan anggota proyek**; jangan diperluas diam-diam. |
-| J2 | Dashboard analitik hanya Owner/Admin. Mandor/Anggota Tim ke `/tugas` setelah login. |
+| J1 | ~~Tim Mandor = Anggota Tim di proyek tempat Mandor ditugaskan. Hak **penugasan tugas** ≠ hak **menambah/mengeluarkan anggota proyek**; jangan diperluas diam-diam.~~ **[DIGANTI M0 2026-11-29: tidak ada Anggota Tim (OA-15). Anggota proyek hanya Mandor. Mandor tidak menugaskan tugas maupun mengubah statusnya (OA-20). Menambah atau mengeluarkan Mandor dari proyek: Owner atau Admin penanggung jawab proyek itu (OA-27 A).]** |
+| J2 | Dashboard analitik hanya Owner/Admin. ~~Mandor/Anggota Tim ke `/tugas` setelah login.~~ **[DIKOREKSI M0 — R1-E2-J2: Mandor memakai aplikasi native mobile, bukan website (OA-01).]** |
 | J3 | Owner membuat/menghapus proyek. Admin hanya mengelola proyek yang ditugaskan. |
-| J4 | Owner mengelola semua pengguna dan role. Admin hanya menambah Mandor/Anggota Tim. |
-| J5 | Anggota Tim: detail proyek (hanya baca) dan ubah status tugas miliknya; tanpa daftar pengguna organisasi. |
-| J6 | Field tugas minimal; progres (%) hanya ditampilkan; **tidak ada hapus tugas**; penanggung jawab hanya Mandor/Anggota Tim anggota proyek. |
+| J4 | Owner mengelola semua pengguna dan role. Admin hanya menambah Mandor~~/Anggota Tim~~. **[M0 2026-11-29: akun disediakan lewat email dengan alur aman; Admin tidak pernah mengetahui atau mengatur sandi (OA-21, S-2a). Setiap Admin aktif boleh meng-offboard Mandor dari perusahaan (OA-27 B). Tidak ada penghapusan akun; offboarding menonaktifkan membership (R1-E2-07).]** |
+| J5 | ~~Anggota Tim: detail proyek (hanya baca) dan ubah status tugas miliknya; tanpa daftar pengguna organisasi.~~ **[DIHAPUS M0 2026-11-29: Anggota Tim bukan persona PROYEKIN (OA-15).]** |
+| J6 | Field tugas minimal; progres (%) hanya ditampilkan; **tidak ada hapus tugas**; penanggung jawab hanya ~~Mandor/Anggota Tim~~ Mandor anggota proyek. **[M0 2026-11-29 — S-1: syarat Mandor dengan keanggotaan proyek aktif berlaku untuk penugasan baru dan tugas belum selesai; tugas selesai mempertahankan atribusi. Progres aktual kelak berasal dari logbook Approved (OA-12); semantik progres OD-24 belum diputuskan.]** |
 | J7 | Kode otomatis; field opsional diterima; Arsip bukan status yang dapat dipilih. |
 | J8 | Relasi seed dirapikan tanpa menghapus data lama. |
 | J9 | Store mock di memori, reset saat reload, dijelaskan di UI. |
 | J10 | Kanban di luar U4. |
 | J11 | Tidak ada dependency baru tanpa persetujuan. |
 | G10 | Tanggal acuan demo 21 Maret 2026, wajib berlabel (`DemoDataNotice showDeadlineReference`). |
-| G1–G9 | **Belum final**; dipakai batas fail-closed di `access.ts`. Tidak boleh memperluas hak. |
+| G1–G9 | **Belum final**; dipakai batas fail-closed di `access.ts`. Tidak boleh memperluas hak. Penyelarasan M0 di bawah mendahului butir yang disebut. |
+| G1 (M0) | Hak Mandor mengubah status dan menugaskan ulang tugas (§3 U4-9) — **SUPERSEDED (OA-20):** Mandor tidak punya hak status maupun penugasan. |
+| G3 (M0) | Pengeluaran anggota proyek diblokir selama masih tercatat pada tugas (§3 U4-7) — **SUPERSEDED untuk pengeluaran (R1-E2-G3; OA-23, S-1):** boleh dilanjutkan setelah peringatan dan konfirmasi; tugas belum selesai menjadi tanpa penanggung jawab dengan riwayat; tugas selesai mempertahankan atribusi. Bagian G3 lain (ubah role global, §3 U4-11) tidak diubah di M0; penghapusan akun tidak ada (R1-E2-07). |
+| G5 (M0) | Mandor melihat semua tugas di proyek tempatnya menjadi anggota (§3 U4-8) — **PENDING OD-08** (tugas yang boleh dilaporkan dan visibilitasnya). |
+| G9 (M0) | Mengeluarkan anggota proyek hanya Owner (§3 U4-7) — **SUPERSEDED (OA-27 A):** Owner atau Admin penanggung jawab proyek itu. |
 
 **Keputusan final Owner 2026-10-28 [D: instruksi Owner 2026-10-28]** — menggantikan rekomendasi dan OPEN sebelumnya bila bertentangan:
 
@@ -68,7 +74,7 @@ Commit `88b0bb7`, `951b9d7`, `709487b`, `e5b197e` adalah perbaikan responsif/aks
 
 **Catatan G6:** definisi G6 tidak ditemukan di `docs/` maupun komentar kode (G1–G5 dan G7–G10 ada). **[OPEN]** pemilik mengonfirmasi isinya.
 
-**Platform [D]:** Mandor **mobile-first (375px)**; Owner/Admin desktop-first (1280px); Anggota Tim responsif, terutama alur tugas di 375px. Lima role resmi saja; **tidak ada role atau persona di luar lima role resmi PROYEKIN**; tidak ada Vendor.
+**Platform [D]:** ~~Mandor **mobile-first (375px)**; Owner/Admin desktop-first (1280px); Anggota Tim responsif, terutama alur tugas di 375px. Lima role resmi saja; **tidak ada role atau persona di luar lima role resmi PROYEKIN**; tidak ada Vendor.~~ **[DIGANTI M0 2026-11-29: website untuk Owner dan Admin Kantor (desktop-first 1280px, tetap responsif termasuk 375px); aplikasi native mobile khusus Mandor (OA-01). Persona resmi: Owner, Admin Kantor, Mandor, Guest (OA-15); tidak ada Anggota Tim, Tukang, atau pekerja lapangan; tidak ada Vendor.]**
 
 **Batas teknis [D]:** UI di atas mock; **bukan** otorisasi/keamanan (penegakan di backend, U3-B1/B2); tidak ada klaim production-ready; tanpa dependency/backend baru; aturan role **hanya** di `src/lib/access.ts` (jangan menyalin ke komponen); warna hanya dari token; teks Bahasa Indonesia dengan istilah dari `labels.ts`.
 
@@ -83,6 +89,8 @@ Commit `88b0bb7`, `951b9d7`, `709487b`, `e5b197e` adalah perbaikan responsif/aks
 6. Berhenti dan menunggu persetujuan sebelum langkah berikutnya.
 
 ## 3. Rencana per langkah
+
+> **Catatan M0 (2026-11-29):** bagian ini mencatat rencana dan perilaku UI mock U4. Penyebutan Anggota Tim, alur Mandor di web 375px, serta hak Mandor atas status atau penugasan tugas adalah **riwayat kode mock**, bukan aturan aktif. Aturan aktif ada di §2 (J/G yang diselaraskan M0) dan `docs/architecture/PROYEKIN-OWNER-DECISION-REGISTER.md`.
 
 ### U4-5 — Detail proyek `/proyek/[projectId]`
 
@@ -188,7 +196,7 @@ U4-7 ──> U4-8 daftar tugas ──> U4-9 detail tugas ──> U4-10 buat tuga
 U4-11 manajemen pengguna (mandiri; memengaruhi sumber users di store)
 U4-5..U4-11 ──> U4-12 dashboard + penutupan + perapian tes
 ```
-Urutan fisik tetap U4-5 → U4-12 sesuai keputusan pemilik; peta ini hanya menjelaskan alasannya **[R]**.
+Urutan fisik tetap U4-5 → U4-12 sesuai keputusan pemilik; peta ini hanya menjelaskan alasannya **[R]**. **[DIGANTI OD-26 (R-B): U4-11 → W1/M4; U4-12 → W2a/M5 dan W2b/M12a.]**
 
 ## 5. Keputusan Owner untuk U4
 

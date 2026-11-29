@@ -3,6 +3,8 @@
 > ## STATUS: DRAFT / NOT APPROVED FOR IMPLEMENTATION
 > Dokumen ini hanya perencanaan. **Tidak ada kode U5 yang boleh dikerjakan** sebelum (1) seluruh U4 (U4-5 s.d. U4-12) selesai dan (2) Owner menyetujui dokumen ini beserta keputusan OPEN di §9.
 > Tanggal draf: 2026-10-28 · Revisi: 2026-10-28 (keputusan final F1 Dokumen dan F2 Anggaran) · Branch: `feat/u4-core-ui` · Rujukan baseline: `docs/U4-PLAN.md`.
+>
+> **Catatan M0 (2026-11-29):** sebagian draf ini sudah dilampaui keputusan Owner. (1) Mandor membuat logbook di **aplikasi native mobile** (OA-01), sehingga U5-3 sebagai form web 375px tidak lagi menjadi jalur pelaporan Mandor. (2) Anggota Tim bukan persona PROYEKIN (OA-15); butir dan izin Anggota Tim di draf ini tidak berlaku. (3) Review: Approved, Revision Required, Rejected dengan revisi yang immutable (OA-08); laporan REJECTED membebaskan tanggal untuk logbook baru (OD-33). (4) Model foto mengikuti media milik satu laporan yang dijaga database (Errata R2 ERR-2), bukan `ReportPhoto` berdiri sendiri. Penempatan diputuskan **OD-26** (R-B): U5-0 → M8; U5-1 dan U5-2 → W3/M10; U5-3 dihapus sebagai jalur web Mandor; U5-4 dan U5-5 → M12b (hanya render 3D dan foto laporan dalam batas OD-07). F1 (Dokumen) dan F2 (tanpa anggaran) tetap berlaku.
 
 ## 0. Cara membaca
 

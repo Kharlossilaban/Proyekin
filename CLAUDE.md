@@ -83,12 +83,16 @@ Sebelum mengubah apa pun:
 
 **Scope fitur dari Figma** (klasifikasi A = MVP, B = pasca-MVP, C = butuh keputusan; rincian di `docs/PROJECT-SUMMARY.md`)
 - Kanban hanya boleh sebagai alternatif visualisasi tugas yang ada; jika butuh perubahan workflow, minta persetujuan.
-- WBS, multi-company, document versioning/archive/restore/publication settings, dan undangan pengguna: **C**. Untuk MVP ikuti mekanisme penambahan pengguna di spesifikasi resmi.
-- Verifikasi email: dipertimbangkan sebagai keamanan auth, tetapi detail dan scope harus diajukan dulu.
+- WBS serta document versioning/archive/restore/publication settings: **C**.
+- Multi-company sudah ditetapkan (OA-05): data tiap perusahaan terisolasi dan ditegakkan backend. Sesuai OD-01, satu pengguna hanya boleh mempunyai satu membership perusahaan berstatus ACTIVE pada satu waktu; akun global yang sama boleh bergabung ke perusahaan lain setelah membership sebelumnya tidak aktif; tidak ada pemilih perusahaan dan tidak ada akses aktif serentak ke beberapa perusahaan.
+- Pengguna: Owner mengelola seluruh pengguna dan role; Admin Kantor hanya menambah Mandor (J4). Akun Mandor disediakan lewat email dengan alur aktivasi aman (OA-21).
+- Email wajib dan terverifikasi untuk semua akun terautentikasi. Admin tidak pernah mengetahui, menetapkan, atau mengatur sandi pengguna lain (S-2a, S-2b, Owner 2026-11-29). Pembuktian teknis di spike S3.
 - Vendor: **B** (pasca-MVP). Tetap dipertahankan di perencanaan jangka panjang, jangan diimplementasikan sekarang.
 - `MOCK_PRICING` belum disetujui sebagai model bisnis.
-- Role hanya lima: Owner, Admin Kantor, Mandor, Anggota Tim, Guest. Dilarang menambah role (mis. Project Manager) tanpa persetujuan.
-- **ATURAN MUTLAK:** PROYEKIN TIDAK memiliki role, persona, fitur, atau kategori "Tukang". Jangan menambahkannya di UI, mock data, tipe, dokumentasi, maupun kode. Anggota Tim tidak boleh disamakan dengan Tukang. Lima role resmi tetap: Owner, Admin Kantor, Mandor, Anggota Tim, Guest.
+- Persona resmi hanya empat: **Owner, Admin Kantor, Mandor, Guest** (OA-15, Owner 2026-11-28). Guest tanpa akun, sesi, maupun keanggotaan perusahaan. Dilarang menambah role atau persona (mis. Project Manager) tanpa persetujuan.
+- **ATURAN MUTLAK:** PROYEKIN TIDAK memiliki role, persona, fitur, kategori, akun, maupun entitas untuk "Tukang", pekerja lapangan, atau **Anggota Tim**. Jangan menambahkannya di UI, mock data, tipe, dokumentasi, maupun kode, dan jangan membuat pengganti dengan nama lain. Orang yang bekerja di bawah Mandor tidak dimodelkan dalam bentuk apa pun.
+- Kode web mock yang masih memuat Anggota Tim adalah sisa yang dijadwalkan dibersihkan pada milestone implementasi web (R1-E2-08); keberadaannya bukan izin memakai role itu.
+- **Platform:** website untuk Owner dan Admin Kantor; aplikasi native React Native + Expo khusus Mandor (OA-01).
 - Jangan menghapus mock data berisi konsep di luar scope sebelum dievaluasi.
 - Halaman Tentang Kami dan Kontak adalah kandidat landing publik; urutan implementasi mengikuti prioritas MVP.
 - UI yang memakai mock data tidak boleh dinyatakan production-ready.
@@ -107,14 +111,22 @@ Keputusan baru yang melengkapi aturan bisnis di spesifikasi:
 **A. Penugasan Admin Kantor ke proyek**
 Owner menetapkan Admin Kantor sebagai penanggung jawab proyek. Untuk MVP, satu Admin utama per proyek.
 
-**B. Wewenang Mandor dalam proyek**
-Mandor boleh mengatur penugasan anggota dalam tim/proyek yang ditugaskan kepadanya. Mandor **tidak boleh** mengubah role global, keanggotaan organisasi, atau akses lintas proyek.
+**B. Wewenang Mandor dalam proyek** *(diganti OA-20, Owner 2026-11-28)*
+Mandor hanya membuat logbook/laporan harian atas pekerjaan yang telah dilakukan, untuk proyek dan tugas dalam keanggotaan proyek aktifnya. Mandor **tidak boleh** mengubah status tugas, assignee tugas, proyek, keanggotaan proyek atau organisasi, role, maupun akses lintas proyek. Status dan penugasan tugas diubah Owner atau Admin yang berwenang melalui website. Aturan lama "Mandor boleh mengatur penugasan anggota" tidak berlaku lagi.
 
 **C. Batas Pengaturan Admin Kantor**
 Pengaturan Admin Kantor dibatasi pada preferensi operasional yang relevan. Admin **tidak boleh** mengubah kepemilikan, role global, pengaturan keamanan organisasi, atau konfigurasi sensitif milik Owner.
 
 **D. Guest tanpa App Shell**
 Guest hanya mengakses halaman publik, tanpa sidebar atau navigasi internal. Guest tidak melihat App Shell.
+
+**E. Keanggotaan proyek dan offboarding Mandor** *(OA-22, OA-23, OA-27; S-1, Owner 2026-11-29)*
+- Satu jenis role Admin Kantor; Admin penanggung jawab proyek adalah penugasan, bukan role (OA-19).
+- Menambah atau mengeluarkan Mandor dari proyek: hanya Owner atau Admin penanggung jawab proyek itu. Tindakan lintas proyek mensyaratkan kewenangan atas setiap proyek terdampak; bila tidak, dilakukan sebagai tindakan terpisah.
+- Setiap Admin aktif di perusahaan boleh meng-offboard Mandor dari perusahaan. Untuk proyek di luar cakupan pelaku, pratinjau hanya menampilkan angka agregat.
+- Offboarding berbeda dari pemindahan proyek. Boleh dilanjutkan tanpa pengganti setelah peringatan dan konfirmasi eksplisit. Tugas belum selesai menjadi tanpa penanggung jawab dengan riwayat penugasan; tugas selesai mempertahankan atribusi. Laporan, foto, revisi, review, dan audit tetap tersimpan. Tidak ada penghapusan berantai; akun global tidak dihapus.
+- Mandor yang dikeluarkan kehilangan akses ke proyek lama beserta riwayatnya.
+- Tidak ada penghapusan tugas.
 
 **Catatan:** Navigasi berbasis role di frontend hanya representasi UI menggunakan mock. Ini bukan authorization yang aman — penegakan sesungguhnya ada di server (direncanakan di backend).
 
@@ -141,7 +153,7 @@ Audit transkrip U0–U4-4 tidak menemukan bukti skill pernah dipanggil. Aturan i
 - `code-review` dipanggil tanpa `--fix` dan tanpa `--comment` kecuali pemilik menyetujui, karena keduanya mengubah file atau memposting ke PR. `ultra` hanya dijalankan pemilik (berbayar).
 - Skill dianggap **dipakai** hanya jika benar-benar dipanggil lewat mekanisme di atas pada sesi itu. Menyebut nama skill di prompt, atau skill sekadar tersedia, bukan pemakaian.
 - Laporan akhir wajib menyebut skill yang benar-benar dipanggil dan apa yang diterapkan dari hasilnya. Tanpa pemanggilan, jangan mengklaim pemakaian.
-- Instruksi skill tidak boleh mengalahkan aturan proyek. Contoh: `design-system extend` tetap wajib memakai token di `globals.css`; `ux-copy` tetap Bahasa Indonesia dengan istilah dari `labels.ts`; lima role resmi tetap berlaku dan tidak ada role Tukang.
+- Instruksi skill tidak boleh mengalahkan aturan proyek. Contoh: `design-system extend` tetap wajib memakai token di `globals.css`; `ux-copy` tetap Bahasa Indonesia dengan istilah dari `labels.ts`; empat persona resmi tetap berlaku dan tidak ada role Tukang, Anggota Tim, atau pekerja lapangan.
 - Jangan memasang skill atau plugin baru tanpa persetujuan pemilik.
 
 **C. Fallback bila skill relevan tidak bisa dipanggil**
@@ -154,7 +166,8 @@ Jelaskan alasannya di laporan, lalu jalankan checklist manual ini:
 
 **D. Evaluasi visual aktual (wajib untuk tugas UI)**
 Build, lint, typecheck, dan axe yang lulus **bukan** bukti kualitas visual.
-- Ambil screenshot halaman yang diubah: 375px (mobile-first Mandor, dengan emulasi mobile dan sentuh), 768px, dan 1280px (desktop-first Owner/Admin).
+- Website (Owner/Admin Kantor): ambil screenshot halaman yang diubah pada 375px (dengan emulasi mobile dan sentuh, untuk responsivitas), 768px, dan 1280px (desktop-first).
+- Aplikasi native Mandor: evaluasi visual di perangkat Android nyata (dan iOS bila distribusinya disetujui, OD-16), termasuk jangkauan jempol, target sentuh, keterbacaan di luar ruangan, serta keadaan offline dan antrean. Emulator saja bukan bukti.
 - Benar-benar **lihat** screenshot itu, lalu nilai: hierarchy, spacing, typography, komposisi, konsistensi dengan halaman lain, dan usability mobile (jangkauan jempol, target sentuh, keterbacaan, tidak ada aksi yang hanya muncul saat hover).
 - Laporkan temuan visual apa adanya, termasuk kelemahan, bukan hanya status lulus. Bila sebuah viewport tidak dilihat, nyatakan itu.
 
